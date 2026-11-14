@@ -38,7 +38,7 @@ Run from the repository root. Use the matching validators for the files changed:
 
 - `assets/analytics.js` emits GA4 events only with analytics consent and beacon transport. Never read PII fields (`name`, `email`, `company`, `message`) into analytics.
 - Keep hidden `lead_*` attribution fields, buyer CTA `data-analytics-event="cta_click"`, label and destination metadata, form action and the CSP `form-action 'self' https://formsubmit.co` contract synchronized. `docs/lead-capture-handoff.md` defines CRM mapping and failure alerting.
-- `_headers` is the security-header source. Keep allowed origins synchronized with inline CSP when adding integrations. Do not put `frame-ancestors` or `form-action` in page meta.
+- `_headers` is the security-header source. Keep allowed origins synchronized with inline CSP when adding integrations. Do not put `frame-ancestors` in page meta; retain the required inline `form-action` contract.
 - GitHub Pages ignores `_headers`; meta CSP cannot provide frame-ancestors, X-Frame-Options or HSTS. Do not claim those response headers are live before activation and a successful post-deploy check.
 - `edge/header-rules.json` and `edge/cloudfront-site.template.json` are generated projections. `edge/production-status.json` controls the live response gate and records its inactive status until activation.
 - `scripts/deploy-aws-site.sh` is the prepared fail-closed deployment path requiring an approved OIDC role. GitHub Pages is the DNS rollback target. PR validation does not authorize activation or infrastructure changes.
