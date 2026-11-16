@@ -33,7 +33,7 @@ Stay in this shell. [Publish a service from a datasource](../publish-a-service/i
 
 ## Bring the stack up
 
-Two shapes. Pick one — it decides whether durable jobs can run. Each file is complete, and both use Compose project `honua` with the named volume `honua-pgdata` for PostGIS. Do not start both: they publish the same host port. Switching from one file to the other reattaches that volume; it does not create a second database.
+Two shapes determine whether durable jobs can run. This walk starts each in sequence, then restores Redis for the remaining checks. Each file is complete, and both use Compose project `honua` with the named volume `honua-pgdata` for PostGIS. Do not start both: they publish the same host port. Switching from one file to the other reattaches that volume; it does not create a second database.
 
 The `honua` service sets `platform: linux/amd64`. 2026.1 qualifies x86_64 only. An arm64 host runs that child under emulation and is not a supported 2026.1 topology.
 
@@ -158,13 +158,25 @@ volumes:
   honua-pgdata:
 ```
 
-<!-- doc-run: skip reason="the no-Redis stack binds host port 8080, which the Redis stack this walk already starts" -->
+Stop the Redis stack before starting this example so port 8080 is free. Leave off `-v` to preserve the PostGIS volume:
+
 ```bash
+docker compose -f compose.with-redis.yml down
 docker compose -f compose.no-redis.yml up -d --wait
 docker compose -f compose.no-redis.yml ps
 ```
 
-Redis is optional; PostGIS is not. Every catalog, service, layer, style and metadata record lives in PostGIS, and the server will not start without it. The rest of this walk uses the Redis file.
+Redis is optional; PostGIS is not. Every catalog, service, layer, style and metadata record lives in PostGIS, and the server will not start without it.
+
+Restore the Redis stack before continuing. Again, `down` without `-v` keeps the same PostGIS data:
+
+```bash
+docker compose -f compose.no-redis.yml down
+docker compose -f compose.with-redis.yml up -d --wait
+docker compose -f compose.with-redis.yml ps
+```
+
+The rest of this walk uses the Redis file.
 
 ## Wait for it to be ready
 
@@ -265,18 +277,11 @@ The same refusal is projected onto every job surface rather than being re-invent
 
 ## Turn durable jobs on
 
-With licensing disabled, durable jobs need Redis and nothing else; there is no edition grant to set. If you started without Redis, stop those containers without deleting volumes and start the Redis file. This walk already started Redis, so that switch is the other shape:
-
-<!-- doc-run: skip reason="the no-Redis project is not running in this walk; stopping it and starting Redis would only repeat the stack already up" -->
-```bash
-docker compose -f compose.no-redis.yml down
-docker compose -f compose.with-redis.yml up -d --wait
-```
+With licensing disabled, durable jobs need Redis and nothing else; there is no edition grant to set. The switch above restored Redis after running the no-Redis example. To turn durable jobs on in an existing no-Redis install, use that same volume-preserving switch.
 
 Re-read the manifest from the Redis stack:
 
 ```bash
-docker compose -f compose.with-redis.yml up -d --wait
 node manifest.mjs
 ```
 
