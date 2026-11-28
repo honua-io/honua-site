@@ -12,7 +12,7 @@ test("2026.1 RC supported clients stay distinct from the registry latest", () =>
   assert.match(section, /ghcr\.io\/honua-io\/honua-server/);
   assert.match(section, /2026\.1-rc/);
   assert.match(section, /@honua\/sdk-js/);
-  assert.match(section, /0\.5\.1/);
+  assert.match(section, /0\.5\.2/);
   assert.match(section, /honua-sdk/);
   assert.match(section, /0\.3\.3/);
   assert.match(section, /Honua\.Sdk/);
