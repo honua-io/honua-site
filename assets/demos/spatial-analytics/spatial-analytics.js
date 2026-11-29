@@ -629,16 +629,22 @@
     return isFinite(b[0]) ? b : null;
   }
 
+  function clampPadding(a, b, limit) {
+    var sum = a + b;
+    if (sum <= limit || sum <= 0) return [a, b];
+    var scale = Math.max(0, limit) / sum;
+    return [Math.floor(a * scale), Math.floor(b * scale)];
+  }
+
   function fitTo(map, features) {
     var b = boundsOf(features);
     if (!b) return;
-    map.fitBounds(
-      [
-        [b[0], b[1]],
-        [b[2], b[3]],
-      ],
-      { padding: { top: 60, bottom: 220, left: window.innerWidth >= 900 ? 360 : 40, right: window.innerWidth >= 900 ? 330 : 40 }, maxZoom: 13, duration: 700 }
-    );
+    var rect = map.getContainer().getBoundingClientRect();
+    var panel = window.innerWidth <= 600 ? document.querySelector(".sa-panel") : null;
+    var top = panel ? Math.max(24, Math.round(panel.getBoundingClientRect().bottom - rect.top) + 12) : 60;
+    var v = clampPadding(top, panel ? 96 : 220, rect.height - 140);
+    var h = clampPadding(window.innerWidth >= 900 ? 360 : 24, window.innerWidth >= 900 ? 330 : 24, rect.width - 120);
+    map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: v[0], bottom: v[1], left: h[0], right: h[1] }, maxZoom: 13, duration: 700 });
   }
 
   function parseAttributes(props) {
@@ -1036,6 +1042,7 @@
         }
         removeResult(map, opName);
         var summary = paint(map, opName, r.payload, ctx);
+        if (typeof map.triggerRepaint === "function") map.triggerRepaint();
         var count = r.payload.features.length;
         state.results[opName] = { status: r.res.status, ms: ms, features: count, request: { method: op.method, url: op.url, body: body } };
         showRequest(op.method + " " + op.url.replace(SERVER, ""), snippet, r.res.status + " in " + ms + " ms · " + count + " features");
@@ -1150,11 +1157,10 @@
     });
 
     setStatus("probing", "checking demo.honua.io…");
-    var mapReady = new Promise(function (resolve) {
-      map.on("load", resolve);
-    });
+    var mapReady = new Promise(function (resolve) { if (map.loaded()) resolve(); else map.once("load", resolve); });
 
     Promise.all([mapReady, shared, loadManifest()]).then(function (results) {
+      map.resize();
       var manifestOk = results[2];
       return addBasemap(map, results[1]).then(function (basemapOk) {
         renderCapabilities();
