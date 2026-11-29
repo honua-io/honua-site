@@ -360,3 +360,19 @@ body.m3d-body { overflow: hidden; }
   .m3d-capabilities { display: none; }
   .m3d-code-strip { left: 8px; right: 8px; bottom: 8px; }
 }
+@media (max-width: 600px) {
+  .m3d-base-switcher { top: 8px; right: 8px; }
+  #m3d-status { top: auto; bottom: 68px; left: 8px; right: 8px; transform: none; max-width: none; text-align: center; }
+  .m3d-panel {
+    top: 52px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: none;
+    max-height: min(40vh, calc(100% - 166px));
+    padding: 10px 12px;
+  }
+  .m3d-panel .m3d-panel-sub { display: none; }
+  .m3d-shell .maplibregl-ctrl-bottom-left,
+  .m3d-shell .maplibregl-ctrl-bottom-right { bottom: 104px; }
+}

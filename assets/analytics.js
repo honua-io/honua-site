@@ -21,6 +21,22 @@
   ];
   let analyticsLoaded = false;
   let currentConsent = null;
+  let bannerResizeObserver = null;
+
+  function syncBannerSpace(banner) {
+    if (!document.documentElement) {
+      return;
+    }
+    if (!banner) {
+      document.documentElement.style.removeProperty("--honua-cookie-banner-space");
+      return;
+    }
+    const style = window.getComputedStyle(banner);
+    const marginTop = parseFloat(style.marginTop) || 0;
+    const marginBottom = parseFloat(style.marginBottom) || 0;
+    const total = Math.ceil(banner.getBoundingClientRect().height + marginTop + marginBottom);
+    document.documentElement.style.setProperty("--honua-cookie-banner-space", total + "px");
+  }
 
   function readConsent() {
     try {
@@ -299,6 +315,11 @@
   }
 
   function removeBanner() {
+    if (bannerResizeObserver) {
+      bannerResizeObserver.disconnect();
+      bannerResizeObserver = null;
+    }
+    syncBannerSpace(null);
     const banner = document.getElementById(bannerId);
     if (banner) {
       banner.remove();
@@ -353,10 +374,21 @@
       setConsent(declined);
     });
 
-    const main = document.querySelector("main");
+    const main = document.querySelector("body > main");
     if (main) main.before(banner);
     else document.body.prepend(banner);
     document.body.classList.add("cookie-banner-visible");
+    syncBannerSpace(banner);
+    if (typeof ResizeObserver === "function") {
+      bannerResizeObserver = new ResizeObserver(function () {
+        syncBannerSpace(banner);
+      });
+      bannerResizeObserver.observe(banner);
+    }
+    requestAnimationFrame(function () {
+      syncBannerSpace(banner);
+      window.dispatchEvent(new Event("resize"));
+    });
   }
 
   function bindResetButtons() {

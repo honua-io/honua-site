@@ -7,34 +7,57 @@ const [baseUrl, playwrightModule] = process.argv.slice(2);
 if (!baseUrl || !playwrightModule) throw new Error("Provide a preview URL and Playwright module path");
 const { chromium } = await import(pathToFileURL(playwrightModule).href);
 const browser = await chromium.launch({ headless: true });
-const routes = ["demo-editing.html", "demo-maui-3d.html", "demo-leaflet-geoservices.html"];
+const routes = [
+  { path: "demo-editing.html", shell: "main > section", fullHeight: true },
+  { path: "demo-maui-3d.html", shell: "main > section", fullHeight: true },
+  { path: "demo-leaflet-geoservices.html", shell: "main > section", fullHeight: true },
+  { path: "demo-spatial-analytics.html", shell: "main > section", fullHeight: true },
+  { path: "demo-geoprocessing.html", shell: ".gp-shell", fullHeight: true },
+  { path: "demo-webmap-app.html", shell: "#wm-app", fullHeight: false },
+];
 
-async function checkBounds(page, height) {
-  const bounds = await page.evaluate(() => {
+async function checkBounds(page, route, viewport) {
+  const bounds = await page.evaluate((shellSelector) => {
     const banner = document.querySelector("#honua-cookie-banner").getBoundingClientRect();
-    const shell = document.querySelector("main > section").getBoundingClientRect();
-    return { bannerBottom: banner.bottom, top: shell.top, bottom: shell.bottom,
+    const shell = document.querySelector(shellSelector).getBoundingClientRect();
+    const mapWrap = document.querySelector(".wm-mapwrap")?.getBoundingClientRect() ?? null;
+    return {
+      bannerParent: document.querySelector("#honua-cookie-banner").parentElement?.tagName,
+      bannerBottom: banner.bottom,
+      top: shell.top,
+      bottom: shell.bottom,
+      mapHeight: mapWrap?.height ?? null,
       overflow: document.documentElement.scrollWidth > innerWidth,
-      scrollable: getComputedStyle(document.body).overflowY === "auto" };
-  });
-  assert.ok(bounds.bannerBottom <= bounds.top, JSON.stringify(bounds));
-  assert.equal(bounds.overflow, false);
-  if (height >= 900) assert.ok(bounds.bottom <= height, JSON.stringify(bounds));
-  else {
-    assert.equal(bounds.scrollable, true);
+      scrollable: getComputedStyle(document.body).overflowY === "auto",
+    };
+  }, route.shell);
+  assert.equal(bounds.bannerParent, "BODY", `${route.path}: banner must attach directly under body`);
+  assert.ok(bounds.bannerBottom <= bounds.top + 1, `${route.path}: ${JSON.stringify(bounds)}`);
+  assert.equal(bounds.overflow, false, `${route.path}: horizontal overflow`);
+  if (route.path === "demo-webmap-app.html" && viewport.width >= 1440 && viewport.height >= 900) {
+    assert.ok(bounds.bottom <= viewport.height + 2, `${route.path}: ${JSON.stringify(bounds)}`);
+    assert.ok(bounds.mapHeight >= 650, `${route.path}: map too short with banner: ${bounds.mapHeight}`);
+  } else if (route.fullHeight && viewport.height >= 900) {
+    assert.ok(bounds.bottom <= viewport.height + 1, `${route.path}: ${JSON.stringify(bounds)}`);
+  } else if (route.fullHeight) {
+    assert.equal(bounds.scrollable, true, `${route.path}: short viewport must scroll`);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    const bottom = await page.locator("main > section").evaluate((node) => node.getBoundingClientRect().bottom);
-    assert.ok(bottom <= height + 1, `Short viewport cannot reach map bottom: ${bottom}`);
+    const bottom = await page.locator(route.shell).evaluate((node) => node.getBoundingClientRect().bottom);
+    assert.ok(bottom <= viewport.height + 1, `${route.path}: short viewport cannot reach bottom: ${bottom}`);
   }
 }
 
 async function checkConsent(route, viewport) {
   const page = await browser.newPage({ viewport });
-  await page.route("**/www.googletagmanager.com/**", (route) => route.fulfill({ body: "" }));
-  await page.goto(new URL(route, baseUrl).href, { waitUntil: "domcontentloaded" });
+  await page.route("**/www.googletagmanager.com/**", (r) => r.fulfill({ body: "" }));
+  await page.goto(new URL(route.path, baseUrl).href, { waitUntil: "domcontentloaded" });
   await page.locator("#honua-cookie-banner").waitFor();
-  await checkBounds(page, viewport.height);
+  await checkBounds(page, route, viewport);
   await page.locator("[data-cookie-decline]").click();
+  if (route.path === "demo-webmap-app.html" && viewport.width >= 1440 && viewport.height >= 900) {
+    const mapHeight = await page.locator(".wm-mapwrap").evaluate((node) => node.getBoundingClientRect().height);
+    assert.ok(mapHeight >= 800, `demo-webmap-app.html map should fill first screen after consent: ${mapHeight}`);
+  }
   await page.reload();
   assert.equal(await page.locator("#honua-cookie-banner").count(), 0);
   await page.evaluate(() => localStorage.clear());
@@ -43,12 +66,12 @@ async function checkConsent(route, viewport) {
   await page.goto(new URL("privacy.html", baseUrl).href, { waitUntil: "domcontentloaded" });
   await page.goBack({ waitUntil: "domcontentloaded" });
   assert.equal(await page.locator("#honua-cookie-banner").count(), 0);
-  console.log(`PASS ${route} ${viewport.width}x${viewport.height}: bounds, scrolling, consent and back navigation`);
+  console.log(`PASS ${route.path} ${viewport.width}x${viewport.height}: bounds, scrolling, consent and back navigation`);
   await page.close();
 }
 
 try {
-  for (const viewport of [{ width: 390, height: 900 }, { width: 1440, height: 900 }, { width: 740, height: 400 }]) {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }, { width: 740, height: 400 }]) {
     for (const route of routes) await checkConsent(route, viewport);
   }
 } finally {

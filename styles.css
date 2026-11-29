@@ -478,23 +478,37 @@ img { max-width: 100%; height: auto; display: block; }
   backdrop-filter: blur(12px);
 }
 /* Full-height demos reserve space for consent; short viewports can scroll. */
-body.cookie-banner-visible:is(.ed-app-body, .m3d-body, .el-app-body) {
+body.cookie-banner-visible:is(.ed-app-body, .m3d-body, .el-app-body, .sa-body) {
   display: flex;
   flex-direction: column;
   height: 100dvh;
   overflow-y: auto;
 }
-body.cookie-banner-visible:is(.ed-app-body, .m3d-body, .el-app-body) > .cookie-banner {
+body.cookie-banner-visible:is(.ed-app-body, .m3d-body, .el-app-body, .sa-body) > .cookie-banner {
   flex-shrink: 0;
 }
-body.cookie-banner-visible:is(.ed-app-body, .m3d-body, .el-app-body) > main {
+body.cookie-banner-visible:is(.ed-app-body, .m3d-body, .el-app-body, .sa-body) > main {
   display: flex;
   flex-direction: column;
   flex: 1 0 480px;
 }
-body.cookie-banner-visible:is(.ed-app-body, .m3d-body, .el-app-body) > main > section {
+body.cookie-banner-visible:is(.ed-app-body, .m3d-body, .el-app-body, .sa-body) > main > section {
   flex: 1;
   height: auto;
+}
+body.cookie-banner-visible.gp-body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow-y: auto;
+}
+body.cookie-banner-visible.gp-body > .cookie-banner {
+  flex-shrink: 0;
+}
+body.cookie-banner-visible.gp-body > .gp-shell {
+  flex: 1 0 480px;
+  height: auto;
+  min-height: 0;
 }
 .cookie-banner-copy { max-width: 650px; }
 .cookie-banner-copy strong { display: block; margin-bottom: 4px; font-size: 15px; }
