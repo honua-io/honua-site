@@ -629,42 +629,22 @@
     return isFinite(b[0]) ? b : null;
   }
 
+  function clampPadding(a, b, limit) {
+    var sum = a + b;
+    if (sum <= limit || sum <= 0) return [a, b];
+    var scale = Math.max(0, limit) / sum;
+    return [Math.floor(a * scale), Math.floor(b * scale)];
+  }
+
   function fitTo(map, features) {
     var b = boundsOf(features);
     if (!b) return;
-    var container = map.getContainer();
-    var rect = container ? container.getBoundingClientRect() : null;
-    var w = rect && rect.width ? rect.width : window.innerWidth;
-    var h = rect && rect.height ? rect.height : window.innerHeight;
-    var top = 60;
-    var bottom = 220;
-    var left = window.innerWidth >= 900 ? 360 : 24;
-    var right = window.innerWidth >= 900 ? 330 : 24;
-    if (window.innerWidth <= 600) {
-      var panel = document.querySelector(".sa-panel");
-      var panelRect = panel ? panel.getBoundingClientRect() : null;
-      top = panelRect && rect ? Math.max(24, Math.round(panelRect.bottom - rect.top) + 12) : 24;
-      bottom = 96;
-    }
-    var maxVert = Math.max(0, h - 140);
-    if (top + bottom > maxVert) {
-      var vScale = maxVert / (top + bottom);
-      top = Math.floor(top * vScale);
-      bottom = Math.floor(bottom * vScale);
-    }
-    var maxHoriz = Math.max(0, w - 120);
-    if (left + right > maxHoriz) {
-      var hScale = maxHoriz / (left + right);
-      left = Math.floor(left * hScale);
-      right = Math.floor(right * hScale);
-    }
-    map.fitBounds(
-      [
-        [b[0], b[1]],
-        [b[2], b[3]],
-      ],
-      { padding: { top: top, bottom: bottom, left: left, right: right }, maxZoom: 13, duration: 700 }
-    );
+    var rect = map.getContainer().getBoundingClientRect();
+    var panel = window.innerWidth <= 600 ? document.querySelector(".sa-panel") : null;
+    var top = panel ? Math.max(24, Math.round(panel.getBoundingClientRect().bottom - rect.top) + 12) : 60;
+    var v = clampPadding(top, panel ? 96 : 220, rect.height - 140);
+    var h = clampPadding(window.innerWidth >= 900 ? 360 : 24, window.innerWidth >= 900 ? 330 : 24, rect.width - 120);
+    map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: { top: v[0], bottom: v[1], left: h[0], right: h[1] }, maxZoom: 13, duration: 700 });
   }
 
   function parseAttributes(props) {
@@ -1177,10 +1157,7 @@
     });
 
     setStatus("probing", "checking demo.honua.io…");
-    var mapReady = new Promise(function (resolve) {
-      if (map.loaded()) resolve();
-      else map.once("load", resolve);
-    });
+    var mapReady = new Promise(function (resolve) { if (map.loaded()) resolve(); else map.once("load", resolve); });
 
     Promise.all([mapReady, shared, loadManifest()]).then(function (results) {
       map.resize();

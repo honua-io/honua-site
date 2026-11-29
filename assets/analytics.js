@@ -21,21 +21,14 @@
   ];
   let analyticsLoaded = false;
   let currentConsent = null;
-  let bannerResizeObserver = null;
+  let bannerObserver = null;
 
   function syncBannerSpace(banner) {
-    if (!document.documentElement) {
-      return;
-    }
-    if (!banner) {
-      document.documentElement.style.removeProperty("--honua-cookie-banner-space");
-      return;
-    }
-    const style = window.getComputedStyle(banner);
-    const marginTop = parseFloat(style.marginTop) || 0;
-    const marginBottom = parseFloat(style.marginBottom) || 0;
-    const total = Math.ceil(banner.getBoundingClientRect().height + marginTop + marginBottom);
-    document.documentElement.style.setProperty("--honua-cookie-banner-space", total + "px");
+    const root = document.documentElement;
+    if (!root) return;
+    if (!banner) { root.style.removeProperty("--honua-cookie-banner-space"); return; }
+    const s = window.getComputedStyle(banner);
+    root.style.setProperty("--honua-cookie-banner-space", Math.ceil(banner.getBoundingClientRect().height + (parseFloat(s.marginTop) || 0) + (parseFloat(s.marginBottom) || 0)) + "px");
   }
 
   function readConsent() {
@@ -315,19 +308,11 @@
   }
 
   function removeBanner() {
-    if (bannerResizeObserver) {
-      bannerResizeObserver.disconnect();
-      bannerResizeObserver = null;
-    }
+    if (bannerObserver) { bannerObserver.disconnect(); bannerObserver = null; }
     syncBannerSpace(null);
     const banner = document.getElementById(bannerId);
-    if (banner) {
-      banner.remove();
-      requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); });
-    }
-    if (document.body) {
-      document.body.classList.remove("cookie-banner-visible");
-    }
+    if (banner) { banner.remove(); requestAnimationFrame(() => window.dispatchEvent(new Event("resize"))); }
+    if (document.body) document.body.classList.remove("cookie-banner-visible");
   }
 
   function setConsent(value) {
@@ -379,16 +364,8 @@
     else document.body.prepend(banner);
     document.body.classList.add("cookie-banner-visible");
     syncBannerSpace(banner);
-    if (typeof ResizeObserver === "function") {
-      bannerResizeObserver = new ResizeObserver(function () {
-        syncBannerSpace(banner);
-      });
-      bannerResizeObserver.observe(banner);
-    }
-    requestAnimationFrame(function () {
-      syncBannerSpace(banner);
-      window.dispatchEvent(new Event("resize"));
-    });
+    if (typeof ResizeObserver === "function") { bannerObserver = new ResizeObserver(() => syncBannerSpace(banner)); bannerObserver.observe(banner); }
+    requestAnimationFrame(() => { syncBannerSpace(banner); window.dispatchEvent(new Event("resize")); });
   }
 
   function bindResetButtons() {

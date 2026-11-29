@@ -7,13 +7,20 @@ const [baseUrl, playwrightModule] = process.argv.slice(2);
 if (!baseUrl || !playwrightModule) throw new Error("Provide a preview URL and Playwright module path");
 const { chromium } = await import(pathToFileURL(playwrightModule).href);
 const browser = await chromium.launch({ headless: true });
+const FULL_SHELL = "main > section";
+const WEBMAP_ROUTE = "demo-webmap-app.html";
+const DESKTOP_WIDTH = 1440;
+const DESKTOP_HEIGHT = 900;
+const MIN_WEBMAP_WITH_BANNER = 650;
+const MIN_WEBMAP_DISMISSED = 800;
+
 const routes = [
-  { path: "demo-editing.html", shell: "main > section", fullHeight: true },
-  { path: "demo-maui-3d.html", shell: "main > section", fullHeight: true },
-  { path: "demo-leaflet-geoservices.html", shell: "main > section", fullHeight: true },
-  { path: "demo-spatial-analytics.html", shell: "main > section", fullHeight: true },
+  { path: "demo-editing.html", shell: FULL_SHELL, fullHeight: true },
+  { path: "demo-maui-3d.html", shell: FULL_SHELL, fullHeight: true },
+  { path: "demo-leaflet-geoservices.html", shell: FULL_SHELL, fullHeight: true },
+  { path: "demo-spatial-analytics.html", shell: FULL_SHELL, fullHeight: true },
   { path: "demo-geoprocessing.html", shell: ".gp-shell", fullHeight: true },
-  { path: "demo-webmap-app.html", shell: "#wm-app", fullHeight: false },
+  { path: WEBMAP_ROUTE, shell: "#wm-app", fullHeight: false },
 ];
 
 async function checkBounds(page, route, viewport) {
@@ -34,10 +41,10 @@ async function checkBounds(page, route, viewport) {
   assert.equal(bounds.bannerParent, "BODY", `${route.path}: banner must attach directly under body`);
   assert.ok(bounds.bannerBottom <= bounds.top + 1, `${route.path}: ${JSON.stringify(bounds)}`);
   assert.equal(bounds.overflow, false, `${route.path}: horizontal overflow`);
-  if (route.path === "demo-webmap-app.html" && viewport.width >= 1440 && viewport.height >= 900) {
+  if (route.path === WEBMAP_ROUTE && viewport.width >= DESKTOP_WIDTH && viewport.height >= DESKTOP_HEIGHT) {
     assert.ok(bounds.bottom <= viewport.height + 2, `${route.path}: ${JSON.stringify(bounds)}`);
-    assert.ok(bounds.mapHeight >= 650, `${route.path}: map too short with banner: ${bounds.mapHeight}`);
-  } else if (route.fullHeight && viewport.height >= 900) {
+    assert.ok(bounds.mapHeight >= MIN_WEBMAP_WITH_BANNER, `${route.path}: map too short with banner: ${bounds.mapHeight}`);
+  } else if (route.fullHeight && viewport.height >= DESKTOP_HEIGHT) {
     assert.ok(bounds.bottom <= viewport.height + 1, `${route.path}: ${JSON.stringify(bounds)}`);
   } else if (route.fullHeight) {
     assert.equal(bounds.scrollable, true, `${route.path}: short viewport must scroll`);
@@ -54,9 +61,9 @@ async function checkConsent(route, viewport) {
   await page.locator("#honua-cookie-banner").waitFor();
   await checkBounds(page, route, viewport);
   await page.locator("[data-cookie-decline]").click();
-  if (route.path === "demo-webmap-app.html" && viewport.width >= 1440 && viewport.height >= 900) {
+  if (route.path === WEBMAP_ROUTE && viewport.width >= DESKTOP_WIDTH && viewport.height >= DESKTOP_HEIGHT) {
     const mapHeight = await page.locator(".wm-mapwrap").evaluate((node) => node.getBoundingClientRect().height);
-    assert.ok(mapHeight >= 800, `demo-webmap-app.html map should fill first screen after consent: ${mapHeight}`);
+    assert.ok(mapHeight >= MIN_WEBMAP_DISMISSED, `${WEBMAP_ROUTE} map should fill first screen after consent: ${mapHeight}`);
   }
   await page.reload();
   assert.equal(await page.locator("#honua-cookie-banner").count(), 0);
