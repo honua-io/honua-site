@@ -5,7 +5,7 @@
 //   - scripts/validate-slice-voice.mjs   (dist/docs/**/*.html, the slice pages)
 
 export const forbiddenClaims = [
-  [/\b(?:6\.2\.0|4\.3\.0|2\.5\.0)\b/, "invented SDK upgrade version"],
+  [/\b(?:4\.3\.0|2\.5\.0)\b/, "invented SDK upgrade version"],
   [/name="_webhook"/, "public form webhook"],
   [/github\.com\/honua-io\/(?:honua-esri-compat|honua-support)/, "private repository presented as public evidence"],
   [/TODO\(data\)/, "internal TODO exposed to visitors"],

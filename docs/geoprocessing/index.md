@@ -119,7 +119,7 @@ Console.WriteLine(job.Status);
 
 ### Mobile
 
-> Not in the mobile SDKs yet — [track it here](https://github.com/honua-io/honua-server/issues/2448).
+> Not in the mobile SDKs yet — [track it here](https://github.com/honua-io/honua-mobile/issues/413).
 
 ## Ask it
 
