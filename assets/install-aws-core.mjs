@@ -258,12 +258,20 @@ export function buildParameters(raw) {
   return entries.map(([ParameterKey, ParameterValue]) => ({ ParameterKey, ParameterValue }));
 }
 
+const CONSOLE_REVIEW_BASES = new Map([
+  ['us-east-1', 'https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?'],
+  ['us-east-2', 'https://us-east-2.console.aws.amazon.com/cloudformation/home?region=us-east-2#/stacks/create/review?'],
+  ['us-west-2', 'https://us-west-2.console.aws.amazon.com/cloudformation/home?region=us-west-2#/stacks/create/review?'],
+]);
+
 function encodeReviewUrl(region, entries) {
-  const params = new URLSearchParams();
-  for (const [key, value] of entries) {
-    if (value !== undefined && value !== null && String(value) !== '') params.append(key, String(value));
-  }
-  return `https://${region}.console.aws.amazon.com/cloudformation/home?region=${region}#/stacks/create/review?${params.toString()}`;
+  const base = CONSOLE_REVIEW_BASES.get(region);
+  if (!base) throw new Error(`Unsupported AWS region: ${region}`);
+  const query = entries
+    .filter(([, value]) => value !== undefined && value !== null && String(value) !== '')
+    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
+    .join('&');
+  return `${base}${query}`;
 }
 
 export function buildLaunchUrls(raw) {

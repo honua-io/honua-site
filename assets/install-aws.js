@@ -45,7 +45,13 @@ function setSafeConsoleHref(link, rawUrl) {
   if (!safeOrigin || !parsed.pathname.startsWith('/cloudformation/home')) {
     throw new Error('Refused non-AWS Console URL');
   }
-  link.href = `${safeOrigin}${parsed.pathname}${parsed.search}${parsed.hash}`;
+  const region = encodeURIComponent(parsed.searchParams.get('region') || 'us-east-1');
+  const hashQuery = parsed.hash.replace(/^#\/stacks\/create\/review\?/, '');
+  const safePairs = [];
+  for (const [key, value] of new URLSearchParams(hashQuery)) {
+    safePairs.push(`${encodeURIComponent(key)}=${encodeURIComponent(value)}`);
+  }
+  link.setAttribute('href', `${safeOrigin}/cloudformation/home?region=${region}#/stacks/create/review?${safePairs.join('&')}`);
 }
 
 function hydratePresetLinks() {
