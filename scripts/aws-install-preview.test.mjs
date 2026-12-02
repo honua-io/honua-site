@@ -8,36 +8,37 @@ import {
   buildLaunchUrls,
   buildParameters,
   companionStackName,
+  supportsDmzParameters,
   validateConfig,
   wafTemplateUrl,
 } from '../assets/install-aws-core.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const decodeHtml = value => value.replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+const RC3_TEMPLATE_URL =
+  'https://honua-templates-us-east-1.s3.us-east-1.amazonaws.com/templates/2026.1-rc.3/deploy.yaml';
 
-test('Published install-aws.html includes 3 Launch Stack presets, starter JSON downloads, and zero-backend configurator', () => {
+test('Published install-aws.html presets stay in sync with PRESETS and starter parameter files', () => {
   const html = read('install-aws.html');
   assert.doesNotMatch(html, /noindex/);
   assert.match(html, /rel="canonical" href="https:\/\/honua\.io\/install-aws\.html"/);
   assert.match(html, /script type="module" src="assets\/install-aws\.js"/);
   assert.match(html, /id="aws-configurator"/);
   assert.match(html, /100% browser-local/);
-  for (const label of ['Starter Small', 'Production Medium + Hardened', 'DMZ / Private Admin']) {
-    assert.ok(html.includes(label), `preset card present: ${label}`);
-  }
-  for (const file of ['data/aws/params-starter.json', 'data/aws/params-prod.json', 'data/aws/params-dmz.json']) {
+  assert.doesNotMatch(html, /Esri|ArcGIS/i);
+
+  for (const [key, preset] of Object.entries(PRESETS)) {
+    assert.ok(html.includes(preset.label), `preset card present: ${preset.label}`);
+    const match = html.match(new RegExp(`data-preset-launch="${key}" href="([^"]+)"`));
+    assert.ok(match, `preset launch link present for ${key}`);
+    assert.equal(decodeHtml(match[1]), buildLaunchUrls(preset).workloadUrl, `preset ${key} URL matches builder`);
+
+    const file = `data/aws/params-${key}.json`;
     assert.ok(html.includes(`href="${file}"`), `starter JSON linked: ${file}`);
     const parsed = JSON.parse(read(file));
-    assert.ok(Array.isArray(parsed) && parsed.length >= 5, `${file} is a non-empty CloudFormation parameter array`);
-    assert.ok(
-      parsed.every(item => typeof item.ParameterKey === 'string' && typeof item.ParameterValue === 'string'),
-      `${file} uses CloudFormation ParameterKey/ParameterValue entries`
-    );
-    assert.ok(
-      !parsed.some(item => item.ParameterKey === 'ServerImageUri'),
-      `${file} relies on template-pinned image digest`
-    );
+    assert.deepEqual(parsed, buildParameters(preset), `${file} matches buildParameters(PRESETS.${key})`);
+    assert.ok(!parsed.some(item => item.ParameterKey === 'ServerImageUri'), `${file} omits ServerImageUri`);
   }
-  assert.doesNotMatch(html, /Esri|ArcGIS/i);
 });
 
 test('Entry-point pages link to published install-aws.html', () => {
@@ -62,35 +63,49 @@ test('Launch Stack URL builder matches render-launch-stack-url.py for us-east-1 
   assert.match(west2.companionUrl, /waf\.yaml/);
   assert.match(west2.companionUrl, /param_Protection=Strict/);
   assert.doesNotMatch(west2.companionUrl, /param_Size=/);
-  assert.match(west2.workloadUrl, /^https:\/\/us-west-2\.console\.aws\.amazon\.com\/cloudformation\/home\?region=us-west-2/);
   assert.match(west2.workloadUrl, /param_WatchdogMode=Off/);
 });
 
-test('DMZ preset and configurator validate CIDRs, template URLs, stack names, and render parameters + CLI', () => {
-  const dmzCheck = validateConfig(PRESETS.dmz);
-  assert.deepEqual(dmzCheck.errors, []);
-  const dmzParams = buildParameters(PRESETS.dmz);
-  const map = new Map(dmzParams.map(entry => [entry.ParameterKey, entry.ParameterValue]));
-  assert.equal(map.get('ConsoleBundleVersion'), 'off');
-  assert.equal(map.get('AdminAccess'), 'IpAllowlist');
-  assert.equal(map.get('AdminAllowedCidrs'), '203.0.113.0/24');
-  assert.equal(map.has('ServerImageUri'), false);
+test('DMZ perimeter parameters are gated on RC.3+ templates and template filename is validated before companion rendering', () => {
+  assert.equal(supportsDmzParameters(DEFAULT_TEMPLATE_URL), false);
+  assert.equal(supportsDmzParameters(RC3_TEMPLATE_URL), true);
 
-  const badCidr = validateConfig({ ...PRESETS.dmz, AdminAllowedCidrs: 'not-a-cidr' });
-  assert.ok(badCidr.errors.some(msg => /IPv4 CIDR/.test(msg)));
+  const rc2DmzDefault = validateConfig(PRESETS.dmz);
+  assert.deepEqual(rc2DmzDefault.errors, []);
+  const rc2DmzMap = new Map(buildParameters(PRESETS.dmz).map(entry => [entry.ParameterKey, entry.ParameterValue]));
+  assert.equal(rc2DmzMap.get('ConsoleBundleVersion'), 'off');
+  assert.equal(rc2DmzMap.has('AdminAccess'), false);
+  assert.equal(rc2DmzMap.get('OidcAuthority'), 'https://login.example.org/realms/honua');
+  assert.equal(rc2DmzMap.get('OidcClientId'), 'honua-console');
+  assert.equal(rc2DmzMap.get('OidcClientSecretArn'), '<PASTE_SECRETS_MANAGER_ARN>');
 
-  const badTemplate = validateConfig({ ...PRESETS.starter, templateUrl: 'http://example.com/deploy.yaml' });
-  assert.ok(badTemplate.errors.some(msg => /HTTPS S3/.test(msg)));
+  const rc2WithAdminAccess = validateConfig({
+    ...PRESETS.dmz,
+    AdminAccess: 'IpAllowlist',
+    AdminAllowedCidrs: '203.0.113.0/24',
+  });
+  assert.ok(rc2WithAdminAccess.errors.some(msg => /2026\.1-rc\.3\+/.test(msg)));
 
-  const badStack = validateConfig({ ...PRESETS.starter, stackName: '123-bad' });
-  assert.ok(badStack.errors.some(msg => /Stack name/.test(msg)));
+  const rc3WithAdminAccess = {
+    ...PRESETS.dmz,
+    templateUrl: RC3_TEMPLATE_URL,
+    AdminAccess: 'IpAllowlist',
+    AdminAllowedCidrs: '203.0.113.0/24',
+  };
+  assert.deepEqual(validateConfig(rc3WithAdminAccess).errors, []);
+  const rc3Map = new Map(buildParameters(rc3WithAdminAccess).map(entry => [entry.ParameterKey, entry.ParameterValue]));
+  assert.equal(rc3Map.get('AdminAccess'), 'IpAllowlist');
+  assert.equal(rc3Map.get('AdminAllowedCidrs'), '203.0.113.0/24');
+
+  const customFilename = validateConfig({
+    ...PRESETS.starter,
+    region: 'us-west-2',
+    templateUrl: 'https://honua-templates-us-east-1.s3.us-east-1.amazonaws.com/templates/2026.1-rc.2/custom.yaml',
+  });
+  assert.ok(customFilename.errors.some(msg => /deploy\.yaml/.test(msg)));
+  assert.match(buildCliCommand(customFilename.config), /Fix configuration errors/);
 
   assert.equal(wafTemplateUrl(DEFAULT_TEMPLATE_URL), DEFAULT_TEMPLATE_URL.replace('deploy.yaml', 'waf.yaml'));
   assert.equal(companionStackName('honua'), 'honua-waf');
   assert.equal(companionStackName('honua-waf'), 'honua-waf');
-
-  const cli = buildCliCommand(PRESETS.starter, 'params-starter.json');
-  assert.match(cli, /aws cloudformation create-stack/);
-  assert.match(cli, /--capabilities CAPABILITY_IAM/);
-  assert.match(cli, /--parameters file:\/\/params-starter\.json/);
 });

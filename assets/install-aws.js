@@ -6,49 +6,44 @@ import {
   validateConfig,
 } from './install-aws-core.mjs';
 
-function byId(id) {
-  return document.getElementById(id);
-}
+const FIELD_MAP = [
+  ['cfg-stack-name', 'stackName'],
+  ['cfg-region', 'region'],
+  ['cfg-template-url', 'templateUrl'],
+  ['cfg-size', 'Size'],
+  ['cfg-availability', 'Availability'],
+  ['cfg-protection', 'Protection'],
+  ['cfg-arch', 'CpuArchitecture'],
+  ['cfg-idp', 'IdentityProvider'],
+  ['cfg-admin-email', 'AdminEmail'],
+  ['cfg-ops-email', 'OpsNotificationEmail'],
+  ['cfg-domains', 'DomainNames'],
+  ['cfg-console', 'ConsoleMode'],
+  ['cfg-admin-access', 'AdminAccess'],
+  ['cfg-admin-cidrs', 'AdminAllowedCidrs'],
+  ['cfg-ai-provider', 'AiProvider'],
+];
+
+const byId = id => document.getElementById(id);
+const outputs = { json: '[]', url: '', cli: '' };
 
 function readFormState() {
-  return {
-    stackName: byId('cfg-stack-name').value.trim(),
-    region: byId('cfg-region').value,
-    templateUrl: byId('cfg-template-url').value.trim(),
-    Size: byId('cfg-size').value,
-    Availability: byId('cfg-availability').value,
-    Protection: byId('cfg-protection').value,
-    CpuArchitecture: byId('cfg-arch').value,
-    IdentityProvider: byId('cfg-idp').value,
-    AdminEmail: byId('cfg-admin-email').value.trim(),
-    OpsNotificationEmail: byId('cfg-ops-email').value.trim(),
-    DomainNames: byId('cfg-domains').value.trim(),
-    ConsoleMode: byId('cfg-console').value,
-    AdminAccess: byId('cfg-admin-access').value,
-    AdminAllowedCidrs: byId('cfg-admin-cidrs').value.trim(),
-    AiProvider: byId('cfg-ai-provider').value,
-  };
+  const state = {};
+  for (const [id, key] of FIELD_MAP) state[key] = byId(id).value.trim();
+  return state;
+}
+
+function hydratePresetLinks() {
+  for (const link of document.querySelectorAll('[data-preset-launch]')) {
+    const preset = PRESETS[link.dataset.presetLaunch];
+    if (preset) link.href = buildLaunchUrls(preset).workloadUrl;
+  }
 }
 
 function applyPreset(presetKey) {
   const preset = PRESETS[presetKey];
   if (!preset) return;
-  byId('cfg-stack-name').value = preset.stackName;
-  byId('cfg-region').value = preset.region;
-  byId('cfg-template-url').value = preset.templateUrl;
-  byId('cfg-size').value = preset.Size;
-  byId('cfg-availability').value = preset.Availability;
-  byId('cfg-protection').value = preset.Protection;
-  byId('cfg-arch').value = preset.CpuArchitecture;
-  byId('cfg-idp').value = preset.IdentityProvider;
-  byId('cfg-admin-email').value = preset.AdminEmail;
-  byId('cfg-ops-email').value = preset.OpsNotificationEmail;
-  byId('cfg-domains').value = preset.DomainNames;
-  byId('cfg-console').value = preset.ConsoleMode;
-  byId('cfg-admin-access').value = preset.AdminAccess;
-  byId('cfg-admin-cidrs').value = preset.AdminAllowedCidrs;
-  byId('cfg-ai-provider').value = preset.AiProvider;
-
+  for (const [id, key] of FIELD_MAP) byId(id).value = preset[key] ?? '';
   for (const btn of document.querySelectorAll('[data-preset-pill]')) {
     const active = btn.dataset.presetPill === presetKey;
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -68,39 +63,13 @@ function setStatusList(container, items, cssClass) {
   }
 }
 
-function updateConditionalFields(state) {
-  const cidrGroup = byId('cfg-cidrs-group');
-  if (cidrGroup) {
-    cidrGroup.hidden = state.AdminAccess !== 'IpAllowlist';
-  }
-}
-
-let currentParamsJson = '[]';
-let currentLaunchUrl = '';
-let currentCliText = '';
-
-function render() {
-  const state = readFormState();
-  updateConditionalFields(state);
-
-  const { errors, warnings } = validateConfig(state);
-  setStatusList(byId('cfg-errors'), errors, 'h-cfg-msg h-cfg-msg-err');
-  setStatusList(byId('cfg-warnings'), warnings, 'h-cfg-msg h-cfg-msg-warn');
-
-  const params = buildParameters(state);
-  currentParamsJson = JSON.stringify(params, null, 2);
-  byId('cfg-out-json').textContent = currentParamsJson;
-
-  currentCliText = buildCliCommand(state, 'parameters.json');
-  byId('cfg-out-cli').textContent = currentCliText;
-
+function renderLaunchSection(state, errors) {
   const workloadLink = byId('cfg-launch-workload');
   const companionWrap = byId('cfg-companion-wrap');
   const companionLink = byId('cfg-launch-companion');
   const urlReadout = byId('cfg-out-url');
-
   if (errors.length > 0) {
-    currentLaunchUrl = '';
+    outputs.url = '';
     workloadLink.removeAttribute('href');
     workloadLink.setAttribute('aria-disabled', 'true');
     workloadLink.classList.add('is-disabled');
@@ -108,24 +77,33 @@ function render() {
     urlReadout.textContent = 'Fix the validation error above to generate the AWS Launch Stack URL.';
     return;
   }
-
   const { companionUrl, workloadUrl } = buildLaunchUrls(state);
-  currentLaunchUrl = workloadUrl;
+  outputs.url = workloadUrl;
   workloadLink.href = workloadUrl;
   workloadLink.removeAttribute('aria-disabled');
   workloadLink.classList.remove('is-disabled');
   workloadLink.textContent = companionUrl
     ? `2. Launch Workload Stack (${state.region}) ↗`
     : `Launch Stack in AWS Console (${state.region}) ↗`;
+  companionWrap.hidden = !companionUrl;
+  if (companionUrl) companionLink.href = companionUrl;
+  urlReadout.textContent = companionUrl
+    ? `Step 1 (us-east-1 WAF):\n${companionUrl}\n\nStep 2 (${state.region} Workload):\n${workloadUrl}`
+    : workloadUrl;
+}
 
-  if (companionUrl) {
-    companionWrap.hidden = false;
-    companionLink.href = companionUrl;
-    urlReadout.textContent = `Step 1 (us-east-1 WAF):\n${companionUrl}\n\nStep 2 (${state.region} Workload):\n${workloadUrl}`;
-  } else {
-    companionWrap.hidden = true;
-    urlReadout.textContent = workloadUrl;
-  }
+function render() {
+  const state = readFormState();
+  const cidrGroup = byId('cfg-cidrs-group');
+  if (cidrGroup) cidrGroup.hidden = state.AdminAccess !== 'IpAllowlist';
+  const { errors, warnings } = validateConfig(state);
+  setStatusList(byId('cfg-errors'), errors, 'h-cfg-msg h-cfg-msg-err');
+  setStatusList(byId('cfg-warnings'), warnings, 'h-cfg-msg h-cfg-msg-warn');
+  outputs.json = JSON.stringify(buildParameters(state), null, 2);
+  byId('cfg-out-json').textContent = outputs.json;
+  outputs.cli = buildCliCommand(state, 'parameters.json');
+  byId('cfg-out-cli').textContent = outputs.cli;
+  renderLaunchSection(state, errors);
 }
 
 async function copyText(button, text) {
@@ -133,31 +111,24 @@ async function copyText(button, text) {
   const original = button.textContent;
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = 'Copied';
   } catch {
     const area = document.createElement('textarea');
     area.value = text;
     area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
+    area.style.cssText = 'position:fixed;opacity:0';
     document.body.appendChild(area);
     area.select();
     document.execCommand('copy');
     area.remove();
-    button.textContent = 'Copied';
   }
-  window.setTimeout(() => {
-    button.textContent = original;
-  }, 1600);
+  button.textContent = 'Copied';
+  window.setTimeout(() => { button.textContent = original; }, 1600);
 }
 
 function downloadParametersJson() {
   const stack = (byId('cfg-stack-name').value.trim() || 'honua').replace(/[^a-zA-Z0-9-]/g, '-');
-  const blob = new Blob([`${currentParamsJson}\n`], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `params-${stack}.json`;
+  const url = URL.createObjectURL(new Blob([`${outputs.json}\n`], { type: 'application/json' }));
+  const link = Object.assign(document.createElement('a'), { href: url, download: `params-${stack}.json` });
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -167,41 +138,29 @@ function downloadParametersJson() {
 function init() {
   const root = byId('aws-configurator');
   if (!root) return;
-
+  hydratePresetLinks();
   for (const field of root.querySelectorAll('input, select')) {
     field.addEventListener('input', render);
     field.addEventListener('change', render);
   }
-
   for (const btn of document.querySelectorAll('[data-preset-pill]')) {
     btn.addEventListener('click', () => applyPreset(btn.dataset.presetPill));
   }
-
   for (const btn of document.querySelectorAll('[data-load-preset]')) {
     btn.addEventListener('click', () => {
       applyPreset(btn.dataset.loadPreset);
-      const target = byId('configurator');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      byId('configurator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
-
-  byId('cfg-copy-url')?.addEventListener('click', e => copyText(e.currentTarget, currentLaunchUrl));
-  byId('cfg-copy-json')?.addEventListener('click', e => copyText(e.currentTarget, currentParamsJson));
-  byId('cfg-copy-cli')?.addEventListener('click', e => copyText(e.currentTarget, currentCliText));
+  byId('cfg-copy-url')?.addEventListener('click', e => copyText(e.currentTarget, outputs.url));
+  byId('cfg-copy-json')?.addEventListener('click', e => copyText(e.currentTarget, outputs.json));
+  byId('cfg-copy-cli')?.addEventListener('click', e => copyText(e.currentTarget, outputs.cli));
   byId('cfg-download-json')?.addEventListener('click', downloadParametersJson);
-
-  for (const copyBtn of document.querySelectorAll('[data-copy-target]')) {
-    copyBtn.addEventListener('click', () => {
-      const target = byId(copyBtn.dataset.copyTarget);
-      if (target) copyText(copyBtn, target.textContent || '');
-    });
+  for (const btn of document.querySelectorAll('[data-copy-target]')) {
+    btn.addEventListener('click', () => copyText(btn, byId(btn.dataset.copyTarget)?.textContent || ''));
   }
-
   applyPreset('starter');
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();

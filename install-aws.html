@@ -93,7 +93,7 @@
                 <dt>Est. AWS bill</dt><dd>~$180–$320/mo Standard idle (AWS charges directly)</dd>
               </dl>
               <div class="h-preset-actions">
-                <a class="h-button" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-starter&amp;param_Size=Small&amp;param_Availability=Standard&amp;param_Protection=Contain&amp;param_CpuArchitecture=ARM64" target="_blank" rel="noopener noreferrer">1-Click Launch Starter Small (us-east-1) ↗</a>
+                <a class="h-button" data-preset-launch="starter" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-starter&amp;param_Size=Small&amp;param_Availability=Standard&amp;param_Protection=Contain&amp;param_CpuArchitecture=ARM64&amp;param_IdentityProvider=Cognito&amp;param_AdminEmail=gis-admin%40example.org" target="_blank" rel="noopener noreferrer">1-Click Launch Starter Small (us-east-1) ↗</a>
                 <div class="h-preset-subactions">
                   <button class="h-button h-button-secondary" type="button" data-load-preset="starter">Customize in configurator</button>
                   <a class="h-text-link" href="data/aws/params-starter.json" download>Download params-starter.json</a>
@@ -113,7 +113,7 @@
                 <dt>Est. AWS bill</dt><dd>~$260–$480/mo base + High HA (Multi-AZ RDS &amp; 2 NATs)</dd>
               </dl>
               <div class="h-preset-actions">
-                <a class="h-button" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-prod&amp;param_Size=Medium&amp;param_Availability=High&amp;param_Protection=Strict&amp;param_CpuArchitecture=ARM64" target="_blank" rel="noopener noreferrer">1-Click Launch Production Medium (us-east-1) ↗</a>
+                <a class="h-button" data-preset-launch="prod" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-prod&amp;param_Size=Medium&amp;param_Availability=High&amp;param_Protection=Strict&amp;param_CpuArchitecture=ARM64&amp;param_IdentityProvider=External&amp;param_OpsNotificationEmail=gis-ops%40example.org&amp;param_DomainNames=gis.example.org" target="_blank" rel="noopener noreferrer">1-Click Launch Production Medium (us-east-1) ↗</a>
                 <div class="h-preset-subactions">
                   <button class="h-button h-button-secondary" type="button" data-load-preset="prod">Customize in configurator</button>
                   <a class="h-text-link" href="data/aws/params-prod.json" download>Download params-prod.json</a>
@@ -124,16 +124,16 @@
             <article class="h-preset-card" aria-labelledby="preset-dmz-title">
               <span class="h-preset-tag h-preset-tag-amber">Preset 03 · Restricted Perimeter</span>
               <h3 id="preset-dmz-title">DMZ / Private Admin</h3>
-              <p>Separates public map/feature traffic from administrative access. Supports API-only spoke stacks (<code>ConsoleBundleVersion=off</code>) today and WAFv2 CIDR admin isolation.</p>
+              <p>Separates public map/feature traffic from administrative access. Installs an API-only spoke stack (<code>ConsoleBundleVersion=off</code>) on <code>2026.1-rc.2</code>, with native WAFv2 CIDR isolation arriving in RC.3.</p>
               <dl class="h-preset-specs">
                 <dt>Size / HA</dt><dd><code>Medium</code> · <code>Availability=High</code> · <code>ARM64</code></dd>
                 <dt>Protection</dt><dd><code>Strict</code> + custom <code>DomainNames</code></dd>
-                <dt>Console</dt><dd><code>ConsoleBundleVersion=off</code> (API-only spoke) or IP-restricted</dd>
-                <dt>Admin DMZ</dt><dd><code>AdminAccess=IpAllowlist</code> + corporate VPN CIDRs <em>(RC.3, <code>#231</code>)</em></dd>
+                <dt>Console</dt><dd><code>ConsoleBundleVersion=off</code> (API-only spoke; ready today)</dd>
+                <dt>Admin DMZ</dt><dd>Optional RC.3 WAFv2 <code>AdminAccess</code> / <code>AdminAllowedCidrs</code> (<code>#231</code>)</dd>
                 <dt>Identity</dt><dd><code>External</code> OIDC + <code>AdminCredentialAccess=Sealed</code></dd>
               </dl>
               <div class="h-preset-actions">
-                <a class="h-button" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-dmz&amp;param_Size=Medium&amp;param_Availability=High&amp;param_Protection=Strict&amp;param_CpuArchitecture=ARM64&amp;param_ConsoleBundleVersion=off" target="_blank" rel="noopener noreferrer">1-Click Launch DMZ / Private Admin (us-east-1) ↗</a>
+                <a class="h-button" data-preset-launch="dmz" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-dmz&amp;param_Size=Medium&amp;param_Availability=High&amp;param_Protection=Strict&amp;param_CpuArchitecture=ARM64&amp;param_IdentityProvider=External&amp;param_OpsNotificationEmail=gis-secops%40example.org&amp;param_DomainNames=gis.example.org&amp;param_ConsoleBundleVersion=off" target="_blank" rel="noopener noreferrer">1-Click Launch DMZ / Private Admin (us-east-1) ↗</a>
                 <div class="h-preset-subactions">
                   <button class="h-button h-button-secondary" type="button" data-load-preset="dmz">Customize in configurator</button>
                   <a class="h-text-link" href="data/aws/params-dmz.json" download>Download params-dmz.json</a>
@@ -391,9 +391,13 @@
   { "ParameterKey": "CpuArchitecture", "ParameterValue": "ARM64" },
   { "ParameterKey": "IdentityProvider", "ParameterValue": "External" },
   { "ParameterKey": "OpsNotificationEmail", "ParameterValue": "gis-ops@example.org" },
-  { "ParameterKey": "DomainNames", "ParameterValue": "gis.example.org" }
+  { "ParameterKey": "DomainNames", "ParameterValue": "gis.example.org" },
+  { "ParameterKey": "OidcAuthority", "ParameterValue": "https://login.example.org/realms/honua" },
+  { "ParameterKey": "OidcClientId", "ParameterValue": "honua-console" },
+  { "ParameterKey": "OidcClientSecretArn", "ParameterValue": "&lt;PASTE_SECRETS_MANAGER_ARN&gt;" }
 ]</pre>
-              <div class="h-snippet-cli"><code>aws cloudformation create-stack --region us-east-1 --stack-name honua-prod --template-url "$TEMPLATE_URL" --capabilities CAPABILITY_IAM --parameters file://params-prod.json</code></div>
+              <div class="h-snippet-cli"><code># Replace OidcAuthority, OidcClientId, and OidcClientSecretArn before running:
+aws cloudformation create-stack --region us-east-1 --stack-name honua-prod --template-url "$TEMPLATE_URL" --capabilities CAPABILITY_IAM --parameters file://params-prod.json</code></div>
             </article>
 
             <article class="h-snippet-card">
@@ -413,10 +417,12 @@
   { "ParameterKey": "OpsNotificationEmail", "ParameterValue": "gis-secops@example.org" },
   { "ParameterKey": "DomainNames", "ParameterValue": "gis.example.org" },
   { "ParameterKey": "ConsoleBundleVersion", "ParameterValue": "off" },
-  { "ParameterKey": "AdminAccess", "ParameterValue": "IpAllowlist" },
-  { "ParameterKey": "AdminAllowedCidrs", "ParameterValue": "203.0.113.0/24" }
+  { "ParameterKey": "OidcAuthority", "ParameterValue": "https://login.example.org/realms/honua" },
+  { "ParameterKey": "OidcClientId", "ParameterValue": "honua-console" },
+  { "ParameterKey": "OidcClientSecretArn", "ParameterValue": "&lt;PASTE_SECRETS_MANAGER_ARN&gt;" }
 ]</pre>
-              <div class="h-snippet-cli"><code>aws cloudformation create-stack --region us-east-1 --stack-name honua-dmz --template-url "$TEMPLATE_URL" --capabilities CAPABILITY_IAM --parameters file://params-dmz.json</code></div>
+              <div class="h-snippet-cli"><code># Replace OidcAuthority, OidcClientId, and OidcClientSecretArn before running (add AdminAccess/AdminAllowedCidrs on RC.3+ templates):
+aws cloudformation create-stack --region us-east-1 --stack-name honua-dmz --template-url "$TEMPLATE_URL" --capabilities CAPABILITY_IAM --parameters file://params-dmz.json</code></div>
             </article>
           </div>
         </section>
