@@ -28,7 +28,7 @@ test('Trust Center includes 5 deterministic AI guardrail layers, Cosign verifica
     assert.ok(trust.includes(`Layer 0${i}`), `contains Layer 0${i}`);
   }
   assert.match(trust, /cosign verify-blob/);
-  assert.match(trust, /gitsign verify-tag/);
+  assert.match(trust, /gitsign verify-tag[\s\S]*--certificate-identity-regexp/);
   assert.match(trust, /id="shared-responsibility-checklist"/);
   for (let i = 1; i <= 12; i += 1) {
     const label = `Q${String(i).padStart(2, '0')}`;

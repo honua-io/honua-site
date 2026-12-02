@@ -172,8 +172,9 @@ for artifact in platform-manifest.yaml bom.cdx.json gate-report.json; do
 done
 
 # 2. Verify signed git release tags in honua-io/honua-release
-gitsign verify-tag "2026.1-rc.2" \
-  --certificate-oidc-issuer "https://token.actions.githubusercontent.com"</code></pre>
+gitsign verify-tag "honua-2026.1" \
+  --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+  --certificate-identity-regexp "^https://github\\.com/honua-io/honua-release/\\.github/workflows/promote\\.yml@refs/heads/(?:main|trunk)$"</code></pre>
       <p class="h-small">Note: Signed <code>.bundle</code> assets are attached on promoted signed releases (for example <code>honua-2026.1</code> and upcoming signed <code>2026.1</code> GA releases); check each release's asset list on GitHub Releases.</p>
 </section>
 
