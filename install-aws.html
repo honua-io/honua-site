@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Install Honua in AWS (CloudFormation ARM64) | Honua</title>
+    <meta name="description" content="Deploy Honua in your AWS account with one ARM64 CloudFormation stack: 3 1-click Launch Stack presets, starter parameters.json files, and a browser configurator." />
+    <meta property="og:title" content="Install Honua in AWS (CloudFormation ARM64) | Honua" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://honua.io/install-aws.html" />
+    <meta property="og:description" content="Deploy Honua in your AWS account with one ARM64 CloudFormation stack: 3 1-click Launch Stack presets, starter parameters.json files, and a browser configurator." />
+    <meta property="og:site_name" content="Honua" />
+    <meta property="og:image" content="https://honua.io/assets/og-image.png" />
+    <meta property="og:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Install Honua in AWS (CloudFormation ARM64) | Honua" />
+    <meta name="twitter:description" content="Deploy Honua in your AWS account with one ARM64 CloudFormation stack: 3 1-click Launch Stack presets, starter parameters.json files, and a browser configurator." />
+    <meta name="twitter:image" content="https://honua.io/assets/og-image.png" />
+    <meta name="twitter:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
+    <script defer src="assets/analytics.js"></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="canonical" href="https://honua.io/install-aws.html" />
+    <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/remodel.css" />
+    <link rel="stylesheet" href="assets/world-pillars.css" />
+    <link rel="stylesheet" href="assets/install-aws.css" />
+    <script defer src="assets/nav.js"></script>
+    <script defer src="assets/remodel.js"></script>
+    <script type="module" src="assets/install-aws.js"></script>
+  </head>
+  <body class="h-site">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="bed-nav h-nav"><a aria-label="Honua home" class="brand h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation" class="nav-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="Primary" class="nav-groups" id="primary-navigation"><a href="architecture.html">How it works</a><a href="demos.html">Demos</a><a href="editions.html">Editions</a><a href="blog.html">Blog</a><a href="https://docs.honua.io/">Docs</a><a href="https://github.com/honua-io">GitHub</a><a class="h-button" data-analytics-destination="index.html#contact" data-analytics-event="cta_click" data-analytics-label="nav_contact" href="index.html#contact">Talk to us<span aria-hidden="true">↗</span></a></nav></header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="h-wrap h-page-hero h-hero-long" aria-labelledby="install-aws-title">
+        <div class="h-hero-grid">
+          <div>
+            <span class="h-kicker">AWS CLOUDFORMATION · ECS FARGATE ARM64 (GRAVITON)</span>
+            <h1 id="install-aws-title">Install Honua in your AWS account <span>with one CloudFormation stack.</span></h1>
+            <p class="h-lede">Deploy Honua's single-architecture stack — CloudFront + WAFv2, private VPC origin, internal ALB, ECS Fargate ARM64 (Graviton), encrypted RDS PostgreSQL 16 with PostGIS, private S3, and static SPA Console at <code>/console</code> — directly in your own AWS account with zero Redis and zero standing vendor IAM access.</p>
+            <p>Everything runs inside your AWS VPC on your AWS bill. Leave <code>ServerImageUri</code> empty to run the immutable ARM64 image digest pinned by the release template. Supported regions: <code>us-east-1</code> (1 stack), <code>us-east-2</code>, and <code>us-west-2</code> (2 stacks with companion <code>waf.yaml</code> in <code>us-east-1</code>).</p>
+            <div class="h-actions">
+              <a class="h-button" href="#presets">Choose a 1-click preset ↓</a>
+              <a class="h-button h-button-secondary" href="#configurator">Open browser configurator ↓</a>
+              <a class="h-button h-button-secondary" href="docs/guides/deploy/aws-launch-stack/">Full operator reference</a>
+            </div>
+          </div>
+          <div class="h-term" role="group" aria-label="Honua AWS CloudFormation ARM64 architecture overview">
+            <div class="h-term-head"><span>aws arm64 architecture · deploy.yaml</span><span>zero redis · zero public alb</span></div>
+            <pre class="h-term-body" tabindex="0"><span class="info">EDGE</span>     Amazon CloudFront + AWS WAFv2 (Contain / Strict)
+         ├─ /console/* ──▶ Private S3 static SPA (version-locked)
+         └─ API / GIS  ──▶ CloudFront Private VPC Origin
+
+<span class="ok">COMPUTE</span>  Internal ALB (no public IP) ──▶ ECS Fargate ARM64 (Graviton)
+         Native AOT container · non-root · read-only rootfs
+         Optional AWS Batch on Fargate (EnableBatch=false default)
+
+<span class="p">DATA</span>     Encrypted RDS PostgreSQL 16 + PostGIS (shared state &amp; jobs)
+         Private versioned S3 + AWS Backup (35-day retention) + KMS
+
+<span class="ok">GUARD</span>    Built-in Cognito MFA or External OIDC · Sealed admin secret
+         Independent 1-min Watchdog Lambda (NotifyOnly default)
+         AiProvider=None default · SupportTelemetry OFF by default</pre>
+          </div>
+        </div>
+      </section>
+
+      <div class="h-wrap h-rule">
+        <section class="h-section" id="presets" aria-labelledby="presets-title">
+          <div class="h-section-heading">
+            <div>
+              <span class="h-kicker">3 OPINIONATED LAUNCH STACK PRESETS</span>
+              <h2 id="presets-title">Pick a starting profile and launch in AWS Console.</h2>
+              <p>Each 1-click button opens AWS CloudFormation in <code>us-east-1</code> with the matching <code>Size</code>, <code>Availability</code>, and <code>Protection</code> presets pre-filled (exact parity with <code>render-launch-stack-url.py</code>). Need <code>us-east-2</code>, <code>us-west-2</code>, or custom CIDRs? Load any preset into the <a href="#configurator">zero-backend configurator</a> below.</p>
+            </div>
+          </div>
+
+          <div class="h-preset-grid">
+            <article class="h-preset-card" aria-labelledby="preset-starter-title">
+              <span class="h-preset-tag">Preset 01 · Evaluation / Single Team</span>
+              <h3 id="preset-starter-title">Starter Small</h3>
+              <p>Fastest path to a protected, self-hosted Honua stack with built-in Amazon Cognito MFA sign-in, CloudFront + WAFv2 <code>Contain</code> protection, and single-AZ RDS PostGIS.</p>
+              <dl class="h-preset-specs">
+                <dt>Size / HA</dt><dd><code>Small</code> · <code>Availability=Standard</code> · <code>ARM64</code></dd>
+                <dt>Protection</dt><dd><code>Contain</code> (WAFv2, Bot Control, Anti-DDoS, 90d logs)</dd>
+                <dt>Identity</dt><dd><code>Cognito</code> (auto-creates MFA admin pool for <code>AdminEmail</code>)</dd>
+                <dt>Console / AI</dt><dd>Static SPA at <code>/console</code> · <code>AiProvider=None</code></dd>
+                <dt>Est. AWS bill</dt><dd>~$180–$320/mo Standard idle (AWS charges directly)</dd>
+              </dl>
+              <div class="h-preset-actions">
+                <a class="h-button" data-preset-launch="starter" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-starter&amp;param_Size=Small&amp;param_Availability=Standard&amp;param_Protection=Contain&amp;param_CpuArchitecture=ARM64&amp;param_IdentityProvider=Cognito&amp;param_AdminEmail=gis-admin%40example.org" target="_blank" rel="noopener noreferrer">1-Click Launch Starter Small (us-east-1) ↗</a>
+                <div class="h-preset-subactions">
+                  <button class="h-button h-button-secondary" type="button" data-load-preset="starter">Customize in configurator</button>
+                  <a class="h-text-link" href="data/aws/params-starter.json" download>Download params-starter.json</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-preset-card" aria-labelledby="preset-prod-title">
+              <span class="h-preset-tag">Preset 02 · Multi-Department HA</span>
+              <h3 id="preset-prod-title">Production Medium + Hardened</h3>
+              <p>High-availability production posture with Multi-AZ RDS PostGIS, two NAT gateways, at least two Fargate ARM64 tasks, enterprise External OIDC, and <code>Strict</code> GIS WAFv2 rules.</p>
+              <dl class="h-preset-specs">
+                <dt>Size / HA</dt><dd><code>Medium</code> · <code>Availability=High</code> · <code>ARM64</code></dd>
+                <dt>Protection</dt><dd><code>Strict</code> (GIS payload rules, 365d logs, custom domain required)</dd>
+                <dt>Identity</dt><dd><code>External</code> OIDC (your corporate IdP with MFA)</dd>
+                <dt>Backups</dt><dd>35-day daily AWS Backup + <code>DatabaseDeletionProtection=true</code></dd>
+                <dt>Est. AWS bill</dt><dd>~$260–$480/mo base + High HA (Multi-AZ RDS &amp; 2 NATs)</dd>
+              </dl>
+              <div class="h-preset-actions">
+                <a class="h-button" data-preset-launch="prod" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-prod&amp;param_Size=Medium&amp;param_Availability=High&amp;param_Protection=Strict&amp;param_CpuArchitecture=ARM64&amp;param_IdentityProvider=External&amp;param_OpsNotificationEmail=gis-ops%40example.org&amp;param_DomainNames=gis.example.org" target="_blank" rel="noopener noreferrer">1-Click Launch Production Medium (us-east-1) ↗</a>
+                <div class="h-preset-subactions">
+                  <button class="h-button h-button-secondary" type="button" data-load-preset="prod">Customize in configurator</button>
+                  <a class="h-text-link" href="data/aws/params-prod.json" download>Download params-prod.json</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-preset-card" aria-labelledby="preset-dmz-title">
+              <span class="h-preset-tag h-preset-tag-amber">Preset 03 · Restricted Perimeter</span>
+              <h3 id="preset-dmz-title">DMZ / Private Admin</h3>
+              <p>Separates public map/feature traffic from administrative access. Installs an API-only spoke stack (<code>ConsoleBundleVersion=off</code>) on <code>2026.1-rc.2</code>, with native WAFv2 CIDR isolation arriving in RC.3.</p>
+              <dl class="h-preset-specs">
+                <dt>Size / HA</dt><dd><code>Medium</code> · <code>Availability=High</code> · <code>ARM64</code></dd>
+                <dt>Protection</dt><dd><code>Strict</code> + custom <code>DomainNames</code></dd>
+                <dt>Console</dt><dd><code>ConsoleBundleVersion=off</code> (API-only spoke; ready today)</dd>
+                <dt>Admin DMZ</dt><dd>Optional RC.3 WAFv2 <code>AdminAccess</code> / <code>AdminAllowedCidrs</code> (<code>#231</code>)</dd>
+                <dt>Identity</dt><dd><code>External</code> OIDC + <code>AdminCredentialAccess=Sealed</code></dd>
+              </dl>
+              <div class="h-preset-actions">
+                <a class="h-button" data-preset-launch="dmz" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-dmz&amp;param_Size=Medium&amp;param_Availability=High&amp;param_Protection=Strict&amp;param_CpuArchitecture=ARM64&amp;param_IdentityProvider=External&amp;param_OpsNotificationEmail=gis-secops%40example.org&amp;param_DomainNames=gis.example.org&amp;param_ConsoleBundleVersion=off" target="_blank" rel="noopener noreferrer">1-Click Launch DMZ / Private Admin (us-east-1) ↗</a>
+                <div class="h-preset-subactions">
+                  <button class="h-button h-button-secondary" type="button" data-load-preset="dmz">Customize in configurator</button>
+                  <a class="h-text-link" href="data/aws/params-dmz.json" download>Download params-dmz.json</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p class="h-note">Note: During the 2026.1 Release Candidate period, if Honua provided a design-partner template bucket URL or pinned RC digest, paste that Template S3 URL into the configurator below. On stable 2026.1 GA, the default template pins the signed ARM64 image digest automatically.</p>
+        </section>
+      </div>
+
+      <div class="h-wrap h-rule">
+        <section class="h-section" id="configurator" aria-labelledby="configurator-title">
+          <div class="h-section-heading">
+            <div>
+              <span class="h-kicker">ZERO-BACKEND STATIC JS CONFIGURATOR</span>
+              <h2 id="configurator-title">Generate your exact Launch Stack URL, <code>parameters.json</code>, and AWS CLI command.</h2>
+              <p>Answer a few deployment choices below to live-render a validated CloudFormation Launch Stack link, minimal <code>parameters.json</code> file, and copy-pasteable <code>aws cloudformation create-stack</code> command.</p>
+            </div>
+          </div>
+
+          <div class="h-cfg-privacy">
+            <strong>100% browser-local &amp; zero credentials:</strong> This configurator runs entirely in static JavaScript inside your browser. Zero network requests are made, zero cookies or storage are written, and no secrets, passwords, or AWS credentials are ever requested. Pass Secrets Manager ARNs directly in AWS CloudFormation or your private parameter file.
+          </div>
+
+          <div class="h-cfg-presets" role="group" aria-label="Load configurator preset">
+            <button class="h-cfg-pill is-active" type="button" data-preset-pill="starter" aria-pressed="true">Starter Small</button>
+            <button class="h-cfg-pill" type="button" data-preset-pill="prod" aria-pressed="false">Production Medium + Hardened</button>
+            <button class="h-cfg-pill" type="button" data-preset-pill="dmz" aria-pressed="false">DMZ / Private Admin</button>
+          </div>
+
+          <div class="h-cfg-layout" id="aws-configurator">
+            <div class="h-cfg-panel">
+              <h3>1. Deployment inputs</h3>
+              <div class="h-cfg-grid">
+                <label class="h-cfg-field">
+                  <span>Stack name</span>
+                  <input id="cfg-stack-name" type="text" value="honua-starter" autocomplete="off" spellcheck="false" />
+                  <small>Starts with a letter; letters, digits, hyphens.</small>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>AWS Region</span>
+                  <select id="cfg-region">
+                    <option value="us-east-1" selected>us-east-1 (N. Virginia · 1 stack)</option>
+                    <option value="us-east-2">us-east-2 (Ohio · 2 stacks + WAF)</option>
+                    <option value="us-west-2">us-west-2 (Oregon · 2 stacks + WAF)</option>
+                  </select>
+                  <small>Outside us-east-1 adds companion waf.yaml.</small>
+                </label>
+
+                <label class="h-cfg-field h-cfg-field-full">
+                  <span>Hosted template S3 URL</span>
+                  <input id="cfg-template-url" type="url" value="https://honua-templates-us-east-1.s3.us-east-1.amazonaws.com/templates/2026.1-rc.2/deploy.yaml" autocomplete="off" spellcheck="false" />
+                  <small>HTTPS S3 URL ending in <code>deploy.yaml</code> (validated identically to <code>render-launch-stack-url.py</code>).</small>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>Size</span>
+                  <select id="cfg-size">
+                    <option value="Small" selected>Small (1 team · ~$180–$320/mo)</option>
+                    <option value="Medium">Medium (multi-dept · ~$260–$480/mo)</option>
+                    <option value="Large">Large (org-wide · ~$460–$850/mo)</option>
+                  </select>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>Availability</span>
+                  <select id="cfg-availability">
+                    <option value="Standard" selected>Standard (1 NAT · Single-AZ RDS)</option>
+                    <option value="High">High (2+ tasks · 2 NATs · Multi-AZ RDS)</option>
+                  </select>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>Protection</span>
+                  <select id="cfg-protection">
+                    <option value="Watch">Watch (reduced WAF · 30d logs)</option>
+                    <option value="Contain" selected>Contain (default · WAF + Bot + 90d logs)</option>
+                    <option value="Strict">Strict (GIS payload WAF · 365d logs · custom domain)</option>
+                  </select>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>CPU Architecture</span>
+                  <select id="cfg-arch">
+                    <option value="ARM64" selected>ARM64 (AWS Graviton · recommended)</option>
+                    <option value="X86_64">X86_64 (Linux x86_64)</option>
+                  </select>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>Identity Provider</span>
+                  <select id="cfg-idp">
+                    <option value="Cognito" selected>Cognito (built-in MFA pool)</option>
+                    <option value="External">External (enterprise OIDC IdP)</option>
+                  </select>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>Console SPA (/console)</span>
+                  <select id="cfg-console">
+                    <option value="enabled" selected>Enabled (static SPA at /console)</option>
+                    <option value="off">Off (API-only spoke for central hub)</option>
+                  </select>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>Admin email (Cognito invite)</span>
+                  <input id="cfg-admin-email" type="email" value="gis-admin@example.org" placeholder="gis-admin@example.org" autocomplete="off" />
+                  <small>Required with Cognito; also receives alarms if Ops email is blank.</small>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>Ops alert email (optional)</span>
+                  <input id="cfg-ops-email" type="email" value="" placeholder="gis-ops@example.org" autocomplete="off" />
+                  <small>Dedicated SNS alarm &amp; budget mailbox.</small>
+                </label>
+
+                <label class="h-cfg-field h-cfg-field-full">
+                  <span>Custom DomainNames (optional, required for Strict)</span>
+                  <input id="cfg-domains" type="text" value="" placeholder="gis.example.org" autocomplete="off" spellcheck="false" />
+                  <small>Up to three comma-separated hostnames, no spaces. Empty serves on CloudFront's default domain.</small>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>Admin DMZ Perimeter</span>
+                  <select id="cfg-admin-access">
+                    <option value="Public" selected>Public (standard WAF protection)</option>
+                    <option value="IpAllowlist">IpAllowlist (CIDR-restricted /console, /admin, /mcp)</option>
+                    <option value="PrivateOnly">PrivateOnly (block admin routes at public edge)</option>
+                  </select>
+                  <small>Native WAFv2 DMZ rule tracked in <code>honua-marketplace#231</code>.</small>
+                </label>
+
+                <label class="h-cfg-field">
+                  <span>Optional Studio AI Provider</span>
+                  <select id="cfg-ai-provider">
+                    <option value="None" selected>None (disabled by default · recommended)</option>
+                    <option value="Bedrock">Bedrock (in-account AWS Bedrock)</option>
+                    <option value="OpenAI">OpenAI (your key via Secrets Manager ARN)</option>
+                    <option value="Anthropic">Anthropic (your key via Secrets Manager ARN)</option>
+                  </select>
+                </label>
+
+                <label class="h-cfg-field h-cfg-field-full" id="cfg-cidrs-group" hidden>
+                  <span>AdminAllowedCidrs (comma-separated IPv4 CIDRs)</span>
+                  <input id="cfg-admin-cidrs" type="text" value="" placeholder="203.0.113.0/24,198.51.100.0/24" autocomplete="off" spellcheck="false" />
+                  <small>Corporate VPN or bastion egress CIDRs permitted to reach <code>/console*</code>, <code>/admin*</code>, and <code>/mcp</code>.</small>
+                </label>
+              </div>
+            </div>
+
+            <div class="h-cfg-panel" aria-live="polite">
+              <h3>2. Live generated outputs</h3>
+              <div id="cfg-errors" role="alert" hidden></div>
+              <div id="cfg-warnings" role="status" hidden></div>
+
+              <div class="h-cfg-launch-bar">
+                <div id="cfg-companion-wrap" hidden>
+                  <a id="cfg-launch-companion" class="h-button h-button-secondary" href="#" target="_blank" rel="noopener noreferrer">1. Launch Companion waf.yaml (us-east-1) ↗</a>
+                </div>
+                <a id="cfg-launch-workload" class="h-button" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-starter&amp;param_Size=Small&amp;param_Availability=Standard&amp;param_Protection=Contain&amp;param_CpuArchitecture=ARM64" target="_blank" rel="noopener noreferrer">Launch Stack in AWS Console (us-east-1) ↗</a>
+              </div>
+
+              <div class="h-cfg-output-block">
+                <div class="h-cfg-output-head">
+                  <span>Generated Launch Stack URL</span>
+                  <div class="h-cfg-output-btns">
+                    <button class="h-cfg-mini-btn" id="cfg-copy-url" type="button">Copy URL</button>
+                  </div>
+                </div>
+                <pre class="h-cfg-code" id="cfg-out-url" tabindex="0">https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-starter&amp;param_Size=Small&amp;param_Availability=Standard&amp;param_Protection=Contain&amp;param_CpuArchitecture=ARM64</pre>
+              </div>
+
+              <div class="h-cfg-output-block">
+                <div class="h-cfg-output-head">
+                  <span>Minimal parameters.json</span>
+                  <div class="h-cfg-output-btns">
+                    <button class="h-cfg-mini-btn" id="cfg-copy-json" type="button">Copy JSON</button>
+                    <button class="h-cfg-mini-btn" id="cfg-download-json" type="button">Download .json</button>
+                  </div>
+                </div>
+                <pre class="h-cfg-code" id="cfg-out-json" tabindex="0">[
+  { "ParameterKey": "Size", "ParameterValue": "Small" },
+  { "ParameterKey": "Availability", "ParameterValue": "Standard" },
+  { "ParameterKey": "Protection", "ParameterValue": "Contain" },
+  { "ParameterKey": "CpuArchitecture", "ParameterValue": "ARM64" },
+  { "ParameterKey": "IdentityProvider", "ParameterValue": "Cognito" },
+  { "ParameterKey": "AdminEmail", "ParameterValue": "gis-admin@example.org" }
+]</pre>
+              </div>
+
+              <div class="h-cfg-output-block">
+                <div class="h-cfg-output-head">
+                  <span>AWS CLI command</span>
+                  <div class="h-cfg-output-btns">
+                    <button class="h-cfg-mini-btn" id="cfg-copy-cli" type="button">Copy CLI</button>
+                  </div>
+                </div>
+                <pre class="h-cfg-code" id="cfg-out-cli" tabindex="0">aws cloudformation create-stack \
+  --region us-east-1 \
+  --stack-name honua-starter \
+  --template-url "https://honua-templates-us-east-1.s3.us-east-1.amazonaws.com/templates/2026.1-rc.2/deploy.yaml" \
+  --capabilities CAPABILITY_IAM \
+  --parameters file://parameters.json</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="h-wrap h-rule">
+        <section class="h-section" id="starter-templates" aria-labelledby="starter-templates-title">
+          <div class="h-section-heading">
+            <div>
+              <span class="h-kicker">MINIMAL STARTER PARAMETER FILES</span>
+              <h2 id="starter-templates-title">Copy-pasteable <code>parameters.json</code> &amp; AWS CLI snippets.</h2>
+              <p>Keep your IaC repository concise: specify only the essential operator parameters and leave <code>ServerImageUri</code> unset so each template version pins its verified ARM64 container digest.</p>
+            </div>
+          </div>
+
+          <div class="h-snippet-grid">
+            <article class="h-snippet-card">
+              <div class="h-snippet-head">
+                <strong>params-starter.json</strong>
+                <div class="h-cfg-output-btns">
+                  <button class="h-cfg-mini-btn" type="button" data-copy-target="snippet-starter">Copy</button>
+                  <a class="h-cfg-mini-btn" href="data/aws/params-starter.json" download>Download</a>
+                </div>
+              </div>
+              <pre id="snippet-starter" tabindex="0">[
+  { "ParameterKey": "Size", "ParameterValue": "Small" },
+  { "ParameterKey": "Availability", "ParameterValue": "Standard" },
+  { "ParameterKey": "Protection", "ParameterValue": "Contain" },
+  { "ParameterKey": "CpuArchitecture", "ParameterValue": "ARM64" },
+  { "ParameterKey": "IdentityProvider", "ParameterValue": "Cognito" },
+  { "ParameterKey": "AdminEmail", "ParameterValue": "gis-admin@example.org" }
+]</pre>
+              <div class="h-snippet-cli"><code>aws cloudformation create-stack --region us-east-1 --stack-name honua-starter --template-url "$TEMPLATE_URL" --capabilities CAPABILITY_IAM --parameters file://params-starter.json</code></div>
+            </article>
+
+            <article class="h-snippet-card">
+              <div class="h-snippet-head">
+                <strong>params-prod.json</strong>
+                <div class="h-cfg-output-btns">
+                  <button class="h-cfg-mini-btn" type="button" data-copy-target="snippet-prod">Copy</button>
+                  <a class="h-cfg-mini-btn" href="data/aws/params-prod.json" download>Download</a>
+                </div>
+              </div>
+              <pre id="snippet-prod" tabindex="0">[
+  { "ParameterKey": "Size", "ParameterValue": "Medium" },
+  { "ParameterKey": "Availability", "ParameterValue": "High" },
+  { "ParameterKey": "Protection", "ParameterValue": "Strict" },
+  { "ParameterKey": "CpuArchitecture", "ParameterValue": "ARM64" },
+  { "ParameterKey": "IdentityProvider", "ParameterValue": "External" },
+  { "ParameterKey": "OpsNotificationEmail", "ParameterValue": "gis-ops@example.org" },
+  { "ParameterKey": "DomainNames", "ParameterValue": "gis.example.org" },
+  { "ParameterKey": "OidcAuthority", "ParameterValue": "https://login.example.org/realms/honua" },
+  { "ParameterKey": "OidcClientId", "ParameterValue": "honua-console" },
+  { "ParameterKey": "OidcClientSecretArn", "ParameterValue": "&lt;PASTE_SECRETS_MANAGER_ARN&gt;" }
+]</pre>
+              <div class="h-snippet-cli"><code># Replace OidcAuthority, OidcClientId, and OidcClientSecretArn before running:
+aws cloudformation create-stack --region us-east-1 --stack-name honua-prod --template-url "$TEMPLATE_URL" --capabilities CAPABILITY_IAM --parameters file://params-prod.json</code></div>
+            </article>
+
+            <article class="h-snippet-card">
+              <div class="h-snippet-head">
+                <strong>params-dmz.json</strong>
+                <div class="h-cfg-output-btns">
+                  <button class="h-cfg-mini-btn" type="button" data-copy-target="snippet-dmz">Copy</button>
+                  <a class="h-cfg-mini-btn" href="data/aws/params-dmz.json" download>Download</a>
+                </div>
+              </div>
+              <pre id="snippet-dmz" tabindex="0">[
+  { "ParameterKey": "Size", "ParameterValue": "Medium" },
+  { "ParameterKey": "Availability", "ParameterValue": "High" },
+  { "ParameterKey": "Protection", "ParameterValue": "Strict" },
+  { "ParameterKey": "CpuArchitecture", "ParameterValue": "ARM64" },
+  { "ParameterKey": "IdentityProvider", "ParameterValue": "External" },
+  { "ParameterKey": "OpsNotificationEmail", "ParameterValue": "gis-secops@example.org" },
+  { "ParameterKey": "DomainNames", "ParameterValue": "gis.example.org" },
+  { "ParameterKey": "ConsoleBundleVersion", "ParameterValue": "off" },
+  { "ParameterKey": "OidcAuthority", "ParameterValue": "https://login.example.org/realms/honua" },
+  { "ParameterKey": "OidcClientId", "ParameterValue": "honua-console" },
+  { "ParameterKey": "OidcClientSecretArn", "ParameterValue": "&lt;PASTE_SECRETS_MANAGER_ARN&gt;" }
+]</pre>
+              <div class="h-snippet-cli"><code># Replace OidcAuthority, OidcClientId, and OidcClientSecretArn before running (add AdminAccess/AdminAllowedCidrs on RC.3+ templates):
+aws cloudformation create-stack --region us-east-1 --stack-name honua-dmz --template-url "$TEMPLATE_URL" --capabilities CAPABILITY_IAM --parameters file://params-dmz.json</code></div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="h-wrap h-rule">
+        <section class="h-section" id="walkthrough" aria-labelledby="walkthrough-title">
+          <div class="h-section-heading">
+            <div>
+              <span class="h-kicker">STEP-BY-STEP DEPLOYMENT WALKTHROUGH</span>
+              <h2 id="walkthrough-title">From Launch Stack to verified health check and clean teardown.</h2>
+              <p>Typical creation time for <code>Size=Small</code> / <code>Availability=Standard</code> in <code>us-east-1</code> is 18–33 minutes (CloudFront distribution and RDS PostGIS initialization take most of the time).</p>
+            </div>
+          </div>
+
+          <div class="h-cells">
+            <div>
+              <span class="h-desig">Step 01 · Prerequisites</span>
+              <h3>Account check &amp; region choice</h3>
+              <p>Start in a non-production AWS account in <code>us-east-1</code> (1 stack). Check whether your account already has a CloudTrail trail (pass its ARN via <code>ExistingCloudTrailArn</code> to avoid duplicate trail billing) and confirm any existing GuardDuty detector has Runtime Monitoring enabled.</p>
+            </div>
+            <div>
+              <span class="h-desig">Step 02 · Create stack</span>
+              <h3>Review parameters &amp; acknowledge IAM</h3>
+              <p>Open your Launch Stack URL (or run the AWS CLI command), review the resources, acknowledge <code>CAPABILITY_IAM</code> (the template creates zero named IAM roles and zero standing vendor cross-account trust), and wait for <code>CREATE_COMPLETE</code>.</p>
+            </div>
+            <div>
+              <span class="h-desig">Step 03 · Verify &amp; sign in</span>
+              <h3>Check <code>/healthz/ready</code> &amp; Console</h3>
+              <p>Open the stack's <code>HonuaUrl</code> output and verify <code>/healthz/ready</code> returns HTTP 200. Sign in at <code>ConsoleUrl</code> using the temporary Cognito invitation sent to <code>AdminEmail</code> (MFA enrollment is mandatory) or your External OIDC IdP after registering <code>OidcCallbackUrl</code>.</p>
+            </div>
+            <div>
+              <span class="h-desig">Step 04 · Alerts &amp; hardening</span>
+              <h3>Confirm SNS alerts &amp; review Trust Center</h3>
+              <p>Confirm the AWS SNS subscription email sent to <code>OpsNotificationEmail</code> (or <code>AdminEmail</code>) so watchdog and CloudWatch alarms deliver. Keep <code>AiProvider=None</code> and <code>SupportTelemetry</code> OFF until explicitly approved; review our <a href="trust.html#responsibility">AWS shared-responsibility security guidance</a>.</p>
+            </div>
+          </div>
+
+          <div class="h-callout">
+            <p><strong>Clean teardown checklist:</strong> Export any PostGIS data and S3 files you need before deleting the stack. Under <code>Contain</code> and <code>Strict</code>, deletion protection is active on RDS and the ALB: first update the stack with <code>DatabaseDeletionProtection=false</code> (and switch to <code>Watch</code> if removing load-balancer protection), then delete the workload stack (and any companion <code>waf.yaml</code> stack afterwards). Retained KMS keys, S3 buckets, Secrets Manager key rings, and AWS Backup recovery points continue billing until intentionally cleaned up. See the <a href="docs/guides/deploy/aws-launch-stack/">full AWS Launch Stack operator guide</a> for recovery and teardown details.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="h-wrap h-rule">
+        <section class="h-section h-two-col" aria-labelledby="next-steps-title">
+          <div>
+            <span class="h-kicker">SECURITY, PRIVACY &amp; SUPPORT</span>
+            <h2 id="next-steps-title">Built for security reviews from day one.</h2>
+            <p>Review Honua's <a href="trust.html">Security &amp; AI Guardrails Trust Center</a> for verifiable supply-chain proofs, Cosign signature verification, 5 deterministic AI guardrails outside the model, and our Top-12 CISO Q&amp;A bank, or inspect our <a href="privacy.html">Privacy &amp; Telemetry Policy</a> (zero geodata collected by default, opt-in telemetry OFF).</p>
+            <div class="h-actions">
+              <a class="h-button" href="trust.html">Open Trust Center</a>
+              <a class="h-button h-button-secondary" href="design-partners.html">Join beta or design partner pilot</a>
+              <a class="h-button h-button-secondary" href="privacy.html">Privacy &amp; telemetry policy</a>
+            </div>
+          </div>
+          <div class="h-sheet h-sheet-wide">
+            <dl>
+              <dt>Architecture</dt><dd>ECS Fargate ARM64 (Graviton) + RDS PostgreSQL 16 / PostGIS · zero Redis</dd>
+              <dt>Supported regions</dt><dd><code>us-east-1</code> (1 stack) · <code>us-east-2</code> &amp; <code>us-west-2</code> (+ <code>waf.yaml</code> in us-east-1)</dd>
+              <dt>Admin security</dt><dd><code>AdminCredentialAccess=Sealed</code> · Cognito MFA or External OIDC · four-eyes approvals</dd>
+              <dt>Data residency</dt><dd>100% inside your AWS VPC · <code>AiProvider=None</code> &amp; <code>SupportTelemetry</code> OFF by default</dd>
+              <dt>Billing</dt><dd>Billed directly by AWS to your account · <code>Licensing__Mode=Disabled</code> in 2026.1</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="h-footer"><div class="h-footer-top"><a class="h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><p>Spatial systems, reimagined.</p><a href="mailto:info@honua.io">info@honua.io ↗</a></div><div class="h-footer-links"><a href="capabilities.html">Capabilities &amp; evidence</a><a href="security.html">Security</a><a href="trust.html">Trust</a><a href="https://github.com/honua-io/honua-server/releases">Releases</a><a href="https://github.com/honua-io/honua-server/discussions">Community</a><a href="privacy.html">Privacy &amp; cookies</a><a href="terms.html">Terms</a><button data-cookie-reset="" type="button">Cookie settings</button></div><div class="h-footer-bottom"><p>Server: Fair Core License (FCL-1.0-ALv2). Other platform components: Apache 2.0.<br/>Mobile SDK and Collect are experimental.</p></div></footer>
+  </body>
+</html>
