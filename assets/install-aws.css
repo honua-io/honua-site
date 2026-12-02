@@ -1,0 +1,60 @@
+/* AWS CloudFormation ARM64 Install Guide & zero-backend configurator.
+   Scoped under .h-site using Honua's Geodetic ocean palette tokens only. */
+
+.h-site .h-preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1px;background:var(--h-line);border:1px solid var(--h-line);margin-top:28px}
+.h-site .h-preset-card{display:flex;flex-direction:column;gap:14px;padding:24px;background:var(--h-surface);min-width:0}
+.h-site .h-preset-tag{display:inline-block;align-self:flex-start;padding:4px 8px;border:1px solid var(--honua-teal);font:500 11px/1.2 var(--h-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--honua-teal-bright);background:var(--h-bg)}
+.h-site .h-preset-tag-amber{border-color:var(--honua-amber);color:var(--honua-amber-bright)}
+.h-site .h-preset-card h3{margin:0;font-size:21px;line-height:1.2;color:var(--h-ink)}
+.h-site .h-preset-card p{margin:0;font-size:15px;line-height:1.6;color:var(--h-muted)}
+.h-site .h-preset-specs{margin:4px 0 0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;border-top:1px solid var(--h-line);padding-top:12px;font-size:13px;line-height:1.5}
+.h-site .h-preset-specs dt{font:500 11px/1.6 var(--h-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--h-muted)}
+.h-site .h-preset-specs dd{margin:0;color:var(--h-ink)}
+.h-site .h-preset-actions{margin-top:auto;padding-top:14px;border-top:1px solid var(--h-line);display:flex;flex-direction:column;gap:10px}
+.h-site .h-preset-subactions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.h-site .h-cfg-privacy{margin-top:16px;padding:14px 18px;border:1px solid var(--h-line);border-left:3px solid var(--honua-teal-bright);background:var(--h-surface);font-size:14px;line-height:1.6;color:var(--h-ink)}
+.h-site .h-cfg-privacy strong{color:var(--honua-teal-bright)}
+
+.h-site .h-cfg-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.h-site .h-cfg-pill{cursor:pointer;padding:9px 14px;border:1px solid var(--h-line);background:var(--h-surface);color:var(--h-ink);font:500 12px/1.2 var(--h-mono);letter-spacing:.06em;text-transform:uppercase}
+.h-site .h-cfg-pill:hover{border-color:var(--honua-teal-bright)}
+.h-site .h-cfg-pill.is-active{border-color:var(--honua-teal-bright);background:var(--honua-teal);color:var(--honua-on-accent)}
+
+.h-site .h-cfg-layout{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,52fr);gap:24px;margin-top:20px;align-items:start}
+.h-site .h-cfg-panel{border:1px solid var(--h-line);background:var(--h-surface);padding:22px}
+.h-site .h-cfg-panel h3{margin:0 0 14px;font-size:17px;line-height:1.25;color:var(--h-ink)}
+.h-site .h-cfg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.h-site .h-cfg-field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--h-muted)}
+.h-site .h-cfg-field-full{grid-column:1/-1}
+.h-site .h-cfg-field span{font:500 11px/1.4 var(--h-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--h-ink)}
+.h-site .h-cfg-field small{font-size:12px;line-height:1.45;color:var(--h-muted)}
+.h-site .h-cfg-field input,.h-site .h-cfg-field select{width:100%;padding:10px 12px;border:1px solid var(--h-line);background:var(--h-bg);color:var(--h-ink);font:500 14px/1.4 var(--h-mono)}
+.h-site .h-cfg-field input:focus,.h-site .h-cfg-field select:focus{outline:2px solid var(--honua-teal-bright);outline-offset:1px}
+
+.h-site .h-cfg-msg{margin:0 0 10px;padding:12px 14px;border:1px solid var(--h-line);font-size:13px;line-height:1.55}
+.h-site .h-cfg-msg-err{border-left:3px solid var(--honua-danger);background:var(--h-bg);color:var(--honua-danger)}
+.h-site .h-cfg-msg-warn{border-left:3px solid var(--honua-amber-bright);background:var(--h-bg);color:var(--honua-amber-bright)}
+
+.h-site .h-cfg-output-block{margin-top:18px;border:1px solid var(--h-line);background:var(--h-bg)}
+.h-site .h-cfg-output-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--h-line);font:500 11px/1.4 var(--h-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--h-muted);flex-wrap:wrap}
+.h-site .h-cfg-output-btns{display:flex;gap:8px;flex-wrap:wrap}
+.h-site .h-cfg-mini-btn{cursor:pointer;padding:6px 10px;border:1px solid var(--h-line);background:var(--h-surface);color:var(--h-ink);font:500 11px/1.2 var(--h-mono);letter-spacing:.06em;text-transform:uppercase}
+.h-site .h-cfg-mini-btn:hover{border-color:var(--honua-teal-bright);color:var(--honua-teal-bright)}
+.h-site .h-cfg-code{margin:0;padding:14px 16px;font:500 12.5px/1.65 var(--h-mono);color:var(--h-ink);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px}
+.h-site .h-cfg-launch-bar{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.h-site .h-button.is-disabled{opacity:.45;pointer-events:none}
+
+.h-site .h-snippet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:24px}
+.h-site .h-snippet-card{border:1px solid var(--h-line);background:var(--h-surface);display:flex;flex-direction:column}
+.h-site .h-snippet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--h-line);flex-wrap:wrap}
+.h-site .h-snippet-head strong{font-size:14px;color:var(--h-ink)}
+.h-site .h-snippet-card pre{margin:0;padding:14px 16px;font:500 12px/1.6 var(--h-mono);color:var(--h-ink);background:var(--h-bg);overflow-x:auto;flex:1}
+.h-site .h-snippet-cli{padding:12px 16px;border-top:1px solid var(--h-line);font:500 12px/1.55 var(--h-mono);color:var(--h-muted);overflow-wrap:anywhere}
+
+@media(max-width:1024px){
+  .h-site .h-cfg-layout{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .h-site .h-cfg-grid{grid-template-columns:1fr}
+}
