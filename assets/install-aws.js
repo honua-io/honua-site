@@ -33,10 +33,25 @@ function readFormState() {
   return state;
 }
 
+const SAFE_CONSOLE_ORIGINS = new Map([
+  ['https://us-east-1.console.aws.amazon.com', 'https://us-east-1.console.aws.amazon.com'],
+  ['https://us-east-2.console.aws.amazon.com', 'https://us-east-2.console.aws.amazon.com'],
+  ['https://us-west-2.console.aws.amazon.com', 'https://us-west-2.console.aws.amazon.com'],
+]);
+
+function setSafeConsoleHref(link, rawUrl) {
+  const parsed = new URL(rawUrl);
+  const safeOrigin = SAFE_CONSOLE_ORIGINS.get(parsed.origin);
+  if (!safeOrigin || !parsed.pathname.startsWith('/cloudformation/home')) {
+    throw new Error('Refused non-AWS Console URL');
+  }
+  link.href = `${safeOrigin}${parsed.pathname}${parsed.search}${parsed.hash}`;
+}
+
 function hydratePresetLinks() {
   for (const link of document.querySelectorAll('[data-preset-launch]')) {
     const preset = PRESETS[link.dataset.presetLaunch];
-    if (preset) link.href = buildLaunchUrls(preset).workloadUrl;
+    if (preset) setSafeConsoleHref(link, buildLaunchUrls(preset).workloadUrl);
   }
 }
 
@@ -79,14 +94,14 @@ function renderLaunchSection(state, errors) {
   }
   const { companionUrl, workloadUrl } = buildLaunchUrls(state);
   outputs.url = workloadUrl;
-  workloadLink.href = workloadUrl;
+  setSafeConsoleHref(workloadLink, workloadUrl);
   workloadLink.removeAttribute('aria-disabled');
   workloadLink.classList.remove('is-disabled');
   workloadLink.textContent = companionUrl
     ? `2. Launch Workload Stack (${state.region}) ↗`
     : `Launch Stack in AWS Console (${state.region}) ↗`;
   companionWrap.hidden = !companionUrl;
-  if (companionUrl) companionLink.href = companionUrl;
+  if (companionUrl) setSafeConsoleHref(companionLink, companionUrl);
   urlReadout.textContent = companionUrl
     ? `Step 1 (us-east-1 WAF):\n${companionUrl}\n\nStep 2 (${state.region} Workload):\n${workloadUrl}`
     : workloadUrl;
