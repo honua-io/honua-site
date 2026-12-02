@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Trust Center | Honua</title>
-    <meta name="description" content="How Honua protects the platform and your data: architecture, encryption, access control, residency, attestation status, and public evidence." />
-    <meta property="og:title" content="Trust Center | Honua" />
+    <title>Security &amp; AI Guardrails — Trust Center | Honua</title>
+    <meta name="description" content="Honua Trust Center: verifiable security badges, 5 deterministic AI guardrails, Cosign release verification, AWS checklist, and CISO Q&amp;A." />
+    <meta property="og:title" content="Security &amp; AI Guardrails — Trust Center | Honua" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://honua.io/trust.html" />
-    <meta property="og:description" content="How Honua protects the platform and your data: architecture, encryption, access control, residency, attestation status, and public evidence." />
+    <meta property="og:description" content="Honua Trust Center: verifiable security badges, 5 deterministic AI guardrails, Cosign release verification, AWS checklist, and CISO Q&amp;A." />
     <meta property="og:site_name" content="Honua" />
     <meta property="og:image" content="https://honua.io/assets/og-image.png" />
     <meta property="og:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Trust Center | Honua" />
-    <meta name="twitter:description" content="How Honua protects the platform and your data: architecture, encryption, access control, residency, attestation status, and public evidence." />
+    <meta name="twitter:title" content="Security &amp; AI Guardrails — Trust Center | Honua" />
+    <meta name="twitter:description" content="Honua Trust Center: verifiable security badges, 5 deterministic AI guardrails, Cosign release verification, AWS checklist, and CISO Q&amp;A." />
     <meta name="twitter:image" content="https://honua.io/assets/og-image.png" />
     <meta name="twitter:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
@@ -34,104 +34,376 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="bed-nav h-nav"><a aria-label="Honua home" class="brand h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation" class="nav-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="Primary" class="nav-groups" id="primary-navigation"><a href="architecture.html">How it works</a><a href="demos.html">Demos</a><a href="editions.html">Editions</a><a href="blog.html">Blog</a><a href="https://docs.honua.io/">Docs</a><a href="https://github.com/honua-io">GitHub</a><a class="h-button" data-analytics-destination="index.html#contact" data-analytics-event="cta_click" data-analytics-label="nav_contact" href="index.html#contact">Talk to us<span aria-hidden="true">↗</span></a></nav></header>
 
-    <main id="main-content" tabindex="-1"><header class="h-wrap h-article-hero"><h1>How Honua protects the platform and your data.</h1><p class="h-lede">This page summarizes Honua's security posture for buyers and security reviewers: architecture, encryption, access control, data residency, attestation status, and the public evidence behind each claim. Every statement here describes what exists today; nothing on this page is a certification claim.</p><p class="h-note"><strong>Report a vulnerability:</strong> <a href="mailto:security@honua.io">security@honua.io</a> · <a href="https://github.com/honua-io/.github/blob/main/SECURITY.md">Security Policy</a> · <a href="/.well-known/security.txt">security.txt</a></p><p class="h-small">Last updated: July 27, 2026</p></header><div class="h-wrap h-article-layout"><aside class="h-article-aside"><span class="h-kicker">ON THIS PAGE</span><nav aria-label="Page contents"><a href="#at-a-glance">Posture at a glance</a><a href="#architecture">Security architecture</a><a href="#encryption">Encryption &amp; data protection</a><a href="#access-control">Access control &amp; authentication</a><a href="#residency">Data residency</a><a href="#sub-processors">Sub-processors</a><a href="#incident-response">Vulnerability disclosure &amp; incident response</a><a href="#sdlc">Secure development &amp; supply chain</a><a href="#attestations">Standards &amp; attestations</a><a href="#compliance-pack">Request the compliance pack</a><a href="#evidence">Public evidence &amp; external validators</a><a href="#responsibility">Shared responsibility &amp; current scope</a><a href="#ai-assurance">AI security assurance</a></nav></aside>
+    <main id="main-content" tabindex="-1"><header class="h-wrap h-article-hero"><h1>Security &amp; AI Guardrails Trust Center.</h1><p class="h-lede">How Honua protects your geospatial platform and data with deterministic controls enforced outside any AI model. Every badge, control, and receipt on this page is strictly gated on verifiable public evidence — zero vaporware and no un-audited certification claims.</p><p class="h-note"><strong>Report a vulnerability:</strong> <a href="mailto:security@honua.io">security@honua.io</a> · <a href="https://github.com/honua-io/.github/blob/main/SECURITY.md">Security Policy</a> · <a href="/.well-known/security.txt">security.txt</a> · <a href="privacy.html">Privacy &amp; Telemetry Policy</a></p><p class="h-small">Last updated: December 2, 2026</p></header><div class="h-wrap h-article-layout"><aside class="h-article-aside"><span class="h-kicker">ON THIS PAGE</span><nav aria-label="Page contents"><a href="#badges">Verifiable security badges</a><a href="#ai-guardrails">5 deterministic AI guardrails</a><a href="#framework-alignment">AI framework alignment</a><a href="#verify-releases">Verify signed releases</a><a href="#shared-responsibility-checklist">AWS deployment checklist</a><a href="#ciso-qa">Enterprise CISO Q&amp;A (Top 12)</a><a href="#at-a-glance">Posture at a glance</a><a href="#architecture">Security architecture</a><a href="#encryption">Encryption &amp; data protection</a><a href="#access-control">Access control &amp; authentication</a><a href="#residency">Data residency</a><a href="#sub-processors">Sub-processors</a><a href="#incident-response">Vulnerability disclosure &amp; IR</a><a href="#sdlc">Secure development &amp; supply chain</a><a href="#attestations">Standards &amp; attestations</a><a href="#compliance-pack">Request the compliance pack</a><a href="#evidence">Public evidence &amp; validators</a><a href="#responsibility">Shared responsibility &amp; scope</a><a href="#ai-assurance">AI security assurance</a></nav></aside>
 <article class="h-prose">
+
+<section id="badges"><h2>Verifiable security badges &amp; proofs</h2>
+      <p>Honua enforces a strict <strong>zero-vaporware badge policy</strong>: a badge is displayed as live only when backed by an independently inspectable public score, code invariant, or signed CI receipt. Upcoming registrations and partner reviews are labeled explicitly as in progress.</p>
+
+      <div class="h-badge-group-label">Live &amp; verifiable today</div>
+      <div class="h-badge-grid">
+        <div class="h-badge-card">
+          <div class="h-badge-top">
+            <span class="h-badge-pill h-badge-pill-live">Live</span>
+          </div>
+          <h3>OpenSSF Scorecard</h3>
+          <p>Automated weekly supply-chain security checks on <code>honua-io/honua-server</code> (pinned-SHA workflows, branch protection, code review, vulnerability scanning).</p>
+          <a class="h-badge-link" href="https://scorecard.dev/viewer/?uri=github.com/honua-io/honua-server" target="_blank" rel="noopener noreferrer">Inspect live Scorecard ↗</a>
+        </div>
+
+        <div class="h-badge-card">
+          <div class="h-badge-top">
+            <span class="h-badge-pill h-badge-pill-live">Live</span>
+          </div>
+          <h3>SLSA Build Provenance &amp; Sigstore Cosign</h3>
+          <p>Keyless OIDC Cosign <code>.bundle</code> attestations and <code>gitsign</code> signed release tags in <code>honua-io/honua-release</code>, verifiable offline against Sigstore Fulcio/Rekor.</p>
+          <a class="h-badge-link" href="#verify-releases">Verification commands ↓</a>
+        </div>
+
+        <div class="h-badge-card">
+          <div class="h-badge-top">
+            <span class="h-badge-pill h-badge-pill-live">Live</span>
+          </div>
+          <h3>CycloneDX SBOM + OpenVEX</h3>
+          <p>Machine-readable CycloneDX/SPDX bills of materials (<code>bom.cdx.json</code>) and OpenVEX advisories built by CI (<code>gate-sbom.yml</code> / <code>gate-security.yml</code>) and signed with release assets.</p>
+          <a class="h-badge-link" href="https://github.com/honua-io/honua-release/releases" target="_blank" rel="noopener noreferrer">Inspect release assets ↗</a>
+        </div>
+
+        <div class="h-badge-card">
+          <div class="h-badge-top">
+            <span class="h-badge-pill h-badge-pill-live">Live</span>
+          </div>
+          <h3>Agent Default-Deny &amp; Zero AI Editing</h3>
+          <p><code>ADR-0028</code> removes AI source-data feature editing; live <code>security-agent-default-deny</code> CI tests every mutating route; universal four-eyes <code>AllowSelfApproval=false</code> merged in <code>honua-server#9919</code>.</p>
+          <a class="h-badge-link" href="#ai-guardrails">Inspect 5 guardrail layers ↓</a>
+        </div>
+      </div>
+
+      <div class="h-badge-group-label">In progress / targeted at 2026.1 GA (not claimed live yet)</div>
+      <div class="h-badge-grid">
+        <div class="h-badge-card h-badge-card-pending">
+          <div class="h-badge-top">
+            <span class="h-badge-pill h-badge-pill-pending">In Progress · 2026.1 GA</span>
+          </div>
+          <h3>OpenSSF Best Practices</h3>
+          <p>Project enrollment and criteria documentation are underway. The verified Best Practices badge will link here only after public registration is published.</p>
+        </div>
+
+        <div class="h-badge-card h-badge-card-pending">
+          <div class="h-badge-top">
+            <span class="h-badge-pill h-badge-pill-pending">In Progress · 2026.1 GA</span>
+          </div>
+          <h3>CSA STAR Level 1 (CAIQ v4)</h3>
+          <p>CAIQ v4 self-assessment is drafted from Honua's CCM v4 control register. The public CSA STAR registry listing will be linked here once submitted and live.</p>
+        </div>
+
+        <div class="h-badge-card h-badge-card-pending">
+          <div class="h-badge-top">
+            <span class="h-badge-pill h-badge-pill-pending">In Progress · 2026.1 GA</span>
+          </div>
+          <h3>AWS Qualified Software / FTR</h3>
+          <p>Gated strictly until AWS Foundational Technical Review (FTR) approval is formally granted for the 2026.1 CloudFormation container product.</p>
+        </div>
+      </div>
+</section>
+
+<section id="ai-guardrails"><h2>5 deterministic AI guardrails outside the model</h2>
+      <p>Prompt instructions alone are not a security boundary. Honua enforces five deterministic security layers in server, database, and infrastructure code outside any language model:</p>
+      <ol class="h-layer-list">
+        <li>
+          <span class="h-layer-num">Layer 01 · Identity, AuthZ &amp; Row-Level Security</span>
+          <h3>Database-enforced tenant isolation &amp; field redaction</h3>
+          <p>Pre-tenant fail-closed bearer validation (<code>McpBearerAuthenticationEndpointExtensions</code>), actor+tenant+authority session binding (<code>McpAuthorizationHelper</code>), PostgreSQL Row-Level Security (<code>PostgresRlsPolicyStore</code>), and server-enforced <code>HiddenSchemaFieldNames</code> run before any query result reaches an AI client or model.</p>
+        </li>
+        <li>
+          <span class="h-layer-num">Layer 02 · Least Agency</span>
+          <h3>Zero AI source-data editing (ADR-0028) &amp; fail-closed guardrail ladder</h3>
+          <p>AI feature-editing tools (<code>honua_edit_features</code>) are physically removed from <code>McpDataAccessSurface</code> under <a href="https://github.com/honua-io/honua-server/blob/trunk/docs/internal/contributor/adr/0028-ai-data-editing-not-allowed.md">ADR-0028</a>. <code>DefaultGuardrailLadder</code> orders actions from <code>DirectExecute &lt; RequiresApproval &lt; Blocked</code> and fails closed to <code>Blocked</code> for unknown operations. Destructive geoprocessing is gated by an explicit safe allowlist (<code>ADR-0064</code> / <code>ProcessDestructiveClassifier</code>). Every candidate is live-tested with an agent key across all mutating routes via <code>gate-agent-safety.yml</code> (<code>security-agent-default-deny</code>).</p>
+        </li>
+        <li>
+          <span class="h-layer-num">Layer 03 · Control / Data-Flow Separation</span>
+          <h3>Default-deny model egress, zero shared agent memory, zero in-process custom code</h3>
+          <p><code>StudioAiProxy</code> defaults OFF (<code>AiProvider=None</code>). <code>AiDisclosurePolicy</code> denies all non-loopback model egress unless an exact non-wildcard operator approval matches provider, destination, model, use case, and operator-asserted <code>WorkloadDataClassification</code>. Honua ships no cross-user persistent agent memory or shared vector database. Custom code never executes in-process (<code>ADR-0063</code>; isolated AWS Batch opt-in only, <code>EnableBatch=false</code> default).</p>
+        </li>
+        <li>
+          <span class="h-layer-num">Layer 04 · Deterministic Parsing &amp; Compute Bounds</span>
+          <h3>AST, stream-grammar, and spatial-budget guards</h3>
+          <p><code>FilterParserGuard</code> caps spatial filter ASTs (20,000 expression nodes, 50,000 geometry vertices, 5 MiB geometry text). <code>GeoprocessingExecutorOptions</code> caps processing jobs (100,000 layer vertices, 4M topology work units, 50 MiB artifacts, 300s execution timeout). <code>StudioAiStreamGrammarValidator</code> validates every streamed event with a finite-state machine and rejects forged provenance, while <code>StudioAiProxyConfiguration</code> bounds request/response size, event counts, and timeouts.</p>
+        </li>
+        <li>
+          <span class="h-layer-num">Layer 05 · Human Oversight &amp; Forensic Integrity</span>
+          <h3>Four-eyes human approval, kill-switch, HMAC audit chains &amp; Ed25519 transcripts</h3>
+          <p>Operation proposals carry fixed-time SHA-256 evidence seals (<code>OperationProposalEvidenceValidator</code>) so previewed plans cannot be swapped before execution. Universal non-self-approval (<code>Operations:Approval:AllowSelfApproval=false</code> default) and browser-only human approval enforcement (<code>RefuseNonHumanTransport</code> rejecting <code>/mcp</code> and API-key self-approvals) are merged on <code>honua-server</code> trunk (<a href="https://github.com/honua-io/honua-server/pull/9919">PR #9919</a> / <a href="https://github.com/honua-io/honua-server/issues/9884">#9884</a>). Global ops autonomy falls back to <code>ProposeOnly</code> (<code>ADR-0062</code>; <code>WatchdogMode=NotifyOnly</code> default). Every audit record chains with keyed HMAC-SHA256 (<code>AuditEntryHasher</code>) and Studio AI transcripts sign canonically with Ed25519 (<code>StudioAiTranscriptSigner</code>).</p>
+        </li>
+      </ol>
+      <div class="h-callout-boundary">
+        <strong>Honest pre-GA boundaries:</strong> Honua never claims complete immunity to prompt injection — our architecture bounds blast radius outside the model rather than relying on fragile prompt filters. Runtime <code>Mcp:Enabled</code> opt-in kill-switch and authenticated MCP discovery defaults (<code>Mcp:RequireAuthForDiscovery</code>) are tracked pre-GA in <a href="https://github.com/honua-io/honua-server/issues/9939">honua-server#9939</a> and are not claimed as shipped until merged in a pinned release.
+      </div>
+</section>
+
+<section id="framework-alignment"><h2>Cross-framework AI guardrails alignment</h2>
+      <div class="h-callout-boundary">
+        <strong>Control-to-Evidence Alignment Only (Not a Certification):</strong> The mappings below document internal control-to-evidence alignment backed by source invariants and CI receipts. Honua is <strong>not</strong> third-party audited or certified for SOC&nbsp;2 Type II, ISO/IEC&nbsp;27001, ISO/IEC&nbsp;42001, FedRAMP, or an EU AI Act Notified Body conformity assessment.
+      </div>
+      <div class="h-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+      <caption class="h-sr-only">AI security framework control-to-evidence alignment summary</caption>
+      <thead><tr><th scope="col">Framework</th><th scope="col">Posture</th><th scope="col">Primary deterministic controls &amp; evidence</th><th scope="col">Honest pre-GA / customer boundary</th></tr></thead>
+      <tbody>
+      <tr><td><strong>OWASP Top 10 for Agentic Applications (<code>ASI01–ASI10</code>)</strong></td><td>Control-to-Evidence Alignment</td><td><code>ADR-0028</code> (zero AI editing), <code>DefaultGuardrailLadder</code>, <code>ADR-0063</code>/<code>0064</code>, <code>AllowSelfApproval=false</code> (<code>#9919</code>), <code>security-agent-default-deny</code> live CI gate, Ed25519 transcripts, HMAC audit chain, <code>WatchdogMode=NotifyOnly</code>.</td><td>Pre-GA items tracked openly: runtime <code>Mcp:Enabled</code> / discovery auth (<code>#9939</code>), untrusted JSON framing for Studio prompt metadata.</td></tr>
+      <tr><td><strong>OWASP Top 10 for LLM Applications (<code>LLM01–LLM10</code>, 2025)</strong></td><td>Control-to-Evidence Alignment</td><td><code>AiDisclosurePolicy</code> default-deny egress, <code>PostgresRlsPolicyStore</code>, <code>FilterParserGuard</code>, <code>StudioAiStreamGrammarValidator</code>, <code>GroundCandidatesTool</code>, Cosign/SBOM supply chain. <code>LLM04</code> (training) and <code>LLM08</code> (vector DB) are architecturally <code>N/A</code>.</td><td>Never claims complete prompt-injection immunity; customer owns model provider DPA/ZDR and domain review of outputs.</td></tr>
+      <tr><td><strong>NIST AI RMF 1.0, AI 600-1 &amp; NIST CAISI (2026)</strong></td><td>Control-to-Evidence Alignment</td><td>Human-only release promotion gates, <code>ADR-0028</code>/<code>0062</code>/<code>0063</code>/<code>0064</code>, dual-model white-hat &amp; agent-safety CI gates, cryptographic actor identity, hard intent-vs-execution separation, tamper-evident HMAC logging.</td><td>Short-lived RFC 8707 audience hardening &amp; <code>Mcp:RequireAuthForDiscovery</code> tracked pre-GA (<code>#9939</code>).</td></tr>
+      <tr><td><strong>MITRE ATLAS (Agentic &amp; Indirect Injection TTPs)</strong></td><td>Control-to-Evidence Alignment</td><td>Blast-radius containment for <code>AML.T0051</code>, <code>T0053/54</code>, <code>T0058</code>, <code>T0024/48</code>, <code>T0010/47</code>, and <code>T0029/34</code> via guardrail ladder, RLS, egress allowlist, spatial ceilings, and signed supply chain.</td><td>Expanded indirect-injection CI channels (feature attributes, STAC metadata) scheduled alongside GA hardening.</td></tr>
+      <tr><td><strong>ISO/IEC 42001 (AIMS)</strong></td><td>Control-to-Evidence Alignment (Not certified)</td><td>Threat-modeled ADRs, candidate-bound CI receipts, operator disclosure policies, four-eyes approval (<code>#9919</code>), and documented shared responsibility.</td><td>Does not hold ISO/IEC 42001 certification; formal registrar audit is post-GA. Customer owns domain-specific AI impact assessment.</td></tr>
+      <tr><td><strong>EU AI Act (Art. 12, 14, 50)</strong></td><td>Control-to-Evidence Alignment (Not certified)</td><td>Art. 12 HMAC audit chain + Ed25519 transcripts + CloudTrail/Bedrock log buckets; Art. 14 human stop buttons (<code>ADR-0062</code>, <code>AiProvider=None</code>, <code>#9919</code>); Art. 50 provenance &amp; agent audit distinction.</td><td>Not a Notified Body conformity assessment. Customer configures log retention, trained human approvers, and end-user notices.</td></tr>
+      </tbody>
+      </table></div>
+      <p>For source-pinned control mappings and remaining verification items, inspect the <a href="ai-assurance.html">AI Security Assurance</a> ledger. Candidate-bound, Cosign-signed release packs (<code>ai-guardrails-evidence-pack.json</code> and <code>AI-GUARDRAILS-COMPLIANCE-CHECKLIST.md</code>) are tracked for 2026.1-rc.3 / GA in <a href="https://github.com/honua-io/honua-release/issues/1643">honua-release#1643</a>.</p>
+</section>
+
+<section id="verify-releases"><h2>Independently verify signed releases</h2>
+      <p>Do not rely on a static PDF. Download release artifacts directly from <a href="https://github.com/honua-io/honua-release/releases">Honua Releases</a> and verify their cryptographic signatures with <a href="https://docs.sigstore.dev/cosign/verifying/verify/">Cosign</a> and <a href="https://docs.sigstore.dev/signing/gitsign/">gitsign</a> against GitHub Actions OIDC identity:</p>
+      <pre tabindex="0"><code># 1. Verify keyless Cosign signatures on release artifacts (bom.cdx.json, platform-lock.json, gate-report.json)
+#    (Signed ai-guardrails-evidence-pack.json &amp; AI-GUARDRAILS-COMPLIANCE-CHECKLIST.md join at 2026.1-rc.3 / GA)
+for artifact in platform-manifest.yaml bom.cdx.json gate-report.json; do
+  cosign verify-blob "${artifact}" \
+    --bundle "${artifact}.bundle" \
+    --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+    --certificate-identity-regexp "^https://github\\.com/honua-io/honua-release/\\.github/workflows/"
+done
+
+# 2. Verify signed git release tags in honua-io/honua-release
+gitsign verify-tag "2026.1-rc.2" \
+  --certificate-oidc-issuer "https://token.actions.githubusercontent.com"</code></pre>
+      <p class="h-small">Note: Signed <code>.bundle</code> assets are attached on promoted signed releases (for example <code>honua-2026.1</code> and upcoming signed <code>2026.1</code> GA releases); check each release's asset list on GitHub Releases.</p>
+</section>
+
+<section id="shared-responsibility-checklist"><h2>Customer shared-responsibility AWS deployment checklist</h2>
+      <p>When deploying Honua into your own AWS account with CloudFormation (<code>deploy.yaml</code>), security controls split cleanly between what Honua enforces deterministically in code and what your team configures in AWS:</p>
+      <div class="h-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+      <caption class="h-sr-only">Customer shared-responsibility AWS CloudFormation deployment hardening checklist</caption>
+      <thead><tr><th scope="col">Control domain</th><th scope="col">What Honua enforces deterministically</th><th scope="col">What you configure &amp; verify in AWS</th></tr></thead>
+      <tbody>
+      <tr><td><strong>1. Studio AI enablement &amp; egress</strong></td><td><code>StudioAiProxy</code> defaults OFF (<code>AiProvider=None</code>); <code>AiDisclosurePolicy</code> denies non-loopback model egress without exact approval; Ed25519 transcript signing &amp; stream-grammar FSM.</td><td>Leave <code>AiProvider=None</code> unless approved. If enabling Amazon Bedrock, set explicit <code>AiModel</code>, <code>AiWorkloadDataClassification</code>, and a private encrypted <code>AiInvocationLogBucketName</code>.</td></tr>
+      <tr><td><strong>2. MCP agent surface &amp; governance</strong></td><td><code>ADR-0028</code> removes AI feature editing; <code>DefaultGuardrailLadder</code> &amp; <code>ADR-0064</code> fail closed; actor+tenant+authority session binding.</td><td>Never issue shared-human or wildcard credentials to agents; bind distinct agent subjects. <em>(Pre-GA CloudFormation toggles <code>EnableMcp</code> and <code>McpRequireAuthForDiscovery</code> are tracked in <code>honua-server#9939</code> / <code>honua-marketplace#231</code>.)</em></td></tr>
+      <tr><td><strong>3. Admin &amp; Console network perimeter</strong></td><td>Admin and Console routes isolate under <code>/console/*</code>, <code>/admin*</code>, <code>/api/v1/admin*</code>; CloudFront + WAFv2 <code>Protection=Contain</code> default; private VPC origin with internal ALB (no public ALB).</td><td>Use <code>Protection=Strict</code> with custom <code>DomainNames</code> + <code>AcmCertificateArn</code> and explicit <code>AllowedBrowserOrigins</code> for regulated stacks; set <code>ConsoleBundleVersion=off</code> on API-only spoke stacks. <em>(Native WAFv2 <code>AdminAllowedCidrs</code> / <code>AdminAccess</code> DMZ rule is tracked pre-GA in <code>honua-marketplace#231</code>.)</em></td></tr>
+      <tr><td><strong>4. Identity, MFA &amp; four-eyes approvals</strong></td><td>SHA-256 evidence-sealed proposals; universal four-eyes <code>AllowSelfApproval=false</code> and browser-only review (<code>honua-server#9919</code>); <code>AdminCredentialAccess=Sealed</code> default.</td><td>Configure <code>IdentityProvider=External</code> (your enterprise OIDC IdP with phishing-resistant MFA) or keep Cognito MFA enforced; map least-privilege roles via <code>OidcRoleClaimType</code>; maintain at least two distinct human approvers.</td></tr>
+      <tr><td><strong>5. Watchdog &amp; ops autonomy</strong></td><td><code>ADR-0062</code> kill-switch; Watchdog IAM policy denies ECS task-definition mutation.</td><td>Keep <code>WatchdogMode=NotifyOnly</code> (default) for read/alert-only monitoring, or <code>NotInstalled</code> for zero-egress air-gapped VPCs; confirm the SNS subscription on <code>OpsNotificationEmail</code>.</td></tr>
+      <tr><td><strong>6. Support telemetry &amp; break-glass access</strong></td><td><code>SupportTelemetry</code> defaults OFF (<code>Enabled=false</code>; zero phone-home); <code>deploy.yaml</code> creates zero standing vendor IAM trust.</td><td>Keep <code>SupportTelemetry</code> OFF in restricted networks (see <a href="privacy.html#optional-telemetry-and-support">Privacy &amp; Telemetry Policy</a>). Deploy optional <code>support-role.yaml</code> only per active ticket with a unique <code>sts:ExternalId</code> and delete the stack immediately on ticket closure.</td></tr>
+      <tr><td><strong>7. Encryption, audit logs &amp; backups</strong></td><td>Non-root container, read-only rootfs, <code>DatabaseDeletionProtection=true</code>, 35-day daily AWS Backup default, HMAC-SHA256 audit chain.</td><td>Supply <code>CustomerKmsKeyArn</code> at install, attach <code>ExistingCloudTrailArn</code>, opt into <code>EnableVaultLock=true</code> + cross-account <code>CopyToVaultArn</code> for immutable backups, and run <code>cosign verify-blob</code> before upgrading.</td></tr>
+      </tbody>
+      </table></div>
+</section>
+
+<section id="ciso-qa"><h2>Enterprise CISO security Q&amp;A bank (Top 12)</h2>
+      <p>Concise, evidence-backed answers to the twelve questions security and procurement teams ask first:</p>
+      <div class="h-qa-list">
+        <details class="h-qa" open>
+          <summary><span class="h-qa-idx">Q01</span>Can an AI model or prompt-injected MCP agent modify or delete our authoritative GIS data?</summary>
+          <div class="h-qa-body">
+            <p><strong>No — architecturally impossible on Honua's MCP surface.</strong> Feature-editing tools (<code>honua_edit_features</code>) were physically removed from <code>McpDataAccessSurface</code>, and Honua exposes only the read/governed-proposal MCP surface. Every release candidate is live-tested with an agent key against every mutating route to prove zero direct mutations succeed.</p>
+            <p class="h-qa-proof">Evidence: honua-server ADR-0028 · McpDataAccessSurface.cs · gate-agent-safety.yml (security-agent-default-deny)</p>
+          </div>
+        </details>
+
+        <details class="h-qa" open>
+          <summary><span class="h-qa-idx">Q02</span>How do you defend against indirect prompt injection hidden in feature attributes, layer names, or logs?</summary>
+          <div class="h-qa-body">
+            <p>We do <strong>not</strong> rely on regex filters or LLM-as-a-judge theater as our primary boundary. Honua bounds blast radius deterministically outside the model: no AI feature-editing tools (<code>ADR-0028</code>), fail-closed guardrail ladder (<code>Blocked</code> for unknown actions), default-deny external egress (<code>AiDisclosurePolicy</code>), strict AST and stream-grammar validation (<code>FilterParserGuard</code>, <code>StudioAiStreamGrammarValidator</code>), and human-in-the-loop proposals. We never claim complete immunity to prompt injection.</p>
+            <p class="h-qa-proof">Evidence: DefaultGuardrailLadder.cs · AiDisclosurePolicy.cs · StudioAiStreamGrammarValidator.cs · gate-agent-safety.yml</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q03</span>Does Honua send our geospatial data, prompts, or telemetry to Honua or third-party AI vendors?</summary>
+          <div class="h-qa-body">
+            <p><strong>No, not by default.</strong> <code>StudioAiProxy</code> defaults OFF (<code>AiProvider=None</code>), <code>AiDisclosurePolicy</code> denies all non-loopback model egress without explicit operator approval and workload classification, and optional outbound <code>SupportTelemetry</code> defaults OFF (<code>Enabled=false</code>). Honua runs entirely inside your AWS VPC with zero phone-home license check in 2026.1.</p>
+            <p class="h-qa-proof">Evidence: deploy.yaml (AiProvider=None) · AiDisclosurePolicy.cs · Privacy &amp; Telemetry Policy (/privacy)</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q04</span>Can an AI agent approve its own dangerous change or trick an API into bypassing human review?</summary>
+          <div class="h-qa-body">
+            <p><strong>No.</strong> Proposals are SHA-256 evidence-sealed (<code>OperationProposalEvidenceValidator</code> checks <code>RequestedBy != ApprovedBy</code>, tenant match, expiry, and current proposer key authority) so previewed plans cannot be swapped at execution. Universal four-eyes separation (<code>Operations:Approval:AllowSelfApproval=false</code> default) and browser-only review enforcement (<code>RefuseNonHumanTransport</code> rejecting <code>/mcp</code> and API-key approvals) are merged on <code>honua-server</code> trunk in PR <code>#9919</code> (<code>#9884</code>).</p>
+            <p class="h-qa-proof">Evidence: OperationProposalEvidenceValidator.cs · honua-server PR #9919 · ADR-0064</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q05</span>Do Honua staff or internal automation hold production signing keys, merge rights, or AWS access to customer stacks?</summary>
+          <div class="h-qa-body">
+            <p><strong>No.</strong> Protected branches require pull-request review and CI gates; release promotion verifies live GitHub environment approval settings (<code>prevent_self_review=true</code>, human reviewer required) before keyless OIDC signing. <code>deploy.yaml</code> creates <strong>zero</strong> standing vendor IAM trust. Optional post-install <code>support-role.yaml</code> is strictly read/diagnostic with explicit IAM <code>Deny</code> fences on S3 data objects, Secrets Manager values, KMS decryption, and infrastructure changes, scoped to a per-ticket <code>sts:ExternalId</code>.</p>
+            <p class="h-qa-proof">Evidence: honua-release promotion gates · deploy.yaml (zero cross-account trust) · support-role.yaml</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q06</span>What prevents a CI compromise from pushing a tampered update into our AWS account?</summary>
+          <div class="h-qa-body">
+            <p>Customer stacks are <strong>pull-only</strong> — Honua has zero push IAM access to your AWS account. Releases ship keyless Cosign-signed manifests, CycloneDX/SPDX SBOMs, OpenVEX advisories, and <code>gitsign</code>-verified tags backed by Sigstore/Rekor, and <code>ServerImageUri</code> enforces immutable <code>@sha256:</code> digests (tags are refused). Any future opt-in automated micro-patching is post-GA (<code>2026.1.1</code>) and planned to require dual-trust verification (Sigstore SLSA provenance plus offline-root TUF co-signing) via CloudFormation Change Sets.</p>
+            <p class="h-qa-proof">Evidence: promote.yml · Cosign .bundle assets · deploy.yaml ServerImageUri @sha256 pattern</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q07</span>How can our team respond quickly to a zero-day CVE in a specific protocol or dependency?</summary>
+          <div class="h-qa-body">
+            <p>Honua publishes advisories via GitHub Security Advisories and runs automated SBOM/Trivy/OSV vulnerability scans against release images. Operators can update <code>ServerImageUri</code> to a patched <code>@sha256:</code> digest via a standard CloudFormation stack update with ECS automatic rollback. A sub-5-minute runtime protocol/MCP kill-switch (<code>Protocols:Enabled</code> / <code>Mcp:Enabled</code>) is tracked pre-GA in <a href="https://github.com/honua-io/honua-server/issues/9939">honua-server#9939</a> and <a href="https://github.com/honua-io/honua-marketplace/issues/231">honua-marketplace#231</a>.</p>
+            <p class="h-qa-proof">Evidence: GitHub Security Advisories · gate-security.yml · honua-server#9939 (pre-GA)</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q08</span>What is our continuity and lock-in risk if Honua is unavailable?</summary>
+          <div class="h-qa-body">
+            <p><strong>Zero operational lock-in or remote kill-switch.</strong> Your stack runs 100% independently in your AWS account on standard AWS primitives (ECS Fargate, RDS PostgreSQL/PostGIS, CloudFront/WAFv2, ALB, S3). 2026.1 runs with <code>Licensing__Mode=Disabled</code> (zero license server dependency), and Honua Server ships under the Fair Core License (FCL-1.0-ALv2, converting to Apache 2.0 after two years) with Apache 2.0 SDKs and standard PostGIS storage.</p>
+            <p class="h-qa-proof">Evidence: deploy.yaml · LICENSE (FCL-1.0-ALv2) · docs/INSTALL-2026.1.md</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q09</span>What forensic audit logs and AI transcripts exist for investigations and EU AI Act Art. 12?</summary>
+          <div class="h-qa-body">
+            <p>Administrative, API, and MCP events write to a keyed <strong>HMAC-SHA256 hash-chained audit ledger</strong> (<code>AuditEntryHasher</code>) designed to detect record deletion or tampering. Studio AI emits <strong>Ed25519 cryptographically signed canonical transcripts</strong> (<code>honua.studio-ai.transcript.v1</code>). AWS infrastructure telemetry routes to your customer-owned <code>ExistingCloudTrailArn</code>, CloudWatch Logs, and optional <code>AiInvocationLogBucketName</code>.</p>
+            <p class="h-qa-proof">Evidence: AuditEntryHasher.cs · McpAccessAudit.cs · StudioAiTranscriptSigner.cs · deploy.yaml audit parameters</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q10</span>Do you hold SOC 2 Type II, ISO 27001, or ISO/IEC 42001 certification?</summary>
+          <div class="h-qa-body">
+            <p><strong>Not yet — and we will never display an un-earned badge.</strong> Our control program is anchored on CSA CCM v4 with OWASP ASVS Level 1 self-attested and SIG Lite available on request. Formal third-party penetration testing and SOC&nbsp;2 Type II / ISO registrar audits are planned post-GA. Ahead of those audits, we publish verifiable source-pinned mappings and machine-checked release evidence packs with explicit non-certification disclaimers.</p>
+            <p class="h-qa-proof">Evidence: Standards &amp; Attestations table below · ai-assurance.html · honua-release#1643</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q11</span>How can our security team independently verify your release claims instead of trusting marketing copy?</summary>
+          <div class="h-qa-body">
+            <p>Inspect the public source repositories directly, view the live <a href="https://scorecard.dev/viewer/?uri=github.com/honua-io/honua-server">OpenSSF Scorecard</a>, review per-capability test receipts on the <a href="https://honua-io.github.io/honua-evidence/">Capability Evidence Index</a>, and run <code>cosign verify-blob</code> and <code>gitsign verify-tag</code> against release assets from <a href="https://github.com/honua-io/honua-release/releases">GitHub Releases</a> using the commands in <a href="#verify-releases">Verify signed releases</a>.</p>
+            <p class="h-qa-proof">Evidence: GitHub Releases (.bundle) · OpenSSF Scorecard · Capability Evidence Index</p>
+          </div>
+        </details>
+
+        <details class="h-qa">
+          <summary><span class="h-qa-idx">Q12</span>How do you prevent automated monitoring or patching from corrupting PostGIS or causing an outage?</summary>
+          <div class="h-qa-body">
+            <p><code>WatchdogMode</code> defaults to <code>NotifyOnly</code> (zero autonomous server mutation), and the watchdog IAM role explicitly denies ECS task-definition modification. <code>DatabaseDeletionProtection=true</code> and stack deletion safeguards protect RDS PostgreSQL and retained S3 buckets, backed by 35-day daily AWS Backup recovery points and ECS deployment circuit-breaker rollback. Live AWS fault-recovery and kill-switch hold tests run continuously in <code>gate-runs-itself.yml</code>.</p>
+            <p class="h-qa-proof">Evidence: deploy.yaml (WatchdogMode=NotifyOnly, DatabaseDeletionProtection=true) · gate-runs-itself.yml</p>
+          </div>
+        </details>
+      </div>
+</section>
+
 <section id="at-a-glance"><h2>Posture at a glance</h2>
       <div class="h-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <caption class="h-sr-only">Honua security posture at a glance</caption>
       <thead><tr><th scope="col">Topic</th><th scope="col">Position</th></tr></thead>
       <tbody>
-      <tr><td>Deployment model</td><td>Customer-managed self-host by default; you run Honua in your own cloud account.</td></tr>
-      <tr><td>Workload data access</td><td>In the default self-hosted deployment, Honua has no default access to your workload data. Enabled AI features can send supplied context, report summaries or imagery to the model provider you configure; review the <a href="ai-assurance.html#limitations">AI data-flow responsibilities</a>.</td></tr>
-      <tr><td>Control framework</td><td>Security program anchored on the CSA Cloud Controls Matrix (CCM) v4.</td></tr>
-      <tr><td>Certifications</td><td>None yet. CSA STAR Level 1 self-assessment in progress; OWASP ASVS Level 1 self-attested. No SOC 2 or ISO 27001 certification today.</td></tr>
+      <tr><td>Deployment model</td><td>Customer-managed self-host by default; you run Honua in your own AWS account.</td></tr>
+      <tr><td>Workload data access</td><td>In the default self-hosted deployment, Honua has zero access to your workload data and outbound <code>SupportTelemetry</code> is OFF by default. Enabled AI features can send supplied context, report summaries or imagery to the model provider you configure; review the <a href="ai-assurance.html#limitations">AI data-flow responsibilities</a>.</td></tr>
+      <tr><td>Control framework</td><td>Security program anchored on the CSA Cloud Controls Matrix (CCM) v4, with AI guardrails aligned to OWASP Agentic/LLM, NIST AI RMF/600-1/CAISI, MITRE ATLAS, ISO/IEC 42001, and EU AI Act Art. 12/14/50.</td></tr>
+      <tr><td>Certifications</td><td>None yet. CSA STAR Level 1 self-assessment, OpenSSF Best Practices, and AWS FTR are in progress / targeted at 2026.1 GA; OWASP ASVS Level 1 is self-attested. No third-party SOC&nbsp;2, ISO&nbsp;27001, or ISO/IEC&nbsp;42001 certification today.</td></tr>
       <tr><td>Vulnerability reports</td><td><a href="mailto:security@honua.io">security@honua.io</a>; acknowledgment target within three business days; safe harbor for good-faith research.</td></tr>
       </tbody>
       </table></div></section>
+
 <section id="architecture"><h2>Security architecture</h2>
       <p>Honua Server is a single .NET runtime in which every public protocol surface (GeoServices REST, OGC APIs, WFS/WMS/WMTS, OData, STAC, tiles, gRPC, MCP) is a thin adapter over shared, centrally audited pipelines. Security-relevant behavior is implemented once, not per protocol:</p>
       <ul class="h-prose-list">
       <li><strong>Shared enforcement pipelines.</strong> Query, edit, metadata, raster, and process execution flow through canonical pipelines, so authorization, validation, error mapping, and telemetry cannot silently diverge between protocols.</li>
-      <li><strong>Input validation and parameterized data access.</strong> Requests pass shared validation middleware (injection, path-traversal, and encoding pattern checks) and all database access uses parameterized queries; filter parsers are recursion-depth-capped.</li>
+      <li><strong>Input validation and parameterized data access.</strong> Requests pass shared validation middleware (injection, path-traversal, and encoding pattern checks) and all database access uses parameterized queries; filter parsers are AST- and recursion-depth-capped.</li>
       <li><strong>Error hygiene.</strong> A global exception pipeline maps failures to safe problem responses; SQL text, stack traces, filesystem paths, and connection strings are never returned to clients.</li>
       <li><strong>Hardened build discipline.</strong> The server builds with warnings-as-errors and enforced architecture tests; changes land only through peer-reviewed pull requests on protected branches.</li>
       <li><strong>Threat modeling.</strong> STRIDE threat models are maintained for the primary attack surfaces (feature access, administration, process/job execution, import/export, and rendering), and residual risks are tracked to closure in the engineering backlog.</li>
       </ul></section>
+
 <section id="encryption"><h2>Encryption &amp; data protection</h2>
       <ul class="h-prose-list">
       <li><strong>In transit.</strong> The server enforces HTTPS redirection and emits HSTS (one year, including subdomains); HTTP Basic credentials are only accepted over HTTPS; mutual TLS with client certificates is available for service-to-service traffic.</li>
-      <li><strong>At rest.</strong> In the customer-managed default, at-rest encryption is provided by your data stores and cloud key management (PostgreSQL/PostGIS volumes, object storage). Honua's deployment guidance documents this expectation explicitly; Honua never holds your data-encryption keys.</li>
-      <li><strong>Secrets.</strong> Configuration uses secret references resolved at runtime against managed secret stores (AWS Secrets Manager, Azure Key Vault). No plaintext secrets in code; org-wide secret scanning with push protection guards the repositories.</li>
-      <li><strong>Data minimization.</strong> The public website collects evaluation-inquiry and Preview trial enquiry form submissions, consent-gated analytics, and the basic server logs inherent to hosting (collected by the hosting provider independently of analytics consent), all described in the <a href="privacy.html">privacy notice</a>. Product telemetry stays inside your deployment (OpenTelemetry to the backend you configure).</li>
+      <li><strong>At rest.</strong> In the customer-managed default, at-rest encryption is provided by your data stores and cloud key management (PostgreSQL/PostGIS volumes, object storage, rotating KMS key or <code>CustomerKmsKeyArn</code>). Honua never holds your data-encryption keys.</li>
+      <li><strong>Secrets.</strong> Configuration uses secret references resolved at runtime against managed secret stores (AWS Secrets Manager). No plaintext secrets in code; org-wide secret scanning with push protection guards the repositories.</li>
+      <li><strong>Data minimization.</strong> The public website collects evaluation-inquiry and Preview trial enquiry form submissions, consent-gated analytics, and the basic server logs inherent to hosting (collected by the hosting provider independently of analytics consent), all described in the <a href="privacy.html">privacy notice</a>. Product telemetry stays inside your deployment (OpenTelemetry to the backend you configure), and optional outbound <code>SupportTelemetry</code> is OFF by default.</li>
       </ul></section>
+
 <section id="access-control"><h2>Access control &amp; authentication</h2>
       <ul class="h-prose-list">
       <li><strong>Role-based access control in one place.</strong> Authorization is enforced in a shared pipeline, at service, layer, field, job, and mutation scope, rather than by per-endpoint discipline. Denied decisions are logged.</li>
       <li><strong>Durable role storage.</strong> Role assignments persist in a PostgreSQL-backed store and survive restarts.</li>
-      <li><strong>Authentication options.</strong> Scoped API keys by default; the public source implements single-provider and multi-provider OIDC with custom claim-to-role mapping. All catalog entitlements are active in 2026.1; Pro/Enterprise assignments are 2026.2 intent; mutual-TLS client certificates are supported. OIDC remains off until configured.</li>
-      <li><strong>Request accountability.</strong> Administrative and mutating requests pass through audit-logging middleware with correlation IDs; in customer-managed deployments, long-term log retention is handled by the logging pipeline you attach.</li>
+      <li><strong>Authentication options.</strong> Scoped API keys, built-in Amazon Cognito MFA on AWS Launch Stack, or single-provider and multi-provider external OIDC with custom claim-to-role mapping; mutual-TLS client certificates are supported.</li>
+      <li><strong>Request accountability.</strong> Administrative, mutating, and MCP requests pass through keyed HMAC-SHA256 hash-chained audit logging with correlation IDs; in customer-managed deployments, long-term log retention is handled by the logging pipeline you attach.</li>
       <li><strong>Organizational access.</strong> Honua staff access to organizational and cloud-administrative systems requires MFA and follows least-privilege with joiner/mover/leaver revocation.</li>
       </ul></section>
+
 <section id="residency"><h2>Data residency</h2>
-      <p>Because Honua is customer-managed by default, residency is under your control: your data lives in the cloud accounts and regions you choose and does not transit Honua-operated infrastructure. Honua staff have no default access to customer workload data. Any future Honua-managed hosting offering will publish its own residency commitments before launch.</p></section>
+      <p>Because Honua is customer-managed by default, residency is under your control: your data lives in the cloud accounts and regions you choose and does not transit Honua-operated infrastructure. Honua staff have zero default access to customer workload data. Any future Honua-managed hosting offering will publish its own residency commitments before launch.</p></section>
+
 <section id="sub-processors"><h2>Sub-processors</h2>
       <p>In the self-hosted default there are no workload sub-processors to disclose: no third party processes your geospatial data on Honua's behalf, because Honua itself does not process it. Two narrower scopes do exist:</p>
       <ul class="h-prose-list">
       <li><strong>This website</strong> uses GitHub Pages (hosting), FormSubmit (contact-form delivery), and Google Analytics (consent-gated) as service providers, as described in the <a href="privacy.html">privacy notice</a>.</li>
       <li><strong>Commercial engagements.</strong> If a support or services contract requires Honua to process customer personal data, the applicable sub-processors are disclosed in that contract package, and a formal public sub-processor register will be published before any Honua-managed hosting offering launches.</li>
       </ul></section>
+
 <section id="incident-response"><h2>Vulnerability disclosure &amp; incident response</h2>
       <ul class="h-prose-list">
       <li><strong>Coordinated disclosure.</strong> Report vulnerabilities to <a href="mailto:security@honua.io">security@honua.io</a> per our <a href="https://github.com/honua-io/.github/blob/main/SECURITY.md">security policy</a> and <a href="/.well-known/security.txt">RFC 9116 security.txt</a>. We aim to acknowledge complete reports within three business days and provide safe harbor for good-faith research.</li>
       <li><strong>Incident response.</strong> An approved incident-response policy defines the detect → triage → contain → eradicate → recover → review lifecycle, with customer notification per contractual and legal obligations.</li>
       <li><strong>Detection surface.</strong> The server ships OpenTelemetry traces, metrics, and structured logs so your operations team can wire detection and alerting into your existing stack.</li>
       </ul></section>
+
 <section id="sdlc"><h2>Secure development &amp; supply chain</h2>
       <ul class="h-prose-list">
-      <li><strong>Change management.</strong> Protected-branch pull requests with repository-specific quality gates; the server build treats warnings as errors and enforces architecture and coverage checks.</li>
+      <li><strong>Change management.</strong> Protected-branch pull requests with repository-specific quality gates; the server build treats warnings as errors and enforces architecture and coverage checks; CI workflow actions are pinned to 40-character commit SHAs.</li>
       <li><strong>Automated scanning.</strong> CodeQL static analysis, Dependabot dependency alerts and security updates, and secret scanning with push protection are enabled across organization repositories where repository visibility and GitHub features permit; container images are scanned with Trivy and infrastructure-as-code with Checkov.</li>
-      <li><strong>Supply-chain pipeline.</strong> The release pipeline is configured to generate CycloneDX/SPDX bills of materials and keyless-sign the platform manifest and BOM with cosign. No promoted public release artifact is linked yet; this page will link the first signed release when it ships.</li>
-      <li><strong>Posture transparency.</strong> Selected public repositories publish OpenSSF Scorecard results (re-scored weekly), and OpenSSF Allstar monitors organization-wide repository-policy drift.</li>
+      <li><strong>Supply-chain pipeline.</strong> The release pipeline generates CycloneDX/SPDX bills of materials (<code>bom.cdx.json</code>) and OpenVEX advisories, keyless-signs release manifests and BOMs with Sigstore Cosign (<code>.bundle</code>), and signs release tags with <code>gitsign</code>. See <a href="#verify-releases">Verify signed releases</a>.</li>
+      <li><strong>Posture transparency.</strong> Public repositories publish weekly <a href="https://scorecard.dev/viewer/?uri=github.com/honua-io/honua-server">OpenSSF Scorecard</a> results, and OpenSSF Allstar monitors organization-wide repository-policy drift.</li>
       </ul></section>
+
 <section id="attestations"><h2>Standards &amp; attestations</h2>
       <p>Honua's control program is anchored on the CSA Cloud Controls Matrix v4: controls, policies, and evidence are organized against CCM so the same register can later support SOC&nbsp;2, ISO&nbsp;27001, and NIST&nbsp;CSF work. The table states current status. Self-assessments are not audits, and Honua holds no third-party certification today.</p>
       <div class="h-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <caption class="h-sr-only">Standards and attestation status</caption>
       <thead><tr><th scope="col">Framework</th><th scope="col">Status</th><th scope="col">How to obtain</th></tr></thead>
       <tbody>
-      <tr><td>CSA STAR Level 1 (CAIQ v4 self-assessment)</td><td>In progress</td><td>The public STAR registry listing will be linked here once live.</td></tr>
+      <tr><td>CSA STAR Level 1 (CAIQ v4 self-assessment)</td><td>In progress (targeted at 2026.1 GA)</td><td>The public STAR registry listing will be linked here once live.</td></tr>
+      <tr><td>OpenSSF Best Practices</td><td>In progress (targeted at 2026.1 GA)</td><td>The public project badge will be linked here once registered.</td></tr>
+      <tr><td>AWS Qualified Software / FTR</td><td>In progress (targeted at 2026.1 GA)</td><td>Gated until AWS Foundational Technical Review approval is granted.</td></tr>
       <tr><td>OWASP ASVS v4.0.3 (application security)</td><td>Level 1 self-attested (June 2026); Level 2 gaps tracked</td><td>Self-assessment available on request via <a href="mailto:security@honua.io">security@honua.io</a>.</td></tr>
+      <tr><td>OWASP Agentic / LLM, NIST AI RMF, MITRE ATLAS, ISO 42001, EU AI Act</td><td>Control-to-evidence alignment (not third-party audited)</td><td>See <a href="#framework-alignment">AI framework alignment</a> and <a href="ai-assurance.html">AI Security Assurance</a>.</td></tr>
       <tr><td>NIST CSF / CIS Controls v8</td><td>In progress — first-pass gap assessments drafted</td><td>On request once finalized.</td></tr>
       <tr><td>SIG Lite questionnaire</td><td>Answered, cross-referenced to CCM v4</td><td>Available on request for active evaluations.</td></tr>
-      <tr><td>SOC 2 Type II</td><td>Planned — not started; no report exists</td><td>—</td></tr>
+      <tr><td>SOC 2 Type II / ISO 27001 / ISO 42001</td><td>Planned post-GA — no third-party audit report exists yet</td><td>—</td></tr>
       </tbody>
       </table></div>
       <p>An approved information-security policy set (information security, access control, incident response, change management/SDLC, data classification &amp; retention, business continuity, vendor management, acceptable use) backs the register; policies are shared with evaluating security teams on request.</p></section>
+
 <section id="compliance-pack"><h2>Request the compliance pack</h2>
-      <p>For a security review, Honua shares a compliance pack drawn from its private control repository. Every artifact in it is a <strong>self-attestation or internal working document. None is a third-party certification or audit report</strong>, and no SOC&nbsp;2, ISO&nbsp;27001, or equivalent certification exists today. Request it at <a href="mailto:security@honua.io">security@honua.io</a>; items marked in progress are shared once finalized.</p>
+      <p>For a security review, Honua shares a compliance pack drawn from its internal control register. Every artifact in it is a <strong>self-attestation or internal working document. None is a third-party certification or audit report</strong>, and no SOC&nbsp;2, ISO&nbsp;27001, ISO/IEC&nbsp;42001, or equivalent certification exists today. Request it at <a href="mailto:security@honua.io">security@honua.io</a>; items marked in progress are shared once finalized.</p>
       <div class="h-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <caption class="h-sr-only">Compliance pack artifacts and their availability</caption>
       <thead><tr><th scope="col">Artifact</th><th scope="col">What it is</th><th scope="col">Availability</th></tr></thead>
       <tbody>
       <tr><td>OWASP ASVS v4.0.3 self-assessment</td><td>Level 1 self-attested (published June 24, 2026), grounded in code review with per-chapter evidence paths; Level 2 gaps tracked as backlog. Self-attested, not audited.</td><td>On request</td></tr>
-      <tr><td>SIG Lite questionnaire (answered)</td><td>Pre-filled SIG Lite answers, first pass June 2026, derived row-by-row from the CCM v4 control register so answers never overstate register status.</td><td>On request for active evaluations</td></tr>
-      <tr><td>CSA CCM v4.0 control register</td><td>The master control register (statuses: implemented / partial / planned; last reviewed June 14, 2026) that every other artifact derives from, with a crosswalk toward SOC&nbsp;2, ISO&nbsp;27001, and NIST&nbsp;CSF.</td><td>Walked through with evaluating security teams on request</td></tr>
-      <tr><td>Information-security policy set</td><td>Eight approved policies (approved June 14, 2026): information security, access control, incident response, change management/SDLC, data classification &amp; retention, business continuity, vendor management, acceptable use.</td><td>On request under the terms of your evaluation</td></tr>
-      <tr><td>CAIQ v4.0.3 self-assessment (CSA STAR Level 1)</td><td>In draft, derived from the CCM register; not yet complete or submitted to the CSA STAR registry. Self-attested when published, not audited.</td><td>Once submitted; the public STAR listing will be linked here</td></tr>
-      <tr><td>NIST CSF 2.0 gap self-assessment</td><td>Program-level first-pass gap assessment (June 2026) with a scored function summary and remediation backlog.</td><td>Once finalized</td></tr>
-      <tr><td>CIS Controls v8 gap self-assessment</td><td>First-pass gap assessment against the Implementation Group 1 baseline (June 2026).</td><td>Once finalized</td></tr>
+      <tr><td>SIG Lite questionnaire (answered)</td><td>Pre-filled SIG Lite answers, derived row-by-row from the CCM v4 control register so answers never overstate register status.</td><td>On request for active evaluations</td></tr>
+      <tr><td>CSA CCM v4.0 control register</td><td>The master control register (statuses: implemented / partial / planned) that every other artifact derives from, with a crosswalk toward SOC&nbsp;2, ISO&nbsp;27001, and NIST&nbsp;CSF.</td><td>Walked through with evaluating security teams on request</td></tr>
+      <tr><td>Information-security policy set</td><td>Eight approved policies: information security, access control, incident response, change management/SDLC, data classification &amp; retention, business continuity, vendor management, acceptable use.</td><td>On request under the terms of your evaluation</td></tr>
+      <tr><td>CAIQ v4.0.3 self-assessment (CSA STAR Level 1)</td><td>In draft, derived from the CCM register; not yet submitted to the CSA STAR registry. Self-attested when published, not audited.</td><td>Once submitted; the public STAR listing will be linked here</td></tr>
+      <tr><td>NIST CSF 2.0 &amp; CIS Controls v8 gap assessments</td><td>Program-level first-pass gap assessments with scored summaries and remediation backlogs.</td><td>Once finalized</td></tr>
       </tbody>
       </table></div>
-      <p><strong>What we will not claim:</strong> none of the above is FedRAMP, StateRAMP, CJIS, SOC&nbsp;2, ISO&nbsp;27001, or any other certification, authorization, or third-party attestation. If your review requires a certification Honua does not hold, we will say so directly rather than approximate it.</p></section>
+      <p><strong>What we will not claim:</strong> none of the above is FedRAMP, StateRAMP, CJIS, SOC&nbsp;2, ISO&nbsp;27001, ISO/IEC&nbsp;42001, or any other certification, authorization, or third-party attestation. If your review requires a certification Honua does not hold, we will say so directly rather than approximate it.</p></section>
+
 <section id="evidence"><h2>Public evidence &amp; external validators</h2>
       <p>Prefer evidence you can check yourself. These surfaces are public and re-runnable:</p>
       <div class="h-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <caption class="h-sr-only">Public evidence surfaces and external validators</caption>
       <thead><tr><th scope="col">Evidence</th><th scope="col">What it shows</th></tr></thead>
       <tbody>
+      <tr><td><a href="https://scorecard.dev/viewer/?uri=github.com/honua-io/honua-server">OpenSSF Scorecard (honua-server)</a></td><td>Weekly automated supply-chain posture score for <code>honua-io/honua-server</code> (substitute other public <code>honua-io</code> repositories in the viewer URL).</td></tr>
+      <tr><td><a href="https://github.com/honua-io/honua-release/releases">Honua GitHub Releases</a></td><td>Published manifests, CycloneDX SBOMs, gate reports, and Sigstore Cosign <code>.bundle</code> verification files.</td></tr>
       <tr><td><a href="https://honua-io.github.io/honua-evidence/">Capability evidence index</a></td><td>Per-capability receipts: proving tests with CI runs, OGC CITE conformance results, real-client interop envelopes, benchmark runs, and executable samples.</td></tr>
       <tr><td><a href="https://github.com/honua-io">GitHub organization</a></td><td>Public source for the server, SDKs, and tooling. Inspect the security middleware, authorization pipeline, and CI gates directly.</td></tr>
-      <tr><td><a href="https://scorecard.dev/viewer/?uri=github.com/honua-io/honua-sdk-dotnet">OpenSSF Scorecard</a></td><td>Weekly supply-chain posture scores for selected public repositories (substitute other honua-io public repositories in the viewer URL; not every repository publishes a Scorecard).</td></tr>
       <tr><td><a href="/.well-known/security.txt">security.txt</a> · <a href="https://github.com/honua-io/.github/blob/main/SECURITY.md">Security policy</a></td><td>RFC 9116 disclosure channel and the coordinated-disclosure terms behind it.</td></tr>
       <tr><td><a href="https://www.ssllabs.com/ssltest/analyze.html?d=honua.io">SSL Labs</a></td><td>Live TLS configuration grade for honua.io. Run it now.</td></tr>
       <tr><td><a href="https://developer.mozilla.org/en-US/observatory/analyze?host=honua.io">Mozilla HTTP Observatory</a></td><td>Live HTTP security-header assessment for honua.io. Run it now.</td></tr>
@@ -139,11 +411,13 @@
       </tbody>
       </table></div>
       <p><strong>Honest boundary:</strong> this site is currently served from GitHub Pages, which does not attach the repository's full response-header set, so header-based validator scores reflect the meta-CSP baseline rather than the complete edge-delivered header policy. The <a href="security.html">security page</a> documents that boundary and when the fuller header set becomes claimable.</p></section>
+
 <section id="responsibility"><h2>Shared responsibility &amp; current scope</h2>
       <p>Honua secures the software and its release pipeline; you control the cloud account, network perimeter, TLS termination, WAF and rate-limiting policy at the edge, backups, and identity-provider integration unless a signed agreement assigns a responsibility differently. This boundary is deliberate and documented so there are no surprises in a security review; the full split, plus data-processing terms, lives on the <a href="security.html">Security &amp; DPA page</a>.</p>
       <p>For questions from your security team, email <a href="mailto:security@honua.io">security@honua.io</a> and we will walk through the control register, share the <a href="#compliance-pack">compliance pack</a> artifacts listed above, and provide policy documents under the terms of your evaluation. Commercial and procurement questions: <a href="mailto:info@honua.io">info@honua.io</a>.</p></section>
+
 <section id="ai-assurance"><h2>AI security assurance</h2>
-      <p>Our AI framework assessment is in progress. <a href="ai-assurance.html">Review the framework mappings, source evidence, scope and remaining verification work</a>.</p></section>
+      <p>Our source-pinned AI framework assessment tracks individual control mappings and remaining verification items. <a href="ai-assurance.html">Review the framework mappings, source evidence, scope and remaining verification work</a>.</p></section>
 </article></div></main>
 
     <footer class="h-footer"><div class="h-footer-top"><a class="h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><p>Spatial systems, reimagined.</p><a href="mailto:info@honua.io">info@honua.io ↗</a></div><div class="h-footer-links"><a href="capabilities.html">Capabilities &amp; evidence</a><a href="security.html">Security</a><a href="trust.html">Trust</a><a href="https://github.com/honua-io/honua-server/releases">Releases</a><a href="https://github.com/honua-io/honua-server/discussions">Community</a><a href="privacy.html">Privacy &amp; cookies</a><a href="terms.html">Terms</a><button data-cookie-reset="" type="button">Cookie settings</button></div><div class="h-footer-bottom"><p>Server: Fair Core License (FCL-1.0-ALv2). Other platform components: Apache 2.0.<br/>Mobile SDK and Collect are experimental.</p></div></footer>

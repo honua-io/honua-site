@@ -19,4 +19,6 @@ export const forbiddenClaims = [
   [/\b(?:open-core GIS server|ELv2 open core|open core:\s*ELv2|FCL open core|open core:\s*FCL|open-core and self-hostable)\b/i, "Fair Source server presented as open core"],
   [/fonts\.(?:googleapis|gstatic)\.com/, "external Google Font dependency"],
   [/href="https:\/\/demo\.honua\.io\/?"/, "demo host root used as a landing page"],
+  [/100%\s+prompt[- ]injection\s+immune/i, "unsupported 100% prompt-injection immunity claim"],
+  [/(?<!\bnot\s)\b(?:SOC\s*2\s+Type\s+II\s+certified|ISO(?:\/IEC)?\s*42001\s+certified|FedRAMP\s+authorized)\b/i, "un-audited third-party security certification claim"],
 ];

@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privacy &amp; Cookies | Honua</title>
-    <meta name="description" content="Limited site data, explicit consent, and clear contact handling." />
-    <meta property="og:title" content="Privacy &amp; Cookies | Honua" />
+    <title>Privacy &amp; Telemetry Policy | Honua</title>
+    <meta name="description" content="Honua privacy policy for honua.io and self-hosted AWS stacks: zero geodata collected by default, opt-in SupportTelemetry (OFF), and ticket-scoped support." />
+    <meta property="og:title" content="Privacy &amp; Telemetry Policy | Honua" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://honua.io/privacy.html" />
-    <meta property="og:description" content="Limited site data, explicit consent, and clear contact handling." />
+    <meta property="og:description" content="Honua privacy policy for honua.io and self-hosted AWS stacks: zero geodata collected by default, opt-in SupportTelemetry (OFF), and ticket-scoped support." />
     <meta property="og:site_name" content="Honua" />
     <meta property="og:image" content="https://honua.io/assets/og-image.png" />
     <meta property="og:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Privacy &amp; Cookies | Honua" />
-    <meta name="twitter:description" content="Limited site data, explicit consent, and clear contact handling." />
+    <meta name="twitter:title" content="Privacy &amp; Telemetry Policy | Honua" />
+    <meta name="twitter:description" content="Honua privacy policy for honua.io and self-hosted AWS stacks: zero geodata collected by default, opt-in SupportTelemetry (OFF), and ticket-scoped support." />
     <meta name="twitter:image" content="https://honua.io/assets/og-image.png" />
     <meta name="twitter:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
@@ -34,12 +34,33 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="bed-nav h-nav"><a aria-label="Honua home" class="brand h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation" class="nav-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="Primary" class="nav-groups" id="primary-navigation"><a href="architecture.html">How it works</a><a href="demos.html">Demos</a><a href="editions.html">Editions</a><a href="blog.html">Blog</a><a href="about.html">About</a><a href="https://docs.honua.io/">Docs</a><a href="https://github.com/honua-io">GitHub</a><a class="h-button" data-analytics-destination="index.html#contact" data-analytics-event="cta_click" data-analytics-label="nav_contact" href="index.html#contact">Talk to us<span aria-hidden="true">↗</span></a></nav></header>
 
-    <main id="main-content" tabindex="-1"><header class="h-wrap h-article-hero"><h1>What honua.io collects—and what it doesn't.</h1><p class="h-lede">You can browse honua.io and the public documentation without an account. We collect information you submit so we can respond, basic hosting logs needed to deliver and protect the site, and optional analytics only after you consent.</p><p class="h-small">Last updated: November 13, 2026</p></header><div class="h-wrap h-article-layout"><aside class="h-article-aside"><span class="h-kicker">ON THIS PAGE</span><nav aria-label="Page contents"><a href="#controller">Data controller</a><a href="#what-we-collect">What we collect</a><a href="#how-we-use-it">How we use it</a><a href="#cookies">Cookies · analytics only loads after consent</a><a href="#retention-and-sharing">Retention &amp; sharing</a><a href="#your-choices">Your choices</a></nav></aside>
+    <main id="main-content" tabindex="-1"><header class="h-wrap h-article-hero"><h1>What Honua collects—and what stays in your cloud.</h1><p class="h-lede">Honua Server runs in your own AWS account or infrastructure with zero customer geodata sent to Honua by default. On honua.io, you can browse without an account; we collect only information you submit, standard hosting logs, and optional analytics after consent.</p><p class="h-note">Looking for architectural controls, verifiable security badges, and AWS shared responsibility? Visit the <a href="trust.html">Security &amp; AI Guardrails Trust Center</a> or <a href="security.html">Security &amp; DPA</a>.</p><p class="h-small">Last updated: December 2, 2026</p></header><div class="h-wrap h-article-layout"><aside class="h-article-aside"><span class="h-kicker">ON THIS PAGE</span><nav aria-label="Page contents"><a href="#controller">Data controller</a><a href="#self-hosted-deployments">Self-hosted AWS deployments</a><a href="#optional-telemetry-and-support">Opt-in telemetry &amp; break-glass support</a><a href="#what-we-collect">What honua.io collects</a><a href="#how-we-use-it">How we use website data</a><a href="#cookies">Cookies · analytics after consent</a><a href="#retention-and-sharing">Retention &amp; sharing</a><a href="#your-choices">Your choices</a></nav></aside>
 <article class="h-prose">
 <section id="controller"><h2>Data controller</h2>
-      <p>Honua Geo Inc. is the data controller for personal data collected through honua.io.</p>
-      <p>For privacy requests, email <a href="mailto:info@honua.io?subject=Privacy%20request">info@honua.io</a>. Learn more about <a href="about.html">Honua</a>.</p></section>
-<section id="what-we-collect"><h2>What we collect</h2>
+      <p>Honua Geo Inc. is the data controller for personal data collected through <code>honua.io</code> and commercial support interactions.</p>
+      <p>For privacy requests, email <a href="mailto:info@honua.io?subject=Privacy%20request">info@honua.io</a>. For security or vulnerability inquiries, email <a href="mailto:security@honua.io">security@honua.io</a>. Learn more about <a href="about.html">Honua</a>.</p></section>
+
+<section id="self-hosted-deployments"><h2>Self-hosted AWS &amp; customer-operated deployments</h2>
+      <p>Honua Server is customer-operated by default. When you deploy Honua in your own AWS account (including via the CloudFormation Launch Stack or future AWS Marketplace container delivery) or on-premises:</p>
+      <ul class="h-prose-list">
+      <li><strong>Zero customer geodata collected by default.</strong> Your geospatial layers, PostGIS databases, object-storage files, API traffic, and user identities remain inside your cloud account and region. Honua does not host your deployment and receives zero workload data by default.</li>
+      <li><strong>AI model providers are opt-in and customer-controlled.</strong> The hosted Studio assistant defaults OFF (<code>AiProvider=None</code>). If you explicitly enable Amazon Bedrock or your own model provider account, prompts and responses flow directly between your AWS deployment and your chosen provider under your own provider terms — never through Honua infrastructure.</li>
+      <li><strong>No phone-home licensing in 2026.1.</strong> Honua 2026.1 runs with licensing disabled (<code>Licensing__Mode=Disabled</code>) and requires no external license-server check or remote kill-switch.</li>
+      <li><strong>Local OpenTelemetry stays in your account.</strong> Operational traces, metrics, and audit logs go only to the observability backends (such as Amazon CloudWatch and AWS CloudTrail) that you configure.</li>
+      </ul></section>
+
+<section id="optional-telemetry-and-support"><h2>Optional opt-in telemetry &amp; ticket-scoped break-glass support</h2>
+      <p>Both outbound support telemetry and diagnostic AWS account access are strictly <strong>OFF by default</strong> and never required to run Honua:</p>
+      <div class="h-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+      <caption class="h-sr-only">Optional Honua support telemetry and break-glass support access boundaries</caption>
+      <thead><tr><th scope="col">Optional mechanism</th><th scope="col">Default state</th><th scope="col">What is shared if you opt in</th><th scope="col">Explicit exclusions &amp; revocation</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Opt-in Support Telemetry (<code>SupportTelemetry</code>)</strong></td><td><strong>OFF</strong> (<code>SupportTelemetryPushOptions.Enabled=false</code>)</td><td>Redacted operational health summaries over HTTPS only (server version, container/service health status, coarse operational error codes) to assist proactive support diagnostics.</td><td><strong>Zero PII, zero geospatial features or attributes, zero SQL queries, zero credentials, and zero prompts.</strong> Disable at any time; deployments operate 100% air-gap capable with telemetry off.</td></tr>
+      <tr><td><strong>Ticket-Scoped Break-Glass Support (<code>support-role.yaml</code>)</strong></td><td><strong>Not deployed</strong> (<code>deploy.yaml</code> creates zero standing vendor IAM trust)</td><td>Optional companion CloudFormation stack you deploy in your AWS account only for an active support ticket, bound to a ticket-scoped <code>sts:ExternalId</code> and bounded session TTL (<code>MaxSessionDuration</code>). Grants read-only diagnostic inspection (CloudFormation drift, ECS/RDS/ALB status, CloudWatch logs/alarms, CloudTrail/AWS Config status).</td><td>Includes explicit IAM <code>Deny</code> rules blocking S3 data object reads, Secrets Manager secret values, KMS decryption, and infrastructure mutations. <strong>You revoke access immediately</strong> by deleting the <code>support-role.yaml</code> stack when the ticket closes.</td></tr>
+      </tbody>
+      </table></div></section>
+
+<section id="what-we-collect"><h2>What honua.io collects</h2>
       <ul class="h-prose-list">
       <li><strong>Contact and Preview trial submissions.</strong> The evaluation inquiry form collects name, work email, company, message, and consented attribution context. The Preview trial enquiry form requires work email; name and company are optional.</li>
       <li><strong>Optional analytics.</strong> Page-view and site-interaction analytics load only after you accept analytics cookies.</li>
@@ -47,7 +68,8 @@
       <li><strong>Basic server logs.</strong> Standard hosting and security logs may capture IP address, browser details, and request metadata.</li>
       <li><strong>No account requirement.</strong> You can read the site and public docs without creating an account or providing personal data.</li>
       </ul></section>
-<section id="how-we-use-it"><h2>How we use it</h2>
+
+<section id="how-we-use-it"><h2>How we use website data</h2>
       <div class="h-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
       <caption class="h-sr-only">Site data and why Honua processes it</caption>
       <thead><tr><th scope="col">Data</th><th scope="col">Purpose and basis</th></tr></thead>
@@ -59,19 +81,22 @@
       <tr><td>Security &amp; hosting logs</td><td>Protect, troubleshoot, and deliver the site.</td></tr>
       </tbody>
       </table></div></section>
+
 <section id="cookies"><h2>Cookies · analytics only loads after consent</h2>
       <p>The site shows a consent banner before Google Analytics loads. If you decline, the site remains functional and analytics cookies are not set. Your preference is stored in local browser storage; CTA and form attribution use session storage only after consent.</p>
       <p>Use the button below to clear the current cookie preference and show the banner again.</p>
       <p><button class="h-button h-button-secondary" type="button" data-cookie-reset>Reset cookie choice</button></p></section>
+
 <section id="retention-and-sharing"><h2>Retention &amp; sharing</h2>
       <ul class="h-prose-list">
       <li><strong>Evaluation inquiries, including Preview trial enquiries.</strong> Ordinarily retained for up to 24 months after the last interaction, unless an active contract, security need, legal obligation, or deletion request requires a different period.</li>
       <li><strong>Processors.</strong> GitHub Pages hosts the site, FormSubmit handles form delivery, and Google Analytics processes analytics only after consent. Their infrastructure may process data outside your region under their applicable terms.</li>
-      <li><strong>No sale of personal data.</strong> Honua does not sell contact data collected through the site.</li>
+      <li><strong>No sale of personal data.</strong> Honua does not sell contact data collected through the site or data submitted through support engagements.</li>
       <li><strong>Security logs and analytics.</strong> Retention is limited to the operational settings of the applicable hosting or analytics service and is reviewed as those services are configured.</li>
       </ul></section>
+
 <section id="your-choices"><h2>Your choices</h2>
-      <p>You can decline or reset analytics at any time. To request access, correction, deletion, withdrawal of an enquiry, or information about the current processors and retention settings, email <a href="mailto:info@honua.io?subject=Privacy%20request">info@honua.io</a>. Honua may need to verify that the request relates to you before acting on it. Applicable legal rights vary by location.</p></section>
+      <p>You can decline or reset website analytics at any time, keep self-hosted <code>SupportTelemetry</code> off permanently, and delete any optional <code>support-role.yaml</code> stack immediately. To request access, correction, deletion, withdrawal of an enquiry, or information about current processors and retention settings, email <a href="mailto:info@honua.io?subject=Privacy%20request">info@honua.io</a>. Honua may need to verify that the request relates to you before acting on it. Applicable legal rights vary by location.</p></section>
 </article></div></main>
 
     <footer class="h-footer"><div class="h-footer-top"><a class="h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><p>Spatial systems, reimagined.</p><a href="mailto:info@honua.io">info@honua.io ↗</a></div><div class="h-footer-links"><a href="capabilities.html">Capabilities &amp; evidence</a><a href="security.html">Security</a><a href="trust.html">Trust</a><a href="https://github.com/honua-io/honua-server/releases">Releases</a><a href="https://github.com/honua-io/honua-server/discussions">Community</a><a href="privacy.html">Privacy &amp; cookies</a><a href="terms.html">Terms</a><button data-cookie-reset="" type="button">Cookie settings</button></div><div class="h-footer-bottom"><p>Server: Fair Core License (FCL-1.0-ALv2). Other platform components: Apache 2.0.<br/>Mobile SDK and Collect are experimental.</p></div></footer>
