@@ -43,7 +43,7 @@
             <span class="h-kicker">AWS CLOUDFORMATION · ECS FARGATE ARM64 (GRAVITON)</span>
             <h1 id="install-aws-title">Install Honua in your AWS account <span>with one CloudFormation stack.</span></h1>
             <p class="h-lede">Deploy Honua's single-architecture stack — CloudFront + WAFv2, private VPC origin, internal ALB, ECS Fargate ARM64 (Graviton), encrypted RDS PostgreSQL 16 with PostGIS, private S3, and static SPA Console at <code>/console</code> — directly in your own AWS account with zero Redis and zero standing vendor IAM access.</p>
-            <p>Everything runs inside your AWS VPC on your AWS bill. Leave <code>ServerImageUri</code> empty to run the immutable ARM64 image digest pinned by the release template. Supported regions: <code>us-east-1</code> (1 stack), <code>us-east-2</code>, and <code>us-west-2</code> (2 stacks with companion <code>waf.yaml</code> in <code>us-east-1</code>).</p>
+            <p>Everything runs inside your AWS VPC on your AWS bill. Leave <code>ServerImageUri</code> empty to run the immutable ARM64 image digest pinned by the release template. Supported regions: <code>us-east-1</code> (1 stack), <code>us-east-2</code>, and <code>us-west-2</code> (3 stacks: companion <code>waf.yaml</code> and <code>ops-edge.yaml</code> in <code>us-east-1</code>).</p>
             <div class="h-actions">
               <a class="h-button" href="#presets">Choose a 1-click preset ↓</a>
               <a class="h-button h-button-secondary" href="#configurator">Open browser configurator ↓</a>
@@ -90,7 +90,7 @@
                 <dt>Protection</dt><dd><code>Contain</code> (WAFv2, Bot Control, Anti-DDoS, 90d logs)</dd>
                 <dt>Identity</dt><dd><code>Cognito</code> (auto-creates MFA admin pool for <code>AdminEmail</code>)</dd>
                 <dt>Console / AI</dt><dd>Static SPA at <code>/console</code> · <code>AiProvider=None</code></dd>
-                <dt>Est. AWS bill</dt><dd>~$180–$320/mo Standard idle (AWS charges directly)</dd>
+                <dt>Est. AWS bill</dt><dd>about $287/mo estimated (AWS charges directly)</dd>
               </dl>
               <div class="h-preset-actions">
                 <a class="h-button" data-preset-launch="starter" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-starter&amp;param_Size=Small&amp;param_Availability=Standard&amp;param_Protection=Contain&amp;param_CpuArchitecture=ARM64&amp;param_IdentityProvider=Cognito&amp;param_AdminEmail=gis-admin%40example.org" target="_blank" rel="noopener noreferrer">1-Click Launch Starter Small (us-east-1) ↗</a>
@@ -110,7 +110,7 @@
                 <dt>Protection</dt><dd><code>Strict</code> (GIS payload rules, 365d logs, custom domain required)</dd>
                 <dt>Identity</dt><dd><code>External</code> OIDC (your corporate IdP with MFA)</dd>
                 <dt>Backups</dt><dd>35-day daily AWS Backup + <code>DatabaseDeletionProtection=true</code></dd>
-                <dt>Est. AWS bill</dt><dd>~$260–$480/mo base + High HA (Multi-AZ RDS &amp; 2 NATs)</dd>
+                <dt>Est. AWS bill</dt><dd>about $509/mo estimated for Medium/High (Multi-AZ RDS &amp; 2 NATs), plus longer Strict log retention</dd>
               </dl>
               <div class="h-preset-actions">
                 <a class="h-button" data-preset-launch="prod" href="https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/create/review?templateURL=https%3A%2F%2Fhonua-templates-us-east-1.s3.us-east-1.amazonaws.com%2Ftemplates%2F2026.1-rc.2%2Fdeploy.yaml&amp;stackName=honua-prod&amp;param_Size=Medium&amp;param_Availability=High&amp;param_Protection=Strict&amp;param_CpuArchitecture=ARM64&amp;param_IdentityProvider=External&amp;param_OpsNotificationEmail=gis-ops%40example.org&amp;param_DomainNames=gis.example.org" target="_blank" rel="noopener noreferrer">1-Click Launch Production Medium (us-east-1) ↗</a>
@@ -179,10 +179,10 @@
                   <span>AWS Region</span>
                   <select id="cfg-region">
                     <option value="us-east-1" selected>us-east-1 (N. Virginia · 1 stack)</option>
-                    <option value="us-east-2">us-east-2 (Ohio · 2 stacks + WAF)</option>
-                    <option value="us-west-2">us-west-2 (Oregon · 2 stacks + WAF)</option>
+                    <option value="us-east-2">us-east-2 (Ohio · 3 stacks)</option>
+                    <option value="us-west-2">us-west-2 (Oregon · 3 stacks)</option>
                   </select>
-                  <small>Outside us-east-1 adds companion waf.yaml.</small>
+                  <small>Outside us-east-1 adds companion waf.yaml and ops-edge.yaml stacks in us-east-1.</small>
                 </label>
 
                 <label class="h-cfg-field h-cfg-field-full">
@@ -194,9 +194,9 @@
                 <label class="h-cfg-field">
                   <span>Size</span>
                   <select id="cfg-size">
-                    <option value="Small" selected>Small (1 team · ~$180–$320/mo)</option>
-                    <option value="Medium">Medium (multi-dept · ~$260–$480/mo)</option>
-                    <option value="Large">Large (org-wide · ~$460–$850/mo)</option>
+                    <option value="Small" selected>Small (1 team · ~$287–$388/mo)</option>
+                    <option value="Medium">Medium (multi-dept · ~$349–$509/mo)</option>
+                    <option value="Large">Large (org-wide · ~$649–$811/mo)</option>
                   </select>
                 </label>
 
@@ -482,7 +482,7 @@ aws cloudformation create-stack --region us-east-1 --stack-name honua-dmz --temp
           <div class="h-sheet h-sheet-wide">
             <dl>
               <dt>Architecture</dt><dd>ECS Fargate ARM64 (Graviton) + RDS PostgreSQL 16 / PostGIS · zero Redis</dd>
-              <dt>Supported regions</dt><dd><code>us-east-1</code> (1 stack) · <code>us-east-2</code> &amp; <code>us-west-2</code> (+ <code>waf.yaml</code> in us-east-1)</dd>
+              <dt>Supported regions</dt><dd><code>us-east-1</code> (1 stack) · <code>us-east-2</code> &amp; <code>us-west-2</code> (+ <code>waf.yaml</code> and <code>ops-edge.yaml</code> in us-east-1)</dd>
               <dt>Admin security</dt><dd><code>AdminCredentialAccess=Sealed</code> · Cognito MFA or External OIDC · four-eyes approvals</dd>
               <dt>Data residency</dt><dd>100% inside your AWS VPC · <code>AiProvider=None</code> &amp; <code>SupportTelemetry</code> OFF by default</dd>
               <dt>Billing</dt><dd>Billed directly by AWS to your account · <code>Licensing__Mode=Disabled</code> in 2026.1</dd>

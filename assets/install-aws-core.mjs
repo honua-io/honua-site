@@ -183,7 +183,7 @@ function validateNetworkAndDmz(config, errors, warnings) {
 function collectDeploymentWarnings(config, warnings) {
   if (config.region !== 'us-east-1') {
     warnings.push(
-      `Deploying in ${config.region} requires two stacks: create the companion waf.yaml stack in us-east-1 first, then pass its WebAclArn and WebAclMetricName outputs into ${config.region} with WatchdogMode=Off.`
+      `Deploying in ${config.region} requires three stacks: create the companion waf.yaml stack in us-east-1 first, then pass its WebAclArn and WebAclMetricName outputs into ${config.region} with WatchdogMode=Off, then create the ops-edge.yaml stack in us-east-1 from the workload outputs. Delete them in reverse order.`
     );
   }
   if (config.IdentityProvider === 'External') {
