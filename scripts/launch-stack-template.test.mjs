@@ -7,7 +7,7 @@ import { buildBundle } from "./gen-slice-pages.mjs";
 // Parameter, output and resource names of the installer's current templates; refresh it when the installer changes.
 const template = JSON.parse(readFileSync(new URL("./fixtures/launch-stack-template.json", import.meta.url), "utf8"));
 const guideHtml = () => buildBundle().get("guides/deploy/aws-launch-stack/index.html");
-const decode = (value) => value.replaceAll("&amp;", "&").replaceAll("&#39;", "'").replaceAll("&quot;", '"');
+const decode = (value) => value.replaceAll("&#39;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
 
 const namesNotInTemplate = new Set(["GPServer", "HonuaStack"]);
 
