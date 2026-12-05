@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { buildBundle } from "./gen-slice-pages.mjs";
+import { decodeHtmlEntities } from "./html-entities.mjs";
 
 // Parameter, output and resource names of the installer's current templates; refresh it when the installer changes.
 const template = JSON.parse(readFileSync(new URL("./fixtures/launch-stack-template.json", import.meta.url), "utf8"));
 const guideHtml = () => buildBundle().get("guides/deploy/aws-launch-stack/index.html");
-const decode = (value) => value.replaceAll("&#39;", "'").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
 
 const namesNotInTemplate = new Set(["GPServer", "HonuaStack"]);
 
@@ -69,7 +69,7 @@ function normalizeDefault(text) {
 test("every template name the launch stack guide uses exists in the installer's templates", () => {
   const known = templateNames();
   const named = [...guideHtml().matchAll(/<code>([^<]+)<\/code>/g)]
-    .flatMap(([, code]) => decode(code).split("="))
+    .flatMap(([, code]) => decodeHtmlEntities(code).split("="))
     .filter((token) => /^[A-Z][A-Za-z0-9_]*[a-z][A-Za-z0-9_]*$/.test(token));
   const unknown = [...new Set(named.filter((name) => !known.has(name)))];
   assert.deepEqual(unknown, [], `names missing from the installer's templates: ${unknown.join(", ")}`);
