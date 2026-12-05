@@ -1,7 +1,7 @@
 /**
  * Pure AWS CloudFormation Launch Stack configurator logic for Honua.
  * Zero network calls, zero credentials, zero browser storage.
- * Parameter names and console URL structure match honua-marketplace
+ * Parameter names and console URL structure match the installer template
  * aws/scripts/render-launch-stack-url.py and deploy.yaml.
  */
 
@@ -175,7 +175,7 @@ function validateNetworkAndDmz(config, errors, warnings) {
   }
   if (config.AdminAccess !== 'Public' && !supportsDmzParameters(config.templateUrl)) {
     errors.push(
-      'AdminAccess and AdminAllowedCidrs require a 2026.1-rc.3+ template (honua-marketplace#231). Switch to an RC.3+ Template S3 URL or keep AdminAccess=Public with ConsoleBundleVersion=off on 2026.1-rc.2.'
+      'AdminAccess and AdminAllowedCidrs require a 2026.1-rc.3+ template. Switch to an RC.3+ Template S3 URL or keep AdminAccess=Public with ConsoleBundleVersion=off on 2026.1-rc.2.'
     );
   }
 }

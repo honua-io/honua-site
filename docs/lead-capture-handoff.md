@@ -84,7 +84,7 @@ CI validates the static contract only. Manual release evidence should attach:
 - `honua-site#3`: site form contract, CTA instrumentation, consent-gated attribution, static validation, and this handoff evidence path.
 - `honua-sales`: CRM field mapping/import, lead owner, follow-up SLA, intake smoke evidence, and failed-sync alerting. If no existing sales ticket explicitly owns sync monitoring and failed-lead alerting, file a bounded sales child ticket for that work.
 - `honua-support`: missed-follow-up escalation routing if support owns pilot escalation.
-- `honua-marketplace#3`: marketplace URL, offer/listing package, entitlement activation proof, and publish evidence. The site should not add marketplace CTAs until those details are supplied.
+- Marketplace listing work: marketplace URL, offer/listing package, entitlement activation proof, and publish evidence. The site should not add marketplace CTAs until those details are supplied.
 - `honua-site#9`: proof hub for benchmarks, compatibility matrix, migration evidence, and reference architecture.
 - `honua-site#17`: public claims matrix mapping site claims to source/proof/roadmap status.
 - `honua-site#149`: capability catalog, checklist / `?caps=` shareable filtered view, and the capability-plan intake form's `cap_*` fields. Design-partner qualification scoring (AI-ops appetite + pilot funding status) is owned by sales, per `PILOT_REVENUE_OPERATING_MODEL.md` in `honua-sales` and the corresponding Attio attributes — no new store.
