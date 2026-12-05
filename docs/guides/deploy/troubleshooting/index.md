@@ -4,7 +4,7 @@ title: "Troubleshoot Honua Server"
 description: "You'll diagnose the most common operational failures by symptom and apply the verified fix."
 resource: "https://honua.io/docs/guides/deploy/troubleshooting/"
 tags: ["shape:guide", "task:troubleshooting", "audience:operator"]
-generated: "2026-10-23"
+generated: "2026-12-05"
 ---
 
 # Troubleshoot Honua Server
@@ -33,7 +33,7 @@ Connectivity check: `psql -h db.example.com -U honua -d honua -c "SELECT 1;"` an
 
 ## Rate limiting
 
-Rate limiting belongs at the edge (WAF, API gateway, ingress, or load balancer). The shipped security settings also turn on an application limiter (`RateLimiting__Enabled=true`): 1,000 requests per minute for each address the trusted forwarding hop reports, or for each signed-in subject, with tighter query (100), upload (10) and metadata (200) limits. Each task counts separately. A request over a limit receives `429`. An [AWS Launch Stack](../aws-launch-stack/index.md) install sets the same switch and has no parameter for it; its web ACL also blocks above 2,000 requests per IP per five minutes. A web ACL block is a 403. The same web ACL also blocks feature, map and image queries and feature-item reads above 600, edits above 120, sign-in above 120, and geoprocessing above 60, each per IP per five minutes. Browser page loads are challenged above 1,000 in that window, which is not a 403. A companion web ACL can use different figures. The limiter supplements edge enforcement. The `HonuaRateLimitViolationsHigh` example alert is currently **inert** because Honua does not yet emit `honua_rate_limit_violations_total`; if a deployment supplies that metric, investigate it at the component that emits it.
+Rate limiting belongs at the edge (WAF, API gateway, ingress, or load balancer). The shipped security settings also turn on an application limiter (`RateLimiting__Enabled=true`): 1,000 requests per minute for each address the trusted forwarding hop reports, or for each signed-in subject, with tighter query (100), upload (10) and metadata (200) limits. Each task counts separately. A request over a limit receives `429`. An [AWS Launch Stack](../aws-launch-stack/index.md) install leaves request-rate limiting to its web ACL: it keeps the switch on only for the sign-in and token limits, and sets the general counters to the highest values the server accepts so they never throttle traffic. Its web ACL answers `429` with `Retry-After` above `WafRateLimit` requests per IP per five minutes (200,000 by default), above `WafEditRateLimit` feature edits (6,000) and above `WafSignInRateLimit` sign-in and token requests (600); the WAF logs name the rule. Browser page loads are challenged above 1,000 in that window, which is not a 429. Other web ACL rule blocks are a 403. A companion web ACL takes the same parameters. The limiter supplements edge enforcement. The `HonuaRateLimitViolationsHigh` example alert is currently **inert** because Honua does not yet emit `honua_rate_limit_violations_total`; if a deployment supplies that metric, investigate it at the component that emits it.
 
 The application limiter counts requests in a fixed window per server node, for both the shared subject limit and any endpoint-specific limit. Counters are not shared between replicas: a limit of N admits up to N requests per window on each node, so with T tasks behind a load balancer a client can reach N×T. Excess requests on a node receive `429` and `Retry-After`. Each process keeps at most 10,000 active subject/endpoint counters. Keep edge enforcement for a fleet-wide ceiling.
 
