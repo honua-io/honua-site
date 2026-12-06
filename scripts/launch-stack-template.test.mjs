@@ -109,3 +109,10 @@ test("removal deletes the ops-edge stack first and recovers a delete blocked by 
   assert.match(recovery, /retry <strong>Delete<\/strong>/);
   assert.doesNotMatch(html, /OperationKeyRingSecretArn|MasterKeySecret|removes its user directory/);
 });
+
+test("an own domain outside Route 53 is validated through AWS Certificate Manager", () => {
+  const html = decodeHtmlEntities(guideHtml());
+  const domainSection = html.slice(html.indexOf('id="use-your-own-domain"'));
+  assert.match(domainSection.slice(0, 4000), /AWS Certificate Manager<\/strong> in the deployment region, open that pending certificate and add its CNAME name and value/);
+  assert.match(html, /open <strong>AWS Certificate Manager<\/strong> in the stack's region \(and in us-east-1 for the viewer certificate\)/);
+});
