@@ -204,12 +204,12 @@ if (manifest) {
     build.contractRef !== "site:maui-quickstart" ||
     build.execution?.mode !== "demo-live" ||
     build.execution?.fallback !== "fixture" ||
-    !/integrity="sha256-[^"]+" src="assets\/sdk-samples\/0\.2\.10\/[0-9a-f]{7}\/browser\/honua-sdk\.min\.js"/.test(quickstartHtml) ||
+    !/integrity="sha256-[^"]+" src="assets\/sdk-samples\/0\.4\.0\/[0-9a-f]{7}\/browser\/honua-sdk\.min\.js"/.test(quickstartHtml) ||
     !quickstartHtml.includes("assets/demos/quickstart/quickstart.js")
   ) {
-    fail("build journey must publish the live demo.html map flagship on the SRI-pinned @honua/sdk-js 0.2.10 bundle");
+    fail("build journey must publish the live demo.html map flagship on the SRI-pinned @honua/sdk-js 0.4.0 bundle");
   } else {
-    ok("build journey maps the live demo.html flagship on the SRI-pinned SDK 0.2.10 bundle + labelled fixture fallback");
+    ok("build journey maps the live demo.html flagship on the SRI-pinned SDK 0.4.0 bundle + labelled fixture fallback");
   }
 
   // demo-webmap-app.html: the SDK breadth flagship. Every control must come from a
