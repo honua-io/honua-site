@@ -389,11 +389,12 @@
   { "ParameterKey": "Protection", "ParameterValue": "Strict" },
   { "ParameterKey": "CpuArchitecture", "ParameterValue": "ARM64" },
   { "ParameterKey": "IdentityProvider", "ParameterValue": "External" },
+  { "ParameterKey": "DomainNames", "ParameterValue": "&lt;YOUR_DOMAIN&gt;" },
   { "ParameterKey": "OidcAuthority", "ParameterValue": "&lt;PASTE_OIDC_ISSUER_URL&gt;" },
   { "ParameterKey": "OidcClientId", "ParameterValue": "honua-console" },
   { "ParameterKey": "OidcClientSecretArn", "ParameterValue": "&lt;PASTE_SECRETS_MANAGER_ARN&gt;" }
 ]</pre>
-              <div class="h-snippet-cli"><code># Replace OidcAuthority, OidcClientId, and OidcClientSecretArn before running:
+              <div class="h-snippet-cli"><code># Replace DomainNames, OidcAuthority, OidcClientId, and OidcClientSecretArn before running:
 aws cloudformation create-stack --region us-east-1 --stack-name honua-prod --template-url "$TEMPLATE_URL" --capabilities CAPABILITY_IAM --parameters file://params-prod.json</code></div>
             </article>
 
@@ -412,11 +413,12 @@ aws cloudformation create-stack --region us-east-1 --stack-name honua-prod --tem
   { "ParameterKey": "CpuArchitecture", "ParameterValue": "ARM64" },
   { "ParameterKey": "IdentityProvider", "ParameterValue": "External" },
   { "ParameterKey": "ConsoleBundleVersion", "ParameterValue": "off" },
+  { "ParameterKey": "DomainNames", "ParameterValue": "&lt;YOUR_DOMAIN&gt;" },
   { "ParameterKey": "OidcAuthority", "ParameterValue": "&lt;PASTE_OIDC_ISSUER_URL&gt;" },
   { "ParameterKey": "OidcClientId", "ParameterValue": "honua-console" },
   { "ParameterKey": "OidcClientSecretArn", "ParameterValue": "&lt;PASTE_SECRETS_MANAGER_ARN&gt;" }
 ]</pre>
-              <div class="h-snippet-cli"><code># Replace OidcAuthority, OidcClientId, and OidcClientSecretArn before running (add AdminAccess/AdminAllowedCidrs on RC.3+ templates):
+              <div class="h-snippet-cli"><code># Replace DomainNames, OidcAuthority, OidcClientId, and OidcClientSecretArn before running (add AdminAccess/AdminAllowedCidrs on RC.3+ templates):
 aws cloudformation create-stack --region us-east-1 --stack-name honua-dmz --template-url "$TEMPLATE_URL" --capabilities CAPABILITY_IAM --parameters file://params-dmz.json</code></div>
             </article>
           </div>

@@ -245,6 +245,9 @@ export function buildParameters(raw) {
   if (config.IdentityProvider === 'Cognito' && !String(config.AdminEmail || '').trim()) {
     entries.push(['AdminEmail', '<YOUR_ADMIN_EMAIL>']);
   }
+  if (config.Protection === 'Strict' && !String(config.DomainNames || '').trim()) {
+    entries.push(['DomainNames', '<YOUR_DOMAIN>']);
+  }
   if (config.IdentityProvider === 'External') {
     entries.push(
       ['OidcAuthority', '<PASTE_OIDC_ISSUER_URL>'],

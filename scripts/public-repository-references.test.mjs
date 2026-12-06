@@ -17,22 +17,23 @@ const PUBLIC_REPOSITORIES = new Set([
 ]);
 
 const PUBLISHED_ROOTS = ['assets', 'data', 'docs', 'excel-addin', 'schemas', 'slices', '.well-known'];
-const PUBLISHED_TOP_LEVEL = /\.(html|txt|xml)$/;
-const TEXT_FILE = /\.(html|md|json|txt|xml|js|mjs|css|svg)$/;
+const PUBLISHED_TOP_LEVEL = /\.(html|txt|xml|css)$/;
+const TEXT_FILE = /\.(html|md|json|txt|xml|js|mjs|ts|css|svg)$/;
 // A byte-for-byte copy whose digest validate-public-schemas.mjs pins; its wording changes upstream.
 const PINNED_COPIES = new Set(['schemas/diagnostic-bundle.v1.json', 'schemas/diagnostic-bundle.v1.provenance.json']);
 
 const REFERENCE_PATTERNS = [
-  /(?<![\w.])github\.com\/honua-io\/([\w.-]+)/g,
-  /githubusercontent\.com\/honua-io\/([\w.-]+)/g,
-  /(?<![\w./-])honua-io\/([\w.-]+)/g,
-  /(?<![\w/-])(honua-[a-z0-9-]+)#\d+/g,
+  /(?<![\w.])github\.com\/honua-io\/([\w.-]+)/gi,
+  /api\.github\.com\/repos\/honua-io\/([\w.-]+)/gi,
+  /githubusercontent\.com\/honua-io\/([\w.-]+)/gi,
+  /(?<![\w./-])honua-io\/([\w.-]+)/gi,
+  /(?<![\w/-])(honua-[a-z0-9-]+)#\d+/gi,
 ];
 
 export function repositoryReferences(text) {
   const names = new Set();
   for (const pattern of REFERENCE_PATTERNS) {
-    for (const match of text.matchAll(pattern)) names.add(match[1].replace(/\.git$/, ''));
+    for (const match of text.matchAll(pattern)) names.add(match[1].toLowerCase().replace(/\.git$|\.+$/, ''));
   }
   return [...names];
 }
@@ -58,8 +59,11 @@ test('finds repository URLs, owner-qualified names and issue references', () => 
     'https://nuget.pkg.github.com/honua-io/index.json',
     'ghcr.io/honua-io/honua-server@sha256:00',
     'honua-site#3',
+    'See honua-io/honua-helm.',
+    'https://github.com/Honua-IO/Other-Thing and https://api.github.com/repos/honua-io/third-thing/issues',
   ].join('\n');
-  assert.deepEqual(repositoryReferences(text).sort(), ['honua-sdk-js', 'honua-server', 'honua-site', 'private-thing'].sort());
+  assert.deepEqual(repositoryReferences(text).sort(),
+    ['honua-helm', 'honua-sdk-js', 'honua-server', 'honua-site', 'other-thing', 'private-thing', 'third-thing'].sort());
 });
 
 test('published pages and files reference only public honua-io repositories', () => {
