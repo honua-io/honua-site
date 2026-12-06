@@ -17,7 +17,7 @@ export const PRESET_LIMITS = {
   CpuArchitecture: ['ARM64', 'X86_64'],
   IdentityProvider: ['Cognito', 'External'],
   ConsoleMode: ['enabled', 'off'],
-  AdminAccess: ['Public', 'IpAllowlist', 'PrivateOnly'],
+  AdminAccess: ['Public', 'IpAllowlist'],
   AiProvider: ['None', 'Bedrock', 'OpenAI', 'Anthropic'],
 };
 
@@ -33,7 +33,7 @@ export const PRESETS = {
     Protection: 'Contain',
     CpuArchitecture: 'ARM64',
     IdentityProvider: 'Cognito',
-    AdminEmail: 'gis-admin@example.org',
+    AdminEmail: '',
     OpsNotificationEmail: '',
     DomainNames: '',
     ConsoleMode: 'enabled',
@@ -54,8 +54,8 @@ export const PRESETS = {
     CpuArchitecture: 'ARM64',
     IdentityProvider: 'External',
     AdminEmail: '',
-    OpsNotificationEmail: 'gis-ops@example.org',
-    DomainNames: 'gis.example.org',
+    OpsNotificationEmail: '',
+    DomainNames: '',
     ConsoleMode: 'enabled',
     AdminAccess: 'Public',
     AdminAllowedCidrs: '',
@@ -74,8 +74,8 @@ export const PRESETS = {
     CpuArchitecture: 'ARM64',
     IdentityProvider: 'External',
     AdminEmail: '',
-    OpsNotificationEmail: 'gis-secops@example.org',
-    DomainNames: 'gis.example.org',
+    OpsNotificationEmail: '',
+    DomainNames: '',
     ConsoleMode: 'off',
     AdminAccess: 'Public',
     AdminAllowedCidrs: '',
@@ -242,9 +242,12 @@ function collectSelectedParameters(config) {
 export function buildParameters(raw) {
   const { config } = validateConfig(raw);
   const entries = collectSelectedParameters(config);
+  if (config.IdentityProvider === 'Cognito' && !String(config.AdminEmail || '').trim()) {
+    entries.push(['AdminEmail', '<YOUR_ADMIN_EMAIL>']);
+  }
   if (config.IdentityProvider === 'External') {
     entries.push(
-      ['OidcAuthority', 'https://login.example.org/realms/honua'],
+      ['OidcAuthority', '<PASTE_OIDC_ISSUER_URL>'],
       ['OidcClientId', 'honua-console'],
       ['OidcClientSecretArn', '<PASTE_SECRETS_MANAGER_ARN>']
     );
@@ -274,15 +277,24 @@ function encodeReviewUrl(region, entries) {
   return `${base}${query}`;
 }
 
-export function buildLaunchUrls(raw) {
-  const { config, errors } = validateConfig(raw);
-  if (errors.length > 0) throw new Error(errors[0]);
-  const workloadEntries = [
+function workloadEntries(config) {
+  return [
     ['templateURL', config.templateUrl],
     ['stackName', config.stackName],
     ...collectSelectedParameters(config).map(([key, value]) => [`param_${key}`, value]),
   ];
-  const workloadUrl = encodeReviewUrl(config.region, workloadEntries);
+}
+
+// A one-click preset carries no administrator email: the AWS console form asks for it, and the
+// template refuses to create a Cognito stack without one.
+export function buildPresetLaunchUrl(preset) {
+  return encodeReviewUrl(preset.region, workloadEntries(preset));
+}
+
+export function buildLaunchUrls(raw) {
+  const { config, errors } = validateConfig(raw);
+  if (errors.length > 0) throw new Error(errors[0]);
+  const workloadUrl = encodeReviewUrl(config.region, workloadEntries(config));
   if (config.region === 'us-east-1') return { companionUrl: null, workloadUrl };
   const companionUrl = encodeReviewUrl('us-east-1', [
     ['templateURL', wafTemplateUrl(config.templateUrl)],

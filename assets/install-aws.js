@@ -3,6 +3,7 @@ import {
   buildCliCommand,
   buildLaunchUrls,
   buildParameters,
+  buildPresetLaunchUrl,
   validateConfig,
 } from './install-aws-core.mjs';
 
@@ -57,7 +58,7 @@ function setSafeConsoleHref(link, rawUrl) {
 function hydratePresetLinks() {
   for (const link of document.querySelectorAll('[data-preset-launch]')) {
     const preset = PRESETS[link.dataset.presetLaunch];
-    if (preset) setSafeConsoleHref(link, buildLaunchUrls(preset).workloadUrl);
+    if (preset) setSafeConsoleHref(link, buildPresetLaunchUrl(preset));
   }
 }
 

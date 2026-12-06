@@ -7,6 +7,7 @@ import {
   buildCliCommand,
   buildLaunchUrls,
   buildParameters,
+  buildPresetLaunchUrl,
   companionStackName,
   supportsDmzParameters,
   validateConfig,
@@ -31,7 +32,7 @@ test('Published install-aws.html presets stay in sync with PRESETS and starter p
     assert.ok(html.includes(preset.label), `preset card present: ${preset.label}`);
     const match = html.match(new RegExp(`data-preset-launch="${key}" href="([^"]+)"`));
     assert.ok(match, `preset launch link present for ${key}`);
-    assert.equal(decodeHtml(match[1]), buildLaunchUrls(preset).workloadUrl, `preset ${key} URL matches builder`);
+    assert.equal(decodeHtml(match[1]), buildPresetLaunchUrl(preset), `preset ${key} URL matches builder`);
 
     const file = `data/aws/params-${key}.json`;
     assert.ok(html.includes(`href="${file}"`), `starter JSON linked: ${file}`);
@@ -48,7 +49,7 @@ test('Entry-point pages link to published install-aws.html', () => {
 });
 
 test('Launch Stack URL builder matches render-launch-stack-url.py for us-east-1 and two-stack regions', () => {
-  const east1 = buildLaunchUrls(PRESETS.starter);
+  const east1 = buildLaunchUrls({ ...PRESETS.starter, AdminEmail: 'gis-admin@county.test' });
   assert.equal(east1.companionUrl, null);
   assert.match(east1.workloadUrl, /^https:\/\/us-east-1\.console\.aws\.amazon\.com\/cloudformation\/home\?region=us-east-1#\/stacks\/create\/review\?/);
   assert.match(east1.workloadUrl, /param_Size=Small/);
@@ -75,7 +76,7 @@ test('DMZ perimeter parameters are gated on RC.3+ templates and template filenam
   const rc2DmzMap = new Map(buildParameters(PRESETS.dmz).map(entry => [entry.ParameterKey, entry.ParameterValue]));
   assert.equal(rc2DmzMap.get('ConsoleBundleVersion'), 'off');
   assert.equal(rc2DmzMap.has('AdminAccess'), false);
-  assert.equal(rc2DmzMap.get('OidcAuthority'), 'https://login.example.org/realms/honua');
+  assert.equal(rc2DmzMap.get('OidcAuthority'), '<PASTE_OIDC_ISSUER_URL>');
   assert.equal(rc2DmzMap.get('OidcClientId'), 'honua-console');
   assert.equal(rc2DmzMap.get('OidcClientSecretArn'), '<PASTE_SECRETS_MANAGER_ARN>');
 
