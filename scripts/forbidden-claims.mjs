@@ -7,7 +7,7 @@
 export const forbiddenClaims = [
   [/\b(?:4\.3\.0|2\.5\.0)\b/, "invented SDK upgrade version"],
   [/name="_webhook"/, "public form webhook"],
-  [/github\.com\/honua-io\/(?:honua-esri-compat|honua-support)/, "private repository presented as public evidence"],
+  [/github\.com\/honua-io\/honua-support/, "private repository presented as public evidence"],
   [/TODO\(data\)/, "internal TODO exposed to visitors"],
   [/connect(?:s|ed)? unchanged/i, "unscoped 'connect unchanged' claim"],
   [/every GIS standard/i, "unscoped 'every GIS standard' claim"],

@@ -503,6 +503,5 @@ Taken 2026-08-13, since decision 2 turns on what "GitBook keeps the runbooks" ac
 
 **Internal engineering — `honua-server/docs/internal/contributor/`:** `cite-runbook.md` (185), `merge-coordination-runbook.md` (107); archived `PRODUCTION_RUNBOOK.md` (452).
 
-**Other:** `honua-esri-compat/docs/windows-runner-runbook.md` (247), `honua-mobile/docs/demo-build-runbook.md` (135), `honua-sales/docs/strategy/SHOWCASE_OPERATOR_RUNBOOK.md` (398, May, stale).
 
 Two observations that matter for decision 2: the buyer-relevant runbooks (backup, failover, RTO/RPO) live in a private repo, which is exactly what honua-site#188 is asking to fix; and the corpus is spread across five repos with no index, so whichever surface owns Operations should link out to them rather than try to hold them.
