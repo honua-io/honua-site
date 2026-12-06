@@ -3,7 +3,7 @@
 Browser bundle behind `demo-webmap-app.html`. Exposed as `window.HonuaWebMap`.
 
 The published `@honua/sdk-js` browser artifact (`dist/browser/honua-sdk.min.js`,
-vendored for `demo.html` under `assets/sdk-samples/0.2.10/`) carries only the
+vendored for `demo.html` under `assets/sdk-samples/0.4.0/`) carries only the
 root entry. This page uses the subpath kits too, so it ships a site-built bundle
 of **public subpath exports only**, compiled from the published npm tarballs.
 

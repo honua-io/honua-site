@@ -84,7 +84,7 @@ print(output['outputFeatureLayer']['value']['geometry']['type'])
 
 ### .NET
 
-> Partly there in the .NET SDK — [track the rest here](https://github.com/honua-io/honua-release/issues/1136).
+> Partly there in the .NET SDK — [track the rest here](https://github.com/honua-io/honua-sdk-dotnet/issues/489).
 
 ```bash
 dotnet new console -o geoprocessing && cd geoprocessing

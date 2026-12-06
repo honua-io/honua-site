@@ -338,7 +338,7 @@
     var attrib = el("wm-attrib");
     attrib.attributions = [ATTRIBUTION];
     attrib.map = map;
-    // <honua-compass> and <honua-home> drive a view (the esri-compat view
+    // <honua-compass> and <honua-home> drive a view (the client-compat view
     // shape: rotation + goTo). This adapter maps that onto the MapLibre map.
     var view = {
       get rotation() { return map.getBearing(); },

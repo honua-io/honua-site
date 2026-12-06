@@ -42,7 +42,7 @@ UMD/browser bundle — so this bundle was produced locally and committed.
 - Source: `github.com/honua-io/honua-sdk-js`
   - commit `43fe4fab7dc6e1ffed232677302d4143fd5bdff7`
   - package version `0.0.14-alpha.0`
-- Bundle size: 342,997 bytes minified (284,601 before the esri-compat
+- Bundle size: 342,997 bytes minified (284,601 before the compat
   widget-grid expansion; +58,396 bytes for 17 more compat classes —
   `Compass`/`Zoom`/`Fullscreen`/`Expand`/`BasemapToggle`/`ScaleBar`/
   `Attribution`/`Locate`/`LayerList`/`DistanceMeasurement2D`/
@@ -59,8 +59,8 @@ UMD/browser bundle — so this bundle was produced locally and committed.
   error classes + `isHonuaError`, spatial-filter helpers (`envelope`, `point`,
   `spatialIntersects`), the `createDataset` contract +
   `PROTOCOL_DEFAULT_CAPABILITIES`, the MapLibre style/source helpers
-  from `@honua/sdk-js/map`, and twenty `@honua/sdk-js/esri-compat` widget
-  shims + their event bus. The esri-compat imports stay per-file (not a
+  from `@honua/sdk-js/map`, and twenty `@honua/sdk-js/client-compat` widget
+  shims + their event bus. The client-compat imports stay per-file (not a
   barrel) to keep the bundle small.
 - **Tag ownership**: the controls re-export is deliberately the FIRST
   statement in the entry file. Importing `controls` registers
@@ -91,8 +91,8 @@ Notes:
   `transport: "grpc-web"` — the demo uses the default HTTP transport.
 - The bundle exposes `window.HonuaSDK`. It is the legacy `0.0.14-alpha.0`
   build used by the older demo pages; `demo.html` instead loads the published
-  `@honua/sdk-js` 0.2.10 browser bundle from
-  `assets/sdk-samples/0.2.10/965c013/browser/` (see
+  `@honua/sdk-js` 0.4.0 browser bundle from
+  `assets/sdk-samples/0.4.0/4ee1e2f/browser/` (see
   `docs/sdk-sample-publication.md`).
 
 ## honua-webcomponents.min.js (Apache-2.0)
