@@ -12,10 +12,9 @@ import {
   validateConfig,
   wafTemplateUrl,
 } from '../assets/install-aws-core.mjs';
+import { decodeHtmlEntities as decodeHtml } from './html-entities.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const HTML_ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>' };
-const decodeHtml = value => value.replace(/&(?:amp|lt|gt);/g, entity => HTML_ENTITIES[entity]);
 const RC3_TEMPLATE_URL =
   'https://honua-templates-us-east-1.s3.us-east-1.amazonaws.com/templates/2026.1-rc.3/deploy.yaml';
 

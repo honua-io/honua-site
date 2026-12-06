@@ -1,7 +1,7 @@
 /**
  * Pure AWS CloudFormation Launch Stack configurator logic for Honua.
  * Zero network calls, zero credentials, zero browser storage.
- * Parameter names and console URL structure match honua-marketplace
+ * Parameter names and console URL structure match the installer template
  * aws/scripts/render-launch-stack-url.py and deploy.yaml.
  */
 
@@ -175,7 +175,7 @@ function validateNetworkAndDmz(config, errors, warnings) {
   }
   if (config.AdminAccess !== 'Public' && !supportsDmzParameters(config.templateUrl)) {
     errors.push(
-      'AdminAccess and AdminAllowedCidrs require a 2026.1-rc.3+ template (honua-marketplace#231). Switch to an RC.3+ Template S3 URL or keep AdminAccess=Public with ConsoleBundleVersion=off on 2026.1-rc.2.'
+      'AdminAccess and AdminAllowedCidrs require a 2026.1-rc.3+ template. Switch to an RC.3+ Template S3 URL or keep AdminAccess=Public with ConsoleBundleVersion=off on 2026.1-rc.2.'
     );
   }
 }
@@ -183,7 +183,7 @@ function validateNetworkAndDmz(config, errors, warnings) {
 function collectDeploymentWarnings(config, warnings) {
   if (config.region !== 'us-east-1') {
     warnings.push(
-      `Deploying in ${config.region} requires two stacks: create the companion waf.yaml stack in us-east-1 first, then pass its WebAclArn and WebAclMetricName outputs into ${config.region} with WatchdogMode=Off.`
+      `Deploying in ${config.region} requires three stacks: create the companion waf.yaml stack in us-east-1 first, then pass its WebAclArn and WebAclMetricName outputs into ${config.region} with WatchdogMode=Off, then create the ops-edge.yaml stack in us-east-1 from the workload outputs. Delete them in reverse order.`
     );
   }
   if (config.IdentityProvider === 'External') {

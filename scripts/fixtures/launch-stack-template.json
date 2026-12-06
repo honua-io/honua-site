@@ -1,0 +1,741 @@
+{
+  "workload": {
+    "parameters": {
+      "ExistingCloudTrailArn": {
+        "default": ""
+      },
+      "AiProvider": {
+        "default": "None",
+        "allowed": [
+          "None",
+          "Bedrock",
+          "OpenAI",
+          "Anthropic"
+        ]
+      },
+      "AiModel": {
+        "default": ""
+      },
+      "AiCustomerSecretArn": {
+        "default": ""
+      },
+      "AiWorkloadDataClassification": {
+        "default": ""
+      },
+      "AiInvocationLogBucketName": {
+        "default": ""
+      },
+      "Protection": {
+        "default": "Contain",
+        "allowed": [
+          "Watch",
+          "Contain",
+          "Strict"
+        ]
+      },
+      "WatchdogMode": {
+        "default": "NotifyOnly",
+        "allowed": [
+          "Act",
+          "NotifyOnly",
+          "Off",
+          "NotInstalled"
+        ]
+      },
+      "WebAclMetricName": {
+        "default": ""
+      },
+      "OpsNotificationEmail": {
+        "default": ""
+      },
+      "NamePrefix": {
+        "default": "honua"
+      },
+      "BucketNamePrefix": {
+        "default": "honua"
+      },
+      "DomainNames": {
+        "default": ""
+      },
+      "HostedZoneId": {
+        "default": ""
+      },
+      "AcmCertificateArn": {
+        "default": ""
+      },
+      "Size": {
+        "default": "Small",
+        "allowed": [
+          "Small",
+          "Medium",
+          "Large"
+        ]
+      },
+      "Availability": {
+        "default": "Standard",
+        "allowed": [
+          "Standard",
+          "High"
+        ]
+      },
+      "MinTasks": {
+        "default": "-1"
+      },
+      "MaxTasks": {
+        "default": "-1"
+      },
+      "IdentityProvider": {
+        "default": "Cognito",
+        "allowed": [
+          "Cognito",
+          "External"
+        ]
+      },
+      "AdminCredentialAccess": {
+        "default": "Sealed",
+        "allowed": [
+          "Sealed",
+          "BreakGlass"
+        ]
+      },
+      "AdminEmail": {
+        "default": ""
+      },
+      "OidcAuthority": {
+        "default": ""
+      },
+      "OidcClientId": {
+        "default": ""
+      },
+      "OidcClientSecretArn": {
+        "default": ""
+      },
+      "OidcRoleClaimType": {
+        "default": ""
+      },
+      "DataProtectionKmsKeyArn": {
+        "default": ""
+      },
+      "SavedConnectionKmsKeyArn": {
+        "default": ""
+      },
+      "StudioTranscriptSigningKmsKeyArn": {
+        "default": ""
+      },
+      "ServerImageUri": {
+        "default": ""
+      },
+      "CpuArchitecture": {
+        "default": "ARM64",
+        "allowed": [
+          "ARM64",
+          "X86_64"
+        ]
+      },
+      "EnableBatch": {
+        "default": "false",
+        "allowed": [
+          "true",
+          "false"
+        ]
+      },
+      "DatabaseDeletionProtection": {
+        "default": "true",
+        "allowed": [
+          "true",
+          "false"
+        ]
+      },
+      "ExistingVpcId": {
+        "default": ""
+      },
+      "ExistingPrivateSubnetIds": {
+        "default": ""
+      },
+      "ConsoleBundleVersion": {
+        "default": ""
+      },
+      "AllowedBrowserOrigins": {
+        "default": ""
+      },
+      "EnablePublicData": {
+        "default": "false",
+        "allowed": [
+          "true",
+          "false"
+        ]
+      },
+      "WebAclArn": {
+        "default": ""
+      },
+      "CustomerKmsKeyArn": {
+        "default": ""
+      },
+      "ApplicationDatabasePasswordGeneration": {
+        "default": ""
+      },
+      "BackupRetentionDays": {
+        "default": "35"
+      },
+      "CopyToVaultArn": {
+        "default": ""
+      },
+      "EnableVaultLock": {
+        "default": "false",
+        "allowed": [
+          "true",
+          "false"
+        ]
+      },
+      "AdminAccess": {
+        "default": "Public",
+        "allowed": [
+          "Public",
+          "IpAllowlist"
+        ]
+      },
+      "WafRateLimit": {
+        "default": "200000"
+      },
+      "WafEditRateLimit": {
+        "default": "6000"
+      },
+      "WafSignInRateLimit": {
+        "default": "600"
+      },
+      "AdminAllowedCidrs": {
+        "default": ""
+      },
+      "EnabledProtocols": {
+        "default": ""
+      },
+      "EnableMcp": {
+        "default": "true",
+        "allowed": [
+          "true",
+          "false"
+        ]
+      },
+      "McpRequireAuthForDiscovery": {
+        "default": "false",
+        "allowed": [
+          "true",
+          "false"
+        ]
+      }
+    },
+    "outputs": [
+      "AdminSecretArn",
+      "ApplicationLogsUrl",
+      "AuditChainKeySecretArn",
+      "BackupRoleArn",
+      "BackupVaultName",
+      "CapacityMonthlyPlanningAllowance",
+      "CapacityProfile",
+      "CertificateValidationInstructions",
+      "CloudFrontDomain",
+      "CognitoHostedUiUrl",
+      "CognitoUserPoolId",
+      "ConfigHistoryBucketName",
+      "ConfigRecorderName",
+      "ConfigRecorderOwner",
+      "ConfirmOperationsEmail",
+      "ConnectionSecretPrefix",
+      "ConsoleBucketName",
+      "ConsoleObjectPrefix",
+      "ConsoleUrl",
+      "DataProtectionKmsKeyArn",
+      "DatabaseInstanceIdentifier",
+      "DnsInstructions",
+      "Domain1DnsRecord",
+      "Domain2DnsRecord",
+      "Domain3DnsRecord",
+      "EffectiveDatabaseClass",
+      "EffectiveTaskMaximum",
+      "EffectiveTaskMinimum",
+      "FilesBucketName",
+      "HonuaUrl",
+      "InstallationId",
+      "InstallationRoleArn",
+      "JobOutputsBucketName",
+      "OidcCallbackUrl",
+      "OpsCertificateArn",
+      "OpsDeadLetterQueueUrl",
+      "OpsDistributionId",
+      "OpsEdgeAlarmSetup",
+      "OpsEventBusArn",
+      "OpsEventsQueueUrl",
+      "OpsNotificationTopicArn",
+      "OpsPublicHealthCheckId",
+      "PreUpgradeSnapshot",
+      "PrivateSubnetIds",
+      "ProtectionAuditBucket",
+      "ProtectionCloudTrailArn",
+      "ProtectionGuardDutyDetectorId",
+      "ProtectionStage",
+      "PublicDataBucketName",
+      "PublicDataUrl",
+      "ReleaseVersion",
+      "SavedConnectionKmsKeyArn",
+      "SignInClientId",
+      "SignInIssuerUrl",
+      "StackDriftRuleName",
+      "StackEncryptionKeyArn",
+      "StudioTranscriptSigningKmsKeyArn",
+      "VpcId",
+      "WatchdogFunctionName",
+      "WatchdogModeParameterName",
+      "WatchdogProbeSecretArn",
+      "WatchdogStatus",
+      "WebAclMetricName"
+    ],
+    "resources": [
+      "AdminAllowedIpSet",
+      "AdminAllowedIpv6Set",
+      "AdminSecret",
+      "AdminSecretPolicy",
+      "Alb",
+      "AlbSecurityGroup",
+      "AlbTlsSecurityGroup",
+      "AlbToTasks",
+      "ApiCachePolicy",
+      "ApiHeaders",
+      "ApiOriginRequest",
+      "ApplicationDatabaseCredentials",
+      "ApplicationDatabaseCredentialsPolicy",
+      "ApplicationLogs",
+      "ApplicationWrappingPolicy",
+      "AssistantBedrockEndpoint",
+      "AssistantEndpointSecurityGroup",
+      "AssistantInvocationLogging",
+      "AssistantLoggingFunction",
+      "AssistantLoggingLogs",
+      "AssistantLoggingRole",
+      "AssistantModelAccess",
+      "AuditChainKeySecret",
+      "AuditChainKeySecretPolicy",
+      "BackupPlan",
+      "BackupRole",
+      "BackupSelection",
+      "BackupSettings",
+      "BackupVault",
+      "BatchCompute",
+      "BatchDefinition",
+      "BatchExecutionRole",
+      "BatchJobRole",
+      "BatchLogs",
+      "BatchQueue",
+      "BatchSubmitPolicy",
+      "CacheBypassFunction",
+      "CloudWatchLogsEndpoint",
+      "Cluster",
+      "CognitoAdmin",
+      "CognitoAdminMembership",
+      "CognitoAdmins",
+      "CognitoClient",
+      "CognitoClientSecret",
+      "CognitoDomain",
+      "CognitoSecretFunction",
+      "CognitoSecretLogs",
+      "CognitoSecretRole",
+      "CognitoSecretWriter",
+      "CognitoUserPool",
+      "ConfigHistoryBucket",
+      "ConfigHistoryBucketPolicy",
+      "ConfigRecorderFunction",
+      "ConfigRecorderFunctionRole",
+      "ConfigRecorderLogs",
+      "ConfigRecorderRole",
+      "ConfigRecording",
+      "ConnectionSecretsPolicy",
+      "ConsoleBucket",
+      "ConsoleBucketPolicy",
+      "ConsoleBundle",
+      "ConsoleCachePolicy",
+      "ConsoleDeployFunction",
+      "ConsoleDeployLogs",
+      "ConsoleDeployRole",
+      "ConsoleEmbedHeaders",
+      "ConsoleHeaders",
+      "ConsoleOriginAccess",
+      "ConsoleRouter",
+      "CpuScaling",
+      "DataProtectionKmsKey",
+      "Database",
+      "DatabaseConnection",
+      "DatabaseConnectionPolicy",
+      "DatabaseCredentials",
+      "DatabaseCredentialsPolicy",
+      "DatabaseParameters",
+      "DatabaseSecurityGroup",
+      "DatabaseSubnets",
+      "DetectorFunction",
+      "DetectorLogs",
+      "DetectorRole",
+      "Distribution",
+      "Domain1A",
+      "Domain1AAAA",
+      "Domain2A",
+      "Domain2AAAA",
+      "Domain3A",
+      "Domain3AAAA",
+      "EcrApiEndpoint",
+      "EcrDockerEndpoint",
+      "EdgeAccessLogDelivery",
+      "EdgeAccessLogDestination",
+      "EdgeAccessLogSource",
+      "EdgeAccessLogs",
+      "ExecutionRole",
+      "FilesBucket",
+      "FilesBucketPolicy",
+      "FindingNotificationRole",
+      "FlowLogsGroup",
+      "FlowLogsRole",
+      "GatewayAttachment",
+      "GuardDutyDetector",
+      "ImportedWebAclCheck",
+      "InstallProtection",
+      "InstallProtectionFunction",
+      "InstallProtectionLogs",
+      "InstallProtectionRole",
+      "InternetGateway",
+      "InternetRoute",
+      "JobOutputsBucket",
+      "JobOutputsBucketPolicy",
+      "KmsEndpoint",
+      "Listener",
+      "LookupLogs",
+      "LookupRole",
+      "Nat1",
+      "Nat2",
+      "NatAddress1",
+      "NatAddress2",
+      "OpsAlarmAlb5xx",
+      "OpsAlarmCapacityCeiling",
+      "OpsAlarmCapacityLow",
+      "OpsAlarmCertificateExpiry",
+      "OpsAlarmDatabaseConnections",
+      "OpsAlarmDatabaseCpu",
+      "OpsAlarmDatabaseCredits",
+      "OpsAlarmDatabaseMemory",
+      "OpsAlarmDatabaseReadLatency",
+      "OpsAlarmDatabaseStorage",
+      "OpsAlarmDatabaseWriteLatency",
+      "OpsAlarmDeadLetters",
+      "OpsAlarmEdge4xx",
+      "OpsAlarmEdge5xx",
+      "OpsAlarmEdgeDown",
+      "OpsAlarmEdgeLatency",
+      "OpsAlarmEvents",
+      "OpsAlarmHeartbeat",
+      "OpsAlarmNoHealthyTargets",
+      "OpsAlarmOriginCertificateExpiry",
+      "OpsAlarmPublicProbe",
+      "OpsAlarmQueueAge",
+      "OpsAlarmSiteDown",
+      "OpsAlarmTarget5xx",
+      "OpsAlarmTargetLatency",
+      "OpsAlarmUnhealthyTargets",
+      "OpsAlarmWafAllowedSpike",
+      "OpsAlarmWafBlockedSpike",
+      "OpsAlarmWatchdogHealthDeadLetters",
+      "OpsBackupFailed",
+      "OpsBatchFailed",
+      "OpsBudget",
+      "OpsCertificateEvents",
+      "OpsCostEvents",
+      "OpsDeadLetterQueuePolicy",
+      "OpsDeadLetters",
+      "OpsEcsDeployment",
+      "OpsEcsStopped",
+      "OpsEdgeMetrics",
+      "OpsEmailSubscription",
+      "OpsEvents",
+      "OpsHealthEvents",
+      "OpsPublicProbe",
+      "OpsQueuePolicy",
+      "OpsQueueRuntimePolicy",
+      "OpsRdsEvents",
+      "OpsRuntimePolicy",
+      "OpsTopic",
+      "OpsTopicPolicy",
+      "OriginCertificate",
+      "OriginDeletionFunction",
+      "OriginDeletionLogs",
+      "OriginDeletionRole",
+      "OriginHeaderRule",
+      "OriginPrefixList",
+      "OriginSecret",
+      "OriginSecretPolicy",
+      "PreUpgradeSnapshot",
+      "PreUpgradeSnapshotPolicy",
+      "PrefixLookupFunction",
+      "PrivateAssociation1",
+      "PrivateAssociation2",
+      "PrivateRoute1",
+      "PrivateRoute2",
+      "PrivateRoutes1",
+      "PrivateRoutes2",
+      "PrivateSubnet1",
+      "PrivateSubnet2",
+      "ProtectionEndpointSecurityGroup",
+      "ProtectionFindingNotifications",
+      "ProtectionRuntimeEndpoint",
+      "ProtectionTrail",
+      "ProtectionTrailBucket",
+      "ProtectionTrailBucketPolicy",
+      "PublicAssociation1",
+      "PublicAssociation2",
+      "PublicDataBucket",
+      "PublicDataBucketPolicy",
+      "PublicDataCachePolicy",
+      "PublicDataHeaders",
+      "PublicDataOriginAccess",
+      "PublicRoutes",
+      "PublicSubnet1",
+      "PublicSubnet2",
+      "RequestScaling",
+      "S3GatewayEndpoint",
+      "SavedConnectionKmsKey",
+      "ScalingTarget",
+      "SecretsManagerEndpoint",
+      "ServerRootFoldersPolicy",
+      "ServerTask",
+      "Service",
+      "StackDriftNotifications",
+      "StackDriftRole",
+      "StackDriftRule",
+      "StackKey",
+      "StackKeyAlias",
+      "StudioTranscriptSigningKmsKey",
+      "StudioTranscriptSigningPolicy",
+      "Targets",
+      "TaskRole",
+      "TaskSecurityGroup",
+      "TasksToDatabase",
+      "TlsListener",
+      "TlsOriginHeaderRule",
+      "TlsVpcOrigin",
+      "TlsVpcOriginDeletion",
+      "TlsVpcOriginDeletionScopePolicy",
+      "UncachedOriginRequest",
+      "ViewerCertificate",
+      "Vpc",
+      "VpcFlowLog",
+      "VpcNetworks",
+      "VpcOrigin",
+      "VpcOriginDeletion",
+      "VpcOriginDeletionContinuationPolicy",
+      "VpcOriginDeletionFunction",
+      "VpcOriginDeletionLogs",
+      "VpcOriginDeletionRole",
+      "VpcOriginDeletionScopePolicy",
+      "WafLogging",
+      "WafLogs",
+      "WatchdogAlarmDelivery",
+      "WatchdogAlarmErrors",
+      "WatchdogAlarmHeartbeat",
+      "WatchdogAlarmThrottles",
+      "WatchdogArtifact",
+      "WatchdogCodeBucket",
+      "WatchdogCodePolicy",
+      "WatchdogCopyFunction",
+      "WatchdogCopyLogs",
+      "WatchdogCopyRole",
+      "WatchdogDeadLetters",
+      "WatchdogDeadLettersPolicy",
+      "WatchdogFunction",
+      "WatchdogHealthEvents",
+      "WatchdogHealthQueue",
+      "WatchdogHealthQueuePolicy",
+      "WatchdogInvokeConfig",
+      "WatchdogInvokePermission",
+      "WatchdogLogs",
+      "WatchdogModeParameter",
+      "WatchdogProbeSecret",
+      "WatchdogRole",
+      "WatchdogRunFailures",
+      "WatchdogRunFailuresPolicy",
+      "WatchdogRuntimeSwitch",
+      "WatchdogSchedule",
+      "WatchdogState",
+      "WebAcl"
+    ],
+    "retained": [
+      "AdminSecret",
+      "ApplicationDatabaseCredentials",
+      "ApplicationLogs",
+      "AuditChainKeySecret",
+      "BackupVault",
+      "BatchLogs",
+      "CognitoAdmin",
+      "CognitoAdminMembership",
+      "CognitoAdmins",
+      "CognitoUserPool",
+      "ConfigHistoryBucket",
+      "ConfigHistoryBucketPolicy",
+      "ConfigRecorderRole",
+      "ConfigRecording",
+      "ConsoleBucket",
+      "ConsoleDeployLogs",
+      "DataProtectionKmsKey",
+      "Database",
+      "DatabaseConnection",
+      "DatabaseCredentials",
+      "FilesBucket",
+      "GuardDutyDetector",
+      "JobOutputsBucket",
+      "ProtectionTrail",
+      "ProtectionTrailBucket",
+      "ProtectionTrailBucketPolicy",
+      "PublicDataBucket",
+      "SavedConnectionKmsKey",
+      "StackKey",
+      "StudioTranscriptSigningKmsKey",
+      "WatchdogCodeBucket",
+      "WatchdogCopyLogs",
+      "WatchdogLogs",
+      "WatchdogProbeSecret",
+      "WatchdogState"
+    ]
+  },
+  "waf": {
+    "parameters": {
+      "Protection": {
+        "default": "Contain",
+        "allowed": [
+          "Watch",
+          "Contain",
+          "Strict"
+        ]
+      },
+      "WatchdogProbeToken": {
+        "default": ""
+      },
+      "WatchdogDeepPath": {
+        "default": ""
+      },
+      "WafRateLimit": {
+        "default": "200000"
+      },
+      "WafEditRateLimit": {
+        "default": "6000"
+      },
+      "WafSignInRateLimit": {
+        "default": "600"
+      },
+      "WafAllowedCountries": {
+        "default": ""
+      },
+      "WafBrowserRateLimit": {
+        "default": "1000"
+      },
+      "EnableAntiDDoS": {
+        "default": "true",
+        "allowed": [
+          "true",
+          "false"
+        ]
+      },
+      "EnableBotControl": {
+        "default": "false",
+        "allowed": [
+          "true",
+          "false"
+        ]
+      },
+      "LogRetentionDays": {
+        "default": "90",
+        "allowed": [
+          "7",
+          "14",
+          "30",
+          "60",
+          "90",
+          "120",
+          "150",
+          "180",
+          "365",
+          "400",
+          "545",
+          "731",
+          "1827",
+          "3653"
+        ]
+      },
+      "CustomerKmsKeyArn": {
+        "default": ""
+      },
+      "AdminAccess": {
+        "default": "Public",
+        "allowed": [
+          "Public",
+          "IpAllowlist"
+        ]
+      },
+      "AdminAllowedCidrs": {
+        "default": ""
+      }
+    },
+    "outputs": [
+      "WebAclArn",
+      "WebAclMetricName"
+    ]
+  },
+  "ops-edge": {
+    "parameters": {
+      "ParentStackName": {
+        "default": null
+      },
+      "Distribution": {
+        "default": null
+      },
+      "OpsNotificationEmail": {
+        "default": null
+      },
+      "RegionalEventBusArn": {
+        "default": null
+      },
+      "HealthCheckId": {
+        "default": null
+      },
+      "WebAclMetricName": {
+        "default": null
+      },
+      "WafAllowedRequestsAlarmThreshold": {
+        "default": "10000"
+      },
+      "WafBlockedRequestsAlarmThreshold": {
+        "default": "1000"
+      },
+      "OpsMonthlyBudgetUsd": {
+        "default": "300"
+      },
+      "CreateOpsCostMonitor": {
+        "default": "false",
+        "allowed": [
+          "true",
+          "false"
+        ]
+      },
+      "ExistingOpsCostMonitorArn": {
+        "default": ""
+      },
+      "CertificateArn": {
+        "default": ""
+      },
+      "EdgeAccessLogKmsKeyArn": {
+        "default": ""
+      },
+      "EdgeAccessLogRetentionDays": {
+        "default": "90",
+        "allowed": [
+          "30",
+          "90",
+          "365"
+        ]
+      }
+    },
+    "outputs": []
+  }
+}
