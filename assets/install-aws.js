@@ -15,7 +15,8 @@ const FIELD_MAP = [
   ['cfg-availability', 'Availability'],
   ['cfg-protection', 'Protection'],
   ['cfg-arch', 'CpuArchitecture'],
-  ['cfg-idp', 'IdentityProvider'],
+  ['cfg-idp', 'SignInMode'],
+  ['cfg-oidc-authority', 'OidcAuthority'],
   ['cfg-admin-email', 'AdminEmail'],
   ['cfg-ops-email', 'OpsNotificationEmail'],
   ['cfg-domains', 'DomainNames'],
@@ -116,6 +117,8 @@ function renderLaunchSection(state, errors) {
 
 function render() {
   const state = readFormState();
+  const oidcGroup = byId('cfg-oidc-authority-group');
+  if (oidcGroup) oidcGroup.hidden = state.SignInMode !== 'External';
   const cidrGroup = byId('cfg-cidrs-group');
   if (cidrGroup) cidrGroup.hidden = state.AdminAccess !== 'IpAllowlist';
   const { errors, warnings } = validateConfig(state);

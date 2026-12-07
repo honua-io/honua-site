@@ -42,16 +42,13 @@
           "NotInstalled"
         ]
       },
-      "WebAclMetricName": {
-        "default": ""
-      },
       "OpsNotificationEmail": {
         "default": ""
       },
-      "NamePrefix": {
-        "default": "honua"
+      "SignInEmailSender": {
+        "default": ""
       },
-      "BucketNamePrefix": {
+      "NamePrefix": {
         "default": "honua"
       },
       "DomainNames": {
@@ -84,13 +81,6 @@
       "MaxTasks": {
         "default": "-1"
       },
-      "IdentityProvider": {
-        "default": "Cognito",
-        "allowed": [
-          "Cognito",
-          "External"
-        ]
-      },
       "AdminCredentialAccess": {
         "default": "Sealed",
         "allowed": [
@@ -113,13 +103,16 @@
       "OidcRoleClaimType": {
         "default": ""
       },
-      "DataProtectionKmsKeyArn": {
-        "default": ""
-      },
-      "SavedConnectionKmsKeyArn": {
+      "WrappingKmsKeyArns": {
         "default": ""
       },
       "StudioTranscriptSigningKmsKeyArn": {
+        "default": ""
+      },
+      "RestoreSnapshotIdentifier": {
+        "default": ""
+      },
+      "RestoreSecretArns": {
         "default": ""
       },
       "ServerImageUri": {
@@ -132,12 +125,8 @@
           "X86_64"
         ]
       },
-      "EnableBatch": {
-        "default": "false",
-        "allowed": [
-          "true",
-          "false"
-        ]
+      "OptionalFeatures": {
+        "default": ""
       },
       "DatabaseDeletionProtection": {
         "default": "true",
@@ -158,12 +147,11 @@
       "AllowedBrowserOrigins": {
         "default": ""
       },
-      "EnablePublicData": {
-        "default": "false",
-        "allowed": [
-          "true",
-          "false"
-        ]
+      "OperationalSchemas": {
+        "default": ""
+      },
+      "FeatureChangeWebhookSecretArn": {
+        "default": ""
       },
       "WebAclArn": {
         "default": ""
@@ -209,25 +197,18 @@
       "EnabledProtocols": {
         "default": ""
       },
-      "EnableMcp": {
-        "default": "true",
+      "Mcp": {
+        "default": "On",
         "allowed": [
-          "true",
-          "false"
-        ]
-      },
-      "McpRequireAuthForDiscovery": {
-        "default": "false",
-        "allowed": [
-          "true",
-          "false"
+          "On",
+          "SignInForDiscovery",
+          "Off"
         ]
       }
     },
     "outputs": [
       "AdminSecretArn",
       "ApplicationLogsUrl",
-      "AuditChainKeySecretArn",
       "BackupRoleArn",
       "BackupVaultName",
       "CapacityMonthlyPlanningAllowance",
@@ -244,7 +225,6 @@
       "ConsoleBucketName",
       "ConsoleObjectPrefix",
       "ConsoleUrl",
-      "DataProtectionKmsKeyArn",
       "DatabaseInstanceIdentifier",
       "DnsInstructions",
       "Domain1DnsRecord",
@@ -263,7 +243,6 @@
       "OpsDeadLetterQueueUrl",
       "OpsDistributionId",
       "OpsEdgeAlarmSetup",
-      "OpsEventBusArn",
       "OpsEventsQueueUrl",
       "OpsNotificationTopicArn",
       "OpsPublicHealthCheckId",
@@ -276,18 +255,20 @@
       "PublicDataBucketName",
       "PublicDataUrl",
       "ReleaseVersion",
-      "SavedConnectionKmsKeyArn",
+      "RestoreSecretArns",
       "SignInClientId",
       "SignInIssuerUrl",
       "StackDriftRuleName",
       "StackEncryptionKeyArn",
       "StudioTranscriptSigningKmsKeyArn",
+      "TaskSecurityGroupId",
       "VpcId",
       "WatchdogFunctionName",
       "WatchdogModeParameterName",
       "WatchdogProbeSecretArn",
       "WatchdogStatus",
-      "WebAclMetricName"
+      "WebAclMetricName",
+      "WrappingKmsKeyArns"
     ],
     "resources": [
       "AdminAllowedIpSet",
@@ -347,7 +328,7 @@
       "ConfigRecorderLogs",
       "ConfigRecorderRole",
       "ConfigRecording",
-      "ConnectionSecretsPolicy",
+      "ConnectionAccessPolicy",
       "ConsoleBucket",
       "ConsoleBucketPolicy",
       "ConsoleBundle",
@@ -373,6 +354,7 @@
       "DetectorLogs",
       "DetectorRole",
       "Distribution",
+      "DnsPreflight",
       "Domain1A",
       "Domain1AAAA",
       "Domain2A",
@@ -491,6 +473,7 @@
       "PublicDataCachePolicy",
       "PublicDataHeaders",
       "PublicDataOriginAccess",
+      "PublicPublicationStoragePolicy",
       "PublicRoutes",
       "PublicSubnet1",
       "PublicSubnet2",
@@ -687,13 +670,17 @@
       "ParentStackName": {
         "default": null
       },
+      "ParentRegion": {
+        "default": null,
+        "allowed": [
+          "us-east-2",
+          "us-west-2"
+        ]
+      },
       "Distribution": {
         "default": null
       },
       "OpsNotificationEmail": {
-        "default": null
-      },
-      "RegionalEventBusArn": {
         "default": null
       },
       "HealthCheckId": {
