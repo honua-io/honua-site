@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": "0.7.0",
+  "sdkTag": "js-sdk-v0.7.0",
+  "packages": {
+    "@honua/sdk-js": {
+      "version": "0.7.0",
+      "exports": [
+        ".",
+        "./admin",
+        "./agent-tools",
+        "./auth",
+        "./browser",
+        "./cli",
+        "./client-compat",
+        "./cloud-native",
+        "./contract",
+        "./geocoding",
+        "./geometry",
+        "./geoparquet/node",
+        "./grpc-web",
+        "./honua",
+        "./map",
+        "./offline",
+        "./react",
+        "./realtime",
+        "./routing",
+        "./runtime",
+        "./style"
+      ]
+    },
+    "@honua/app-platform": {
+      "version": "0.7.0",
+      "exports": [
+        ".",
+        "./app",
+        "./app-controller",
+        "./app-workspace",
+        "./collaboration",
+        "./control-plane",
+        "./controls",
+        "./custom-elements.json",
+        "./generated-app",
+        "./operate",
+        "./operator",
+        "./operator/controllers",
+        "./operator/i18n",
+        "./operator/theming",
+        "./operator/workspace",
+        "./replica-sync",
+        "./scene-workspace",
+        "./share",
+        "./studio",
+        "./web-components"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "caption": "Map & controls",
+      "rows": [
+        {
+          "imports": [
+            { "package": "@honua/app-platform", "subpath": "./web-components" },
+            { "package": "@honua/app-platform", "subpath": "./custom-elements.json" }
+          ],
+          "summary": "Controller-driven custom elements (map, layer list, legend, search, table, editor, measure, time slider, print, bookmarks, map chrome) plus their Custom Elements Manifest.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/web-components.md" },
+            { "label": "this page", "href": "#wm-app" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/app-platform", "subpath": "./controls" }
+          ],
+          "summary": "Framework-free MapLibre controls: basemap switcher, swipe, legend derive mode, layer list, catalog picker, and data export.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/widget-survival-guide.md" },
+            { "label": "SDK Explorer", "href": "https://samples.honua.io/state-local/sdk-explorer/" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./map" }
+          ],
+          "summary": "HonuaMap container, data-to-map bridge (mountSource), viewport queries, and temporal playback.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/maplibre-runtime.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./runtime" }
+          ],
+          "summary": "MapLibre runtime (loadMapDocument), hit-testing and popups, unified filter registry, exploration context, linked analytics/uPlot, deck.gl, kepler.gl, scenes, and plugins.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/renderers.md" },
+            { "label": "popups & filter here", "href": "#wm-pane-filter" },
+            { "label": "analytics", "href": "demo-spatial-analytics.html" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./geocoding" },
+            { "package": "@honua/sdk-js", "subpath": "./routing" }
+          ],
+          "summary": "Forward/reverse geocode and suggest (Honua, Nominatim, Pelias, Photon); route solving providers.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/geocoding-routing-providers.md" },
+            { "label": "quickstart", "href": "demo.html" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./geometry" }
+          ],
+          "summary": "Geodesic length/area, buffers, and spatial relations: the math behind measure.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/geometry.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/app-platform", "subpath": "./scene-workspace" }
+          ],
+          "summary": "Renderer-neutral 3D scene state with a Cesium adapter.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/scene-workspace.md" },
+            { "label": "3D demo", "href": "demo-maui-3d.html" }
+          ]
+        }
+      ]
+    },
+    {
+      "caption": "Clients, query & edit",
+      "rows": [
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "." },
+            { "package": "@honua/sdk-js", "subpath": "./browser" }
+          ],
+          "summary": "connect(), createHonua(), HonuaClient, queryFilter, explainQuery(), and executeQueryPlan() for the core workflow, plus the prebuilt browser ESM entry.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/quickstart.md" },
+            { "label": "quickstart", "href": "demo.html" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./honua" },
+            { "package": "@honua/sdk-js", "subpath": "./grpc-web" }
+          ],
+          "summary": "Direct HonuaClient, protocol transports, batch queries, and opt-in browser gRPC-Web client.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/quick-reference.md" },
+            { "label": "gRPC-Web", "docsPath": "docs/grpc-discovery.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./contract" }
+          ],
+          "summary": "Protocol-neutral source contract, source schemas, capability discovery, query planner, edit sessions, and diagnostics.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/shared-client-contract.md" },
+            { "label": "five doors", "href": "demo-two-protocols.html" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./auth" }
+          ],
+          "summary": "API key, bearer, and OIDC token providers.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/auth.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./admin" }
+          ],
+          "summary": "Zero-UI Honua Server Admin REST client (HonuaAdminClient, createAdminClient, and typed raw OpenAPI operations).",
+          "links": [
+            { "label": "docs", "docsPath": "docs/admin.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/app-platform", "subpath": "./replica-sync" },
+            { "package": "@honua/sdk-js", "subpath": "./offline" }
+          ],
+          "summary": "Offline regions and replica sync for field apps.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/offline-regions.md" }
+          ]
+        }
+      ]
+    },
+    {
+      "caption": "Styling, compatibility & cloud-native formats",
+      "rows": [
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./style" }
+          ],
+          "summary": "Server-authored style specs, legend helpers, typed MapLibre expression builders (matchExpr, interpolate), and GeoServices web map JSON compatibility.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/webmap-visual-variables.md" },
+            { "label": "sample", "href": "sample-expr-builder.html" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./client-compat" }
+          ],
+          "summary": "Compatibility classes and widgets (FeatureLayer, Home, Bookmarks, Sketch) over MapLibre, paired with @honua/sdk-client-compat and @honua/honua-migrate.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/client-compat-installed-driver.md" },
+            { "label": "codemod", "href": "sample-codemod.html" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./cloud-native" }
+          ],
+          "summary": "Unified cloud-native formats: PMTiles, COG, STAC, browser GeoParquet (experimental client-only DuckDB-WASM and Arrow), columnar workflows, raster, OGC Coverages, Zarr, FlatGeobuf, CSV, and source discovery.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/cloud-native-source-discovery.md" },
+            { "label": "Overture lab", "href": "demo-overture.html" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./geoparquet/node" }
+          ],
+          "summary": "Native Node.js DuckDB driver for GeoParquet sources.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/geoparquet.md" }
+          ]
+        }
+      ]
+    },
+    {
+      "caption": "App framework, React & realtime",
+      "rows": [
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./react" }
+          ],
+          "summary": "React bindings over the same runtime and controller.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/react.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/app-platform", "subpath": "." },
+            { "package": "@honua/app-platform", "subpath": "./app" },
+            { "package": "@honua/app-platform", "subpath": "./app-controller" },
+            { "package": "@honua/app-platform", "subpath": "./app-workspace" }
+          ],
+          "summary": "Application shell, controller, and workspace state.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/app-controller.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/app-platform", "subpath": "./generated-app" },
+            { "package": "@honua/app-platform", "subpath": "./studio" }
+          ],
+          "summary": "Run apps generated by Honua Studio.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/generated-app-runtime.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/app-platform", "subpath": "./operator" },
+            { "package": "@honua/app-platform", "subpath": "./operator/controllers" },
+            { "package": "@honua/app-platform", "subpath": "./operator/workspace" },
+            { "package": "@honua/app-platform", "subpath": "./operator/theming" },
+            { "package": "@honua/app-platform", "subpath": "./operator/i18n" },
+            { "package": "@honua/app-platform", "subpath": "./operate" }
+          ],
+          "summary": "Operator console components, theming, and i18n.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/operator-components.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./realtime" }
+          ],
+          "summary": "Feature subscriptions with resume and snapshot-plus-delta delivery.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/realtime-subscriptions.md" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/app-platform", "subpath": "./collaboration" },
+            { "package": "@honua/app-platform", "subpath": "./share" },
+            { "package": "@honua/app-platform", "subpath": "./control-plane" }
+          ],
+          "summary": "Saved maps and shared sessions, share/embed/open-data contracts, and the deployment control-plane client.",
+          "links": [
+            { "label": "collaboration", "docsPath": "docs/saved-map-collaboration.md" },
+            { "label": "share", "docsPath": "docs/share-embed-open-data-contracts.md" },
+            { "label": "control plane", "docsPath": "docs/console-contracts.md" }
+          ]
+        }
+      ]
+    },
+    {
+      "caption": "Agent tools & CLI",
+      "rows": [
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./agent-tools" }
+          ],
+          "summary": "Typed map tools for LLM agents, safety and approval policy, natural-language map control, and the Studio agent host.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/agent-safety.md" },
+            { "label": "workbench", "href": "https://samples.honua.io/state-local/workbench/" }
+          ]
+        },
+        {
+          "imports": [
+            { "package": "@honua/sdk-js", "subpath": "./cli" }
+          ],
+          "summary": "honua CLI runner and local-install helpers.",
+          "links": [
+            { "label": "docs", "docsPath": "docs/cli-exports.md" }
+          ]
+        }
+      ]
+    }
+  ]
+}

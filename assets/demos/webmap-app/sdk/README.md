@@ -3,26 +3,26 @@
 Browser bundle behind `demo-webmap-app.html`. Exposed as `window.HonuaWebMap`.
 
 The published `@honua/sdk-js` browser artifact (`dist/browser/honua-sdk.min.js`,
-vendored for `demo.html` under `assets/sdk-samples/0.4.0/`) carries only the
+vendored for `demo.html` under `assets/sdk-samples/0.7.0/`) carries only the
 root entry. This page uses the subpath kits too, so it ships a site-built bundle
 of **public subpath exports only**, compiled from the published npm tarballs.
 
-- Packages: `@honua/sdk-js@0.3.7` and `@honua/app-platform@0.3.7` from the npm
-  registry (tag `js-sdk-v0.3.7`, commit `4843a99e9c7d8233c47ee75b6a479f42171bd3db`),
-  plus their peer `@honua/sdk@0.3.7`, which npm installs alongside.
+- Packages: `@honua/sdk-js@0.7.0` and `@honua/app-platform@0.7.0` from the npm
+  registry (tag `js-sdk-v0.7.0`, commit `c1343c978880ed15e1ff2b8187685b5a24705425`),
+  plus their peer `@honua/sdk@0.7.0`, which npm installs alongside.
   Since 0.4.0 the application-platform surfaces (`/web-components`, `/controls`
   and the other app, operator and collaboration subpaths) are published only by
   `@honua/app-platform`; this bundle imports them from there.
 - Entry: `honua-webmap-entry.mjs` (imports `@honua/app-platform/web-components`,
-  `@honua/app-platform/controls`, and `@honua/sdk-js`, `/interactions`,
-  `/filter-registry`, `/expr`, `/geocoding`, `/map`). `claim-legend.mjs` is
-  imported first so the controls-kit `<honua-legend>` (derive mode) owns the tag
-  before the web-components entry auto-registers the rest of its elements.
+  `@honua/app-platform/controls`, and `@honua/sdk-js`, `/runtime`, `/style`,
+  `/geocoding`, `/map`). `claim-legend.mjs` is imported first so the controls-kit
+  `<honua-legend>` (derive mode) owns the tag before the web-components entry
+  auto-registers the rest of its elements.
 - Peer shims: `maplibre-global-shim.mjs` and `pmtiles-global-shim.mjs` resolve
   the optional `maplibre-gl` / `pmtiles` peers to the page's vendored globals
   (`assets/vendor/maplibre-gl.js` 5.21.1, `assets/vendor/pmtiles.js`).
-- Bundled third-party inputs (resolved on 14 Nov 2026): `@maplibre/maplibre-gl-style-spec@24.10.0`, `@turf/area@7.4.0`, `@turf/bbox@7.4.0`, `@turf/boolean-contains@7.4.0`, `@turf/boolean-disjoint@7.4.0`, `@turf/boolean-intersects@7.4.0`, `@turf/boolean-point-in-polygon@7.4.0`, `@turf/boolean-point-on-line@7.4.0`, `@turf/boolean-within@7.4.0`, `@turf/buffer@7.4.0`, `@turf/center@7.4.0`, `@turf/centroid@7.4.0`, `@turf/clean-coords@7.4.0`, `@turf/clone@7.4.0`, `@turf/convex@7.4.0`, `@turf/difference@7.4.0`, `@turf/distance@7.4.0`, `@turf/geojson-rbush@7.4.0`, `@turf/helpers@7.4.0`, `@turf/intersect@7.4.0`, `@turf/invariant@7.4.0`, `@turf/jsts@2.7.2`, `@turf/length@7.4.0`, `@turf/line-intersect@7.4.0`, `@turf/line-segment@7.4.0`, `@turf/line-split@7.4.0`, `@turf/meta@7.4.0`, `@turf/nearest-point@7.4.0`, `@turf/nearest-point-on-line@7.4.0`, `@turf/polygon-to-line@7.4.0`, `@turf/simplify@7.4.0`, `@turf/truncate@7.4.0`, `@turf/union@7.4.0`, `bignumber.js@9.3.1`, `concaveman@1.2.1`, `d3-array@2.12.1`, `d3-geo@2.0.2`, `internmap@1.0.1`, `mgrs@1.0.0`, `point-in-polygon@1.1.0`, `point-in-polygon-hao@1.2.4`, `polyclip-ts@0.16.8`, `proj4@2.23.0`, `rbush@3.0.1`, `robust-predicates@2.0.4`, `splaytree-ts@1.0.2`, `wkt-parser@1.9.0`.
-- Output: `honua-webmap.min.js`, 2026955 bytes, sha256 `81c723624b6e681a9eb5569eab91199ed97fe5dcedd84e6320cb9a7412eeb41f`.
+- Bundled third-party inputs (resolved on 6 Dec 2026): `@maplibre/maplibre-gl-style-spec@27.1.0`, `@turf/area@7.5.1`, `@turf/bbox@7.5.1`, `@turf/boolean-contains@7.5.1`, `@turf/boolean-disjoint@7.5.1`, `@turf/boolean-intersects@7.5.1`, `@turf/boolean-point-in-polygon@7.5.1`, `@turf/boolean-point-on-line@7.5.1`, `@turf/boolean-within@7.5.1`, `@turf/buffer@7.5.1`, `@turf/center@7.5.1`, `@turf/centroid@7.5.1`, `@turf/clean-coords@7.5.1`, `@turf/clone@7.5.1`, `@turf/convex@7.5.1`, `@turf/difference@7.5.1`, `@turf/distance@7.5.1`, `@turf/geojson-rbush@7.5.1`, `@turf/helpers@7.5.1`, `@turf/intersect@7.5.1`, `@turf/invariant@7.5.1`, `@turf/jsts@2.7.2`, `@turf/length@7.5.1`, `@turf/line-intersect@7.5.1`, `@turf/line-segment@7.5.1`, `@turf/line-split@7.5.1`, `@turf/meta@7.5.1`, `@turf/nearest-point@7.5.1`, `@turf/nearest-point-on-line@7.5.1`, `@turf/polygon-to-line@7.5.1`, `@turf/simplify@7.5.1`, `@turf/truncate@7.5.1`, `@turf/union@7.5.1`, `bignumber.js@9.3.1`, `concaveman@1.2.1`, `d3-array@2.12.1`, `d3-geo@2.0.2`, `internmap@1.0.1`, `mgrs@1.0.0`, `point-in-polygon@1.1.0`, `point-in-polygon-hao@1.2.4`, `polyclip-ts@0.16.8`, `proj4@2.23.0`, `rbush@3.0.1`, `robust-predicates@2.0.4`, `splaytree-ts@1.0.2`, `tinyqueue@2.0.3`, `wkt-parser@1.9.0`.
+- Output: `honua-webmap.min.js`, 2391699 bytes, sha256 `ceeb6e44b0c2cf68c3530e3d56e0cb45405d71873910abc5e12c1651a1c300f6`.
 
 Rebuild (any empty directory outside the repo, Node 22+). A fresh install can
 resolve newer patch versions of the bundled inputs above; pin them with
@@ -30,7 +30,7 @@ resolve newer patch versions of the bundled inputs above; pin them with
 
 ```sh
 npm init -y >/dev/null
-npm install --ignore-scripts --no-audit --no-fund @honua/sdk-js@0.3.7 @honua/app-platform@0.3.7 esbuild@0.25.5
+npm install --ignore-scripts --no-audit --no-fund @honua/sdk-js@0.7.0 @honua/app-platform@0.7.0 esbuild@0.25.5
 SDK_DIR=<honua-site>/assets/demos/webmap-app/sdk
 cp "$SDK_DIR"/*.mjs .
 npx esbuild honua-webmap-entry.mjs \

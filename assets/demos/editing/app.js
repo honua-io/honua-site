@@ -1134,7 +1134,7 @@
     var meta = document.createElement("p");
     meta.className = "ed-card-meta mono";
     var reported = props[fields.reportedAt];
-    meta.textContent = reported ? "reported " + String(reported).slice(0, 10) : "";
+    meta.textContent = reported ? "reported " + window.HonuaDemoDate.formatMauiDate(reported) : "";
     card.appendChild(meta);
 
     var actions = document.createElement("div");

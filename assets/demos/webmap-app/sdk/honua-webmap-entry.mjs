@@ -1,8 +1,8 @@
 /*
  * Browser bundle entry for demo-webmap-app.html.
  *
- * Every import below is a PUBLIC @honua/sdk-js or @honua/app-platform 0.3.7
- * subpath export, resolved from the published npm tarballs (tag js-sdk-v0.3.7).
+ * Every import below is a PUBLIC @honua/sdk-js or @honua/app-platform 0.7.0
+ * subpath export, resolved from the published npm tarballs (tag js-sdk-v0.7.0).
  * Nothing reaches into src/ or dist/ internals. The published root browser
  * bundle (dist/browser/honua-sdk.min.js) only carries the root entry, so this
  * page needs its own bundle for the subpath kits. Rebuild recipe: README.md in
@@ -20,24 +20,21 @@ import "./claim-legend.mjs";
 export { createHonuaWebComponentController } from "@honua/app-platform/web-components";
 export { HonuaSwipeControlElement, deriveLegendEntries } from "@honua/app-platform/controls";
 
-// Interactions: multi-layer hit-testing, popup detail models, share-state codecs.
+// Runtime: multi-layer hit-testing, popup detail models, share-state codecs,
+// and the unified filter registry (server where + MapLibre filter + URL state).
 export {
   hitTestMap,
   preparePrimaryDetailModel,
   serializeSelection,
   parseSelection,
-} from "@honua/sdk-js/interactions";
-
-// Filters: one registry -> server where clause + MapLibre runtime filter + URL state.
-export {
   createFilterRegistry,
   projectFilterRegistryToQuery,
   serializeFilterRegistry,
   parseFilterRegistry,
-} from "@honua/sdk-js/filter-registry";
+} from "@honua/sdk-js/runtime";
 
-// Typed MapLibre expression builder (paint + legend share one expression).
-export { get, matchExpr, slice, coalesce, interpolate, linear, zoom, exprToString } from "@honua/sdk-js/expr";
+// Styling & expressions: typed MapLibre expression builder (paint + legend share one expression).
+export { get, matchExpr, slice, coalesce, interpolate, linear, zoom, exprToString } from "@honua/sdk-js/style";
 
 // Geocoding client (structurally satisfies <honua-search>'s geocoder slot).
 export { HonuaGeocodingClient } from "@honua/sdk-js/geocoding";
