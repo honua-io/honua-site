@@ -44,7 +44,7 @@ test("one-click presets and their parameter files carry no example addresses or 
 });
 
 test("every configurator choice list equals the template's allowed values", () => {
-  const configuratorOnly = new Set(["ConsoleMode"]);
+  const configuratorOnly = new Set(["ConsoleMode", "SignInMode"]);
   for (const [key, values] of Object.entries(PRESET_LIMITS)) {
     if (!configuratorOnly.has(key)) assert.deepEqual(values, templateParameters[key]?.allowed, key);
   }

@@ -15,7 +15,7 @@ export const PRESET_LIMITS = {
   Availability: ['Standard', 'High'],
   Protection: ['Watch', 'Contain', 'Strict'],
   CpuArchitecture: ['ARM64', 'X86_64'],
-  IdentityProvider: ['Cognito', 'External'],
+  SignInMode: ['Cognito', 'External'],
   ConsoleMode: ['enabled', 'off'],
   AdminAccess: ['Public', 'IpAllowlist'],
   AiProvider: ['None', 'Bedrock', 'OpenAI', 'Anthropic'],
@@ -32,7 +32,8 @@ export const PRESETS = {
     Availability: 'Standard',
     Protection: 'Contain',
     CpuArchitecture: 'ARM64',
-    IdentityProvider: 'Cognito',
+    SignInMode: 'Cognito',
+    OidcAuthority: '',
     AdminEmail: '',
     OpsNotificationEmail: '',
     DomainNames: '',
@@ -52,7 +53,8 @@ export const PRESETS = {
     Availability: 'High',
     Protection: 'Strict',
     CpuArchitecture: 'ARM64',
-    IdentityProvider: 'External',
+    SignInMode: 'External',
+    OidcAuthority: '',
     AdminEmail: '',
     OpsNotificationEmail: '',
     DomainNames: '',
@@ -72,7 +74,8 @@ export const PRESETS = {
     Availability: 'High',
     Protection: 'Strict',
     CpuArchitecture: 'ARM64',
-    IdentityProvider: 'External',
+    SignInMode: 'External',
+    OidcAuthority: '',
     AdminEmail: '',
     OpsNotificationEmail: '',
     DomainNames: '',
@@ -88,6 +91,7 @@ const S3_HOST_RE = /^[a-z0-9.-]+\.s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com$/;
 const DEPLOY_FILE_RE = /\/deploy\.(?:yaml|yml|json)$/;
 const STACK_NAME_RE = /^[a-zA-Z][a-zA-Z0-9-]{0,127}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const OIDC_AUTHORITY_RE = /^https:\/\/[^\s]+$/;
 const DOMAIN_LIST_RE = /^[a-zA-Z0-9][a-zA-Z0-9.-]+[a-zA-Z0-9](,[a-zA-Z0-9][a-zA-Z0-9.-]+[a-zA-Z0-9]){0,2}$/;
 const IPV4_CIDR_RE = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\/(?:[0-9]|[12]\d|3[0-2])$/;
 const RC2_TEMPLATE_RE = /\/2026\.1-rc\.[12]\//i;
@@ -117,9 +121,13 @@ export function wafTemplateUrl(templateUrl) {
   return parsed.toString();
 }
 
-export function companionStackName(stackName) {
-  const direct = stackName.endsWith('-waf') ? stackName : `${stackName}-waf`;
-  return STACK_NAME_RE.test(direct) ? direct : `${stackName.slice(0, 123)}-waf`;
+export function companionStackName(stackName, region, suffix = 'waf') {
+  if (!region || !SUPPORTED_REGIONS.includes(region)) {
+    throw new Error(`Region must be one of: ${SUPPORTED_REGIONS.join(', ')}.`);
+  }
+  const tail = `-${region}-${suffix}`;
+  const direct = stackName.endsWith(tail) ? stackName : `${stackName}${tail}`;
+  return STACK_NAME_RE.test(direct) ? direct : `${stackName.slice(0, 128 - tail.length)}${tail}`;
 }
 
 export function normalizeCidrs(raw) {
@@ -144,15 +152,19 @@ function validateBaseFields(config, errors) {
 function validateIdentityFields(config, errors, warnings) {
   const adminEmail = (config.AdminEmail || '').trim();
   const opsEmail = (config.OpsNotificationEmail || '').trim();
-  if (config.IdentityProvider === 'Cognito' && (!adminEmail || !EMAIL_RE.test(adminEmail))) {
-    errors.push('AdminEmail must be a valid email address when IdentityProvider is Cognito.');
+  const oidcAuthority = (config.OidcAuthority || '').trim();
+  if (config.SignInMode === 'Cognito' && (!adminEmail || !EMAIL_RE.test(adminEmail))) {
+    errors.push('AdminEmail must be a valid email address when using built-in Cognito.');
   } else if (adminEmail && !EMAIL_RE.test(adminEmail)) {
     errors.push('AdminEmail must be empty or a valid email address.');
   }
   if (opsEmail && !EMAIL_RE.test(opsEmail)) {
     errors.push('OpsNotificationEmail must be empty or a valid email address.');
   }
-  if (config.IdentityProvider === 'External' && !adminEmail && !opsEmail) {
+  if (config.SignInMode === 'External' && oidcAuthority && !OIDC_AUTHORITY_RE.test(oidcAuthority)) {
+    errors.push('OidcAuthority must be an HTTPS issuer URL with no spaces.');
+  }
+  if (config.SignInMode === 'External' && !adminEmail && !opsEmail) {
     warnings.push('Set OpsNotificationEmail (or AdminEmail) so CloudWatch alarms and budget notices reach your team.');
   }
 }
@@ -181,14 +193,15 @@ function validateNetworkAndDmz(config, errors, warnings) {
 }
 
 function collectDeploymentWarnings(config, warnings) {
-  if (config.region !== 'us-east-1') {
+  if (config.region !== 'us-east-1' && SUPPORTED_REGIONS.includes(config.region)) {
+    const wafStack = companionStackName(config.stackName || 'honua', config.region);
     warnings.push(
-      `Deploying in ${config.region} requires three stacks: create the companion waf.yaml stack in us-east-1 first, then pass its WebAclArn and WebAclMetricName outputs into ${config.region} with WatchdogMode=Off, then create the ops-edge.yaml stack in us-east-1 from the workload outputs. Delete them in reverse order.`
+      `Deploying in ${config.region} requires three stacks: create the companion waf.yaml stack (${wafStack}) in us-east-1 first, then pass its WebAclArn output into ${config.region} with WatchdogMode=Off, then create the ops-edge.yaml stack in us-east-1 from the workload outputs (passing WebAclMetricName there). Delete them in reverse order.`
     );
   }
-  if (config.IdentityProvider === 'External') {
+  if (config.SignInMode === 'External') {
     warnings.push(
-      'External OIDC requires OidcAuthority, OidcClientId, and OidcClientSecretArn (Secrets Manager ARN) — replace the placeholders in your parameters file or enter them in AWS CloudFormation.'
+      'External OIDC is selected by setting OidcAuthority (with OidcClientId and OidcClientSecretArn) — replace the placeholders in your parameters file or enter them in AWS CloudFormation. Leaving OidcAuthority empty uses Cognito and requires AdminEmail.'
     );
   }
   if (config.AiProvider === 'Bedrock') {
@@ -217,7 +230,6 @@ function collectSelectedParameters(config) {
     ['Availability', config.Availability],
     ['Protection', config.Protection],
     ['CpuArchitecture', config.CpuArchitecture],
-    ['IdentityProvider', config.IdentityProvider],
   ];
   const pushIf = (key, val) => {
     const trimmed = String(val || '').trim();
@@ -226,6 +238,7 @@ function collectSelectedParameters(config) {
   pushIf('AdminEmail', config.AdminEmail);
   pushIf('OpsNotificationEmail', config.OpsNotificationEmail);
   pushIf('DomainNames', config.DomainNames);
+  if (config.SignInMode === 'External') pushIf('OidcAuthority', config.OidcAuthority);
   if (config.ConsoleMode === 'off') entries.push(['ConsoleBundleVersion', 'off']);
   if (config.AdminAccess !== 'Public' && supportsDmzParameters(config.templateUrl)) {
     entries.push(['AdminAccess', config.AdminAccess]);
@@ -242,24 +255,30 @@ function collectSelectedParameters(config) {
 export function buildParameters(raw) {
   const { config } = validateConfig(raw);
   const entries = collectSelectedParameters(config);
-  if (config.IdentityProvider === 'Cognito' && !String(config.AdminEmail || '').trim()) {
+  if (config.SignInMode === 'Cognito' && !String(config.AdminEmail || '').trim()) {
     entries.push(['AdminEmail', '<YOUR_ADMIN_EMAIL>']);
+  }
+  if (
+    config.SignInMode === 'External' &&
+    !String(config.AdminEmail || '').trim() &&
+    !String(config.OpsNotificationEmail || '').trim()
+  ) {
+    entries.push(['OpsNotificationEmail', '<YOUR_OPS_EMAIL>']);
   }
   if (config.Protection === 'Strict' && !String(config.DomainNames || '').trim()) {
     entries.push(['DomainNames', '<YOUR_DOMAIN>']);
   }
-  if (config.IdentityProvider === 'External') {
+  if (config.SignInMode === 'External') {
+    if (!String(config.OidcAuthority || '').trim()) {
+      entries.push(['OidcAuthority', '<PASTE_OIDC_ISSUER_URL>']);
+    }
     entries.push(
-      ['OidcAuthority', '<PASTE_OIDC_ISSUER_URL>'],
       ['OidcClientId', 'honua-console'],
       ['OidcClientSecretArn', '<PASTE_SECRETS_MANAGER_ARN>']
     );
   }
   if (config.region !== 'us-east-1') {
-    entries.push(
-      ['WebAclArn', '<PASTE_WAF_STACK_WebAclArn_OUTPUT>'],
-      ['WebAclMetricName', '<PASTE_WAF_STACK_WebAclMetricName_OUTPUT>']
-    );
+    entries.push(['WebAclArn', '<PASTE_WAF_STACK_WebAclArn_OUTPUT>']);
   }
   return entries.map(([ParameterKey, ParameterValue]) => ({ ParameterKey, ParameterValue }));
 }
@@ -301,7 +320,7 @@ export function buildLaunchUrls(raw) {
   if (config.region === 'us-east-1') return { companionUrl: null, workloadUrl };
   const companionUrl = encodeReviewUrl('us-east-1', [
     ['templateURL', wafTemplateUrl(config.templateUrl)],
-    ['stackName', companionStackName(config.stackName)],
+    ['stackName', companionStackName(config.stackName, config.region)],
     ['param_Protection', config.Protection],
   ]);
   return { companionUrl, workloadUrl };
@@ -318,11 +337,11 @@ export function buildCliCommand(raw, filename = 'parameters.json') {
       '# Step 1: Create companion CloudFront WAF stack in us-east-1',
       'aws cloudformation create-stack \\',
       '  --region us-east-1 \\',
-      `  --stack-name ${companionStackName(config.stackName)} \\`,
+      `  --stack-name ${companionStackName(config.stackName, config.region)} \\`,
       `  --template-url "${wafTemplateUrl(config.templateUrl)}" \\`,
       `  --parameters ParameterKey=Protection,ParameterValue=${config.Protection}`,
       '',
-      `# Copy WebAclArn and WebAclMetricName outputs into ${filename}, then create the workload stack:`,
+      `# Copy the WebAclArn output into ${filename}, then create the workload stack:`,
       `# Step 2: Create Honua workload stack in ${config.region}`
     );
   }
