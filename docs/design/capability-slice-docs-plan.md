@@ -499,7 +499,7 @@ Taken 2026-08-13, since decision 2 turns on what "GitBook keeps the runbooks" ac
 
 **DevOps platform — `honua-devops/docs/`:** `manual-cloud-runbooks.md` (173), `backup-restore-gameday.md`, plus a wide adjacent set.
 
-**Migration / support — `honua-support/docs/runbooks/`:** `cutover-rollback-runbook.md` (232), `cutover-signoff-checklist.md`, `migration-playbook.md`.
+**Migration / support — the support runbooks:** `cutover-rollback-runbook.md` (232), `cutover-signoff-checklist.md`, `migration-playbook.md`.
 
 **Internal engineering — `honua-server/docs/internal/contributor/`:** `cite-runbook.md` (185), `merge-coordination-runbook.md` (107); archived `PRODUCTION_RUNBOOK.md` (452).
 

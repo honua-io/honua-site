@@ -105,8 +105,9 @@ validator locally to include the live response.
 - `llms.txt`, `llms-full.txt`, and `data/sdk-llms.v1.json` — commit-pinned SDK
   machine docs; see [docs/sdk-machine-docs.md](docs/sdk-machine-docs.md) for
   the refresh contract.
-- `schemas/diagnostic-bundle.v1.json` and its provenance record — public,
-  byte-pinned projection of the canonical sanitized support-bundle contract.
+- `schemas/diagnostic-bundle.v1.json` — public, byte-pinned projection of the
+  canonical sanitized support-bundle contract. Its provenance record lives in
+  `scripts/schema-provenance/`, which is not published.
 - `robots.txt`, `sitemap.xml`, `.well-known/security.txt` — crawler and
   security-contact discovery.
 - `_headers` and `edge/` — desired CSP/security headers and edge enforcement.
