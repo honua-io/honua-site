@@ -24,7 +24,7 @@ export BASE=http://localhost:8080
 export KEY="${HONUA_ADMIN_PASSWORD:-quickstart-admin-password}"
 ```
 
-The walk below uses Python 3.11 or later with `honua-admin` 0.3.3 and `honua-sdk` 0.3.3, then Node.js 22.12.0 or later with `npm` to install `@honua/sdk-js` 0.5.2. These are the 2026.1-rc.2 pinned packages this example installs; see [client availability](../../../client-compatibility.html). `jq` 1.6 or later is the tool the hand-written REST count checks used; this walk compares the CLI count instead. Run every block in the same shell.
+The walk below uses Python 3.11 or later with `honua-admin` 0.3.3 and `honua-sdk` 0.5.1, then Node.js 22.12.0 or later with `npm` to install `@honua/sdk-js` 0.7.0. See [client availability](../../../client-compatibility.html) for package details and 2026.1 RC.2 manifest pins. `jq` 1.6 or later is the tool the hand-written REST count checks used; this walk compares the CLI count instead. Run every block in the same shell.
 
 Supply a PostGIS database reachable **from the server**, its credentials, and an existing spatial table with an integer primary key and 1–1000 rows. Replace every placeholder below. `EXPECTED_SOURCE_COUNT` is the row count you measured directly in that source table before publishing, not a count copied from the published endpoint. Use a new connection, service, and layer name for this walkthrough.
 
@@ -49,7 +49,7 @@ export REQUESTED_SERVICE="<SERVICE_NAME>"
 export REQUESTED_LAYER="<LAYER_NAME>"
 export EXPECTED_SOURCE_COUNT="<EXPECTED_SOURCE_COUNT>"
 python3 -m venv .venv && . .venv/bin/activate
-pip install honua-admin==0.3.3 honua-sdk==0.3.3
+pip install honua-admin==0.3.3 honua-sdk==0.5.1
 ```
 
 For a TLS-enabled database, use `Require` and `true` for the two SSL settings. Only an isolated local database without TLS should use `Disable` and `false`. These are database connection settings, not permission to disable TLS on a public endpoint. Keep the source table unchanged until the readback finishes.
@@ -165,14 +165,14 @@ set -eo pipefail
 . ./publish.env
 export HONUA_BASE_URL="$BASE"
 export HONUA_API_KEY="$KEY"
-npm install --no-save @honua/sdk-js@0.5.2
+npm install --no-save @honua/sdk-js@0.7.0
 npx honua services
 npx honua layers "$SERVICE_NAME"
 COUNT="$(npx honua query "$SERVICE_NAME/$LAYER_ID" --count)"
 test "$COUNT" = "$EXPECTED_SOURCE_COUNT"
 ```
 
-The `honua` CLI in `@honua/sdk-js` 0.5.2 also exposes control-plane write commands alongside read queries, including `honua connection`, `honua import`, `honua map`, `honua export`, `honua gp`, `honua studio`, and the `honua admin <group> <operationId>` surface (`connect`, `import`, `publish`, `configure`, `secure`, `release`, `operate`). Use `npx honua admin operations` to list available admin operations; the Python `honua-admin` walkthrough above remains an equivalent typed path.
+The `honua` CLI in `@honua/sdk-js` 0.7.0 also exposes control-plane write commands alongside read queries, including `honua connection`, `honua import`, `honua map`, `honua export`, `honua gp`, `honua studio`, and the `honua admin <group> <operationId>` surface (`connect`, `import`, `publish`, `configure`, `secure`, `release`, `operate`). Use `npx honua admin operations` to list available admin operations; the Python `honua-admin` walkthrough above remains an equivalent typed path.
 
 ## Starting from a file instead
 

@@ -1,6 +1,6 @@
 /*
  * honua.io "Maui Web Map" (demo-webmap-app.html): the controls people expect
- * from a web map app, every one of them an @honua/sdk-js or @honua/app-platform 0.3.7 element or
+ * from a web map app, every one of them an @honua/sdk-js or @honua/app-platform 0.7.0 element or
  * function, on live Maui data from demo.honua.io.
  *
  *   <honua-map> + createHonuaWebComponentController   web-components kit
@@ -8,12 +8,12 @@
  *   <honua-legend> derive mode                         controls kit
  *   <honua-basemap-control>                            web-components kit
  *   <honua-search> + HonuaGeocodingClient              geocoding
- *   identify popups: hitTestMap + preparePrimaryDetailModel   interactions
+ *   identify popups: hitTestMap + preparePrimaryDetailModel   runtime
  *   <honua-swipe-control>                              controls kit
  *   <honua-measurement>                                web-components kit
  *   <honua-time-slider> + createTemporalPlayback       map
- *   filter builder: createFilterRegistry + connect().queryExtent   filter-registry + root
- *   share link: serializeFilterRegistry / parseFilterRegistry      filter-registry
+ *   filter builder: createFilterRegistry + connect().queryExtent   runtime + root
+ *   share link: serializeFilterRegistry / parseFilterRegistry      runtime
  *   <honua-zoom> <honua-compass> <honua-home> <honua-fullscreen>
  *   <honua-scale-bar> <honua-attribution> <honua-bookmarks> <honua-print-export>
  *
@@ -23,7 +23,7 @@
  * reported in the status pill and the layer note.
  *
  * Bundle: assets/demos/webmap-app/sdk/honua-webmap.min.js (window.HonuaWebMap),
- * built from the published @honua/sdk-js and @honua/app-platform 0.3.7 tarballs; see sdk/README.md.
+ * built from the published @honua/sdk-js and @honua/app-platform 0.7.0 tarballs; see sdk/README.md.
  */
 (function () {
   "use strict";
@@ -147,7 +147,7 @@
 
   function zoningColor() {
     var X = W();
-    // @honua/sdk-js/expr: typed builders for the MapLibre expression. The
+    // @honua/sdk-js/style: typed builders for the MapLibre expression. The
     // first digit of the County zone code is the zoning family.
     var branches = ZONING.map(function (c) { return [c.key, c.color]; });
     return X.matchExpr.apply(null, [X.slice(X.coalesce(X.get("zone_code"), ""), 0, 1)].concat(branches, [ZONING_OTHER]));
@@ -399,12 +399,34 @@
 
   /* ── identify popups across every visible layer ── */
 
+  function formatMauiDate(value) {
+    var t = typeof value === "number" ? value : Date.parse(value);
+    if (!Number.isFinite(t)) return String(value);
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Pacific/Honolulu",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(new Date(t));
+      var y = "";
+      var m = "";
+      var d = "";
+      parts.forEach(function (part) {
+        if (part.type === "year") y = part.value;
+        else if (part.type === "month") m = part.value;
+        else if (part.type === "day") d = part.value;
+      });
+      if (y && m && d) return y + "-" + m + "-" + d + " HST";
+    } catch (_err) {
+      /* fall through to explicit UTC label if Intl lacks IANA timezone data */
+    }
+    return new Date(t).toISOString().slice(0, 10) + " UTC";
+  }
+
   function formatValue(name, value) {
     if (value === null || value === undefined || value === "") return "—";
-    if (name === "reported_at") {
-      var t = Date.parse(value);
-      if (Number.isFinite(t)) return new Date(t).toISOString().slice(0, 10);
-    }
+    if (name === "reported_at") return formatMauiDate(value);
     if (name === "status") return String(value).replace(/_/g, " ");
     return String(value);
   }
@@ -703,13 +725,12 @@
 
   var CODE = [
     '<script src="maplibre-gl.js"></script> <script src="pmtiles.js"></script>',
-    '<script src="honua-webmap.min.js"></script>  <!-- @honua/sdk-js + @honua/app-platform 0.3.7 subpaths, see sdk/README.md -->',
+    '<script src="honua-webmap.min.js"></script>  <!-- @honua/sdk-js + @honua/app-platform 0.7.0 subpaths, see sdk/README.md -->',
     "",
     "import { createHonuaWebComponentController } from \"@honua/app-platform/web-components\"; // also registers <honua-*>",
     "import { HonuaGeocodingClient } from \"@honua/sdk-js/geocoding\";",
-    "import { hitTestMap, preparePrimaryDetailModel } from \"@honua/sdk-js/interactions\";",
-    "import { createFilterRegistry, projectFilterRegistryToQuery, serializeFilterRegistry } from \"@honua/sdk-js/filter-registry\";",
-    "import { matchExpr, get, slice, coalesce } from \"@honua/sdk-js/expr\";",
+    "import { hitTestMap, preparePrimaryDetailModel, createFilterRegistry, projectFilterRegistryToQuery, serializeFilterRegistry } from \"@honua/sdk-js/runtime\";",
+    "import { matchExpr, get, slice, coalesce } from \"@honua/sdk-js/style\";",
     "import { createTemporalPlayback } from \"@honua/sdk-js/map\";",
     "import { connect } from \"@honua/sdk-js\";",
     "",
