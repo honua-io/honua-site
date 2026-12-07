@@ -399,34 +399,9 @@
 
   /* ── identify popups across every visible layer ── */
 
-  function formatMauiDate(value) {
-    var t = typeof value === "number" ? value : Date.parse(value);
-    if (!Number.isFinite(t)) return String(value);
-    try {
-      var parts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Pacific/Honolulu",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      }).formatToParts(new Date(t));
-      var y = "";
-      var m = "";
-      var d = "";
-      parts.forEach(function (part) {
-        if (part.type === "year") y = part.value;
-        else if (part.type === "month") m = part.value;
-        else if (part.type === "day") d = part.value;
-      });
-      if (y && m && d) return y + "-" + m + "-" + d + " HST";
-    } catch (_err) {
-      /* fall through to explicit UTC label if Intl lacks IANA timezone data */
-    }
-    return new Date(t).toISOString().slice(0, 10) + " UTC";
-  }
-
   function formatValue(name, value) {
     if (value === null || value === undefined || value === "") return "—";
-    if (name === "reported_at") return formatMauiDate(value);
+    if (name === "reported_at") return window.HonuaDemoDate.formatMauiDate(value);
     if (name === "status") return String(value).replace(/_/g, " ");
     return String(value);
   }

@@ -1107,31 +1107,6 @@
     return result;
   }
 
-  function formatMauiDate(value) {
-    var t = typeof value === "number" ? value : Date.parse(value);
-    if (!Number.isFinite(t)) return String(value);
-    try {
-      var parts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Pacific/Honolulu",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      }).formatToParts(new Date(t));
-      var y = "";
-      var m = "";
-      var d = "";
-      parts.forEach(function (part) {
-        if (part.type === "year") y = part.value;
-        else if (part.type === "month") m = part.value;
-        else if (part.type === "day") d = part.value;
-      });
-      if (y && m && d) return y + "-" + m + "-" + d + " HST";
-    } catch (_err) {
-      /* fall through to explicit UTC label if Intl lacks IANA timezone data */
-    }
-    return new Date(t).toISOString().slice(0, 10) + " UTC";
-  }
-
   function openEditCard(feature, lngLat) {
     var fields = S.config.fields;
     var props = feature.properties;
@@ -1159,7 +1134,7 @@
     var meta = document.createElement("p");
     meta.className = "ed-card-meta mono";
     var reported = props[fields.reportedAt];
-    meta.textContent = reported ? "reported " + formatMauiDate(reported) : "";
+    meta.textContent = reported ? "reported " + window.HonuaDemoDate.formatMauiDate(reported) : "";
     card.appendChild(meta);
 
     var actions = document.createElement("div");

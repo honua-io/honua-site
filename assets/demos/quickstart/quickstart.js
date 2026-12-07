@@ -354,33 +354,14 @@
     });
   }
 
-  function parcelGeometryToGeoJson(geometry) {
-    if (!geometry) return null;
-    if (geometry.type && geometry.coordinates) return geometry;
-    if (Array.isArray(geometry.rings)) {
-      return { type: "Polygon", coordinates: geometry.rings };
-    }
-    return null;
-  }
-
   function highlightPickedParcel(map, feature) {
-    var geo = parcelGeometryToGeoJson(feature && feature.geometry);
-    var collection = {
-      type: "FeatureCollection",
-      features: geo ? [{ type: "Feature", properties: feature.attributes || {}, geometry: geo }] : [],
-    };
+    var geom = feature && feature.geometry;
+    var geo = geom && geom.type && geom.coordinates ? geom : geom && Array.isArray(geom.rings) ? { type: "Polygon", coordinates: geom.rings } : null;
+    var data = { type: "FeatureCollection", features: geo ? [{ type: "Feature", properties: feature.attributes || {}, geometry: geo }] : [] };
     var existing = map.getSource("picked");
-    if (existing && typeof existing.setData === "function") {
-      existing.setData(collection);
-      return;
-    }
-    map.addSource("picked", { type: "geojson", data: collection });
-    map.addLayer({
-      id: "picked",
-      type: "fill",
-      source: "picked",
-      paint: { "fill-color": "#5fc4a6", "fill-opacity": 0.45, "fill-outline-color": "#c9fff0" },
-    });
+    if (existing && typeof existing.setData === "function") return existing.setData(data);
+    map.addSource("picked", { type: "geojson", data: data });
+    map.addLayer({ id: "picked", type: "fill", source: "picked", paint: { "fill-color": "#5fc4a6", "fill-opacity": 0.45, "fill-outline-color": "#c9fff0" } });
   }
 
   function wireLiveClick(map, parcels) {

@@ -44,7 +44,7 @@ export function formatImportSpecifier(pkg, subpath) {
   return `${pkg}/${subpath.replace(/^\.\//, "")}`;
 }
 
-export function validateSubpathsData(data, context = {}) {
+function validateHeader(data, context) {
   const failures = [];
   if (data?.schemaVersion !== 1) failures.push("sdk-subpaths schemaVersion must be 1");
   const version = data?.sdkVersion;
@@ -60,7 +60,11 @@ export function validateSubpathsData(data, context = {}) {
   if (context.docsLatestRelease && context.docsLatestRelease !== version) {
     failures.push(`sdkVersion ${version} disagrees with sdk-docs-versions.v1.json (${context.docsLatestRelease})`);
   }
+  return failures;
+}
 
+function validateDeclaredPackages(data, version) {
+  const failures = [];
   const declaredByPackage = new Map();
   for (const pkg of ["@honua/sdk-js", "@honua/app-platform"]) {
     const entry = data?.packages?.[pkg];
@@ -82,37 +86,34 @@ export function validateSubpathsData(data, context = {}) {
     }
     declaredByPackage.set(pkg, unique);
   }
+  return { failures, declaredByPackage };
+}
 
-  const coveredByPackage = new Map([...declaredByPackage.keys()].map((pkg) => [pkg, new Set()]));
-  for (const group of data?.groups ?? []) {
-    if (!group.caption || !Array.isArray(group.rows) || group.rows.length === 0) {
-      failures.push("every subpath group must have a caption and at least one row");
-      continue;
-    }
-    for (const row of group.rows) {
-      if (!Array.isArray(row.imports) || row.imports.length === 0) {
-        failures.push(`group "${group.caption}" has a row with no imports`);
-        continue;
-      }
-      for (const imp of row.imports) {
-        const declared = declaredByPackage.get(imp.package);
-        if (!declared) {
-          failures.push(`unknown package "${imp.package}" in group "${group.caption}"`);
-          continue;
-        }
-        if (!declared.has(imp.subpath)) {
-          failures.push(`${formatImportSpecifier(imp.package, imp.subpath)} is not in ${imp.package}@${version} exports`);
-          continue;
-        }
-        coveredByPackage.get(imp.package).add(imp.subpath);
-      }
-      if (!row.summary) failures.push(`row in "${group.caption}" is missing a summary`);
-      if (!Array.isArray(row.links) || row.links.length === 0) {
-        failures.push(`row in "${group.caption}" must include at least one link`);
-      }
+function validateSubpathRow(row, groupCaption, state) {
+  if (!Array.isArray(row.imports) || row.imports.length === 0) {
+    state.failures.push(`group "${groupCaption}" has a row with no imports`);
+    return;
+  }
+  for (const imp of row.imports) {
+    const declared = state.declaredByPackage.get(imp.package);
+    if (!declared) {
+      state.failures.push(`unknown package "${imp.package}" in group "${groupCaption}"`);
+    } else if (!declared.has(imp.subpath)) {
+      state.failures.push(
+        `${formatImportSpecifier(imp.package, imp.subpath)} is not in ${imp.package}@${state.version} exports`,
+      );
+    } else {
+      state.coveredByPackage.get(imp.package).add(imp.subpath);
     }
   }
+  if (!row.summary) state.failures.push(`row in "${groupCaption}" is missing a summary`);
+  if (!Array.isArray(row.links) || row.links.length === 0) {
+    state.failures.push(`row in "${groupCaption}" must include at least one link`);
+  }
+}
 
+function findUncoveredExports(declaredByPackage, coveredByPackage, version) {
+  const failures = [];
   for (const [pkg, declared] of declaredByPackage) {
     const covered = coveredByPackage.get(pkg);
     for (const subpath of declared) {
@@ -121,7 +122,26 @@ export function validateSubpathsData(data, context = {}) {
       }
     }
   }
+  return failures;
+}
 
+export function validateSubpathsData(data, context = {}) {
+  const version = data?.sdkVersion;
+  const failures = validateHeader(data, context);
+  const { failures: pkgFailures, declaredByPackage } = validateDeclaredPackages(data, version);
+  failures.push(...pkgFailures);
+
+  const coveredByPackage = new Map([...declaredByPackage.keys()].map((pkg) => [pkg, new Set()]));
+  const state = { version, declaredByPackage, coveredByPackage, failures };
+  for (const group of data?.groups ?? []) {
+    if (!group.caption || !Array.isArray(group.rows) || group.rows.length === 0) {
+      failures.push("every subpath group must have a caption and at least one row");
+      continue;
+    }
+    for (const row of group.rows) validateSubpathRow(row, group.caption, state);
+  }
+
+  failures.push(...findUncoveredExports(declaredByPackage, coveredByPackage, version));
   return failures;
 }
 

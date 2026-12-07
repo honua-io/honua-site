@@ -22,25 +22,13 @@ function loadSubpathsFixture() {
   return JSON.parse(readRepoFile("data/sdk-subpaths.v1.json"));
 }
 
-function extractFormatMauiDate(relPath) {
-  const source = readRepoFile(relPath);
-  const start = source.indexOf("function formatMauiDate(value)");
-  assert.notEqual(start, -1, `${relPath} must define formatMauiDate(value)`);
-  let depth = 0;
-  let end = -1;
-  for (let i = source.indexOf("{", start); i < source.length; i += 1) {
-    if (source[i] === "{") depth += 1;
-    else if (source[i] === "}") {
-      depth -= 1;
-      if (depth === 0) {
-        end = i + 1;
-        break;
-      }
-    }
-  }
-  assert.notEqual(end, -1, `${relPath} formatMauiDate closing brace not found`);
-  const fnSource = source.slice(start, end);
-  return vm.runInNewContext(`(${fnSource})`, { Intl, Date, Number, String });
+function loadMauiDateHelper() {
+  const source = readRepoFile("assets/demos/maui-date.js");
+  const context = { window: {}, Intl, Date, Number, String };
+  context.globalThis = context.window;
+  vm.runInNewContext(source, context);
+  assert.equal(typeof context.window.HonuaDemoDate?.formatMauiDate, "function");
+  return context.window.HonuaDemoDate.formatMauiDate;
 }
 
 test("data/sdk-subpaths.v1.json aligns with published SDK version and covers every export", () => {
@@ -140,17 +128,19 @@ test("site uses one JS SDK version (0.7.0) with RC.2 pin only on client-compatib
 });
 
 test("demo date formatting converts evening HST edits into Pacific/Honolulu instead of tomorrow UTC", () => {
-  for (const relPath of [
-    "assets/demos/editing/app.js",
-    "assets/demos/webmap-app/webmap-app.js",
-  ]) {
-    const formatMauiDate = extractFormatMauiDate(relPath);
-    // 2026-12-06 18:30 HST is 2026-12-07 04:30 UTC; must display 2026-12-06 HST, not 2026-12-07.
-    assert.equal(formatMauiDate("2026-12-07T04:30:00.000Z"), "2026-12-06 HST", relPath);
-    assert.equal(formatMauiDate(Date.parse("2026-12-07T04:30:00.000Z")), "2026-12-06 HST", relPath);
-    // Midday HST on 2026-12-06 is 2026-12-06 22:00 UTC.
-    assert.equal(formatMauiDate("2026-12-06T22:00:00.000Z"), "2026-12-06 HST", relPath);
-    // Non-date text passes through cleanly.
-    assert.equal(formatMauiDate("unknown"), "unknown", relPath);
+  const formatMauiDate = loadMauiDateHelper();
+  // 2026-12-06 18:30 HST is 2026-12-07 04:30 UTC; must display 2026-12-06 HST, not 2026-12-07.
+  assert.equal(formatMauiDate("2026-12-07T04:30:00.000Z"), "2026-12-06 HST");
+  assert.equal(formatMauiDate(Date.parse("2026-12-07T04:30:00.000Z")), "2026-12-06 HST");
+  // Midday HST on 2026-12-06 is 2026-12-06 22:00 UTC.
+  assert.equal(formatMauiDate("2026-12-06T22:00:00.000Z"), "2026-12-06 HST");
+  // Non-date text passes through cleanly.
+  assert.equal(formatMauiDate("unknown"), "unknown");
+
+  for (const page of ["demo-editing.html", "demo-webmap-app.html"]) {
+    assert.match(readRepoFile(page), /assets\/demos\/maui-date\.js/, `${page} must load maui-date.js`);
+  }
+  for (const script of ["assets/demos/editing/app.js", "assets/demos/webmap-app/webmap-app.js"]) {
+    assert.match(readRepoFile(script), /HonuaDemoDate\.formatMauiDate/, `${script} must use HonuaDemoDate.formatMauiDate`);
   }
 });
