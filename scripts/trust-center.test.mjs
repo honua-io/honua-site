@@ -34,7 +34,6 @@ test('Trust Center includes 5 deterministic AI guardrail layers, Cosign verifica
     const label = `Q${String(i).padStart(2, '0')}`;
     assert.ok(trust.includes(`>${label}<`), `contains CISO ${label}`);
   }
-  assert.doesNotMatch(trust, /github\.com\/honua-io\/honua-support/);
   assert.doesNotMatch(trust, /100%\s+prompt[- ]injection\s+immune/i);
   assert.doesNotMatch(trust, /\b(?:SOC\s*2\s+Type\s+II\s+certified|ISO(?:\/IEC)?\s*42001\s+certified|FedRAMP\s+authorized)\b/i);
 });

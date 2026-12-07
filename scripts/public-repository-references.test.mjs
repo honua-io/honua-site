@@ -19,8 +19,6 @@ const PUBLIC_REPOSITORIES = new Set([
 const PUBLISHED_ROOTS = ['assets', 'data', 'docs', 'excel-addin', 'schemas', 'slices', '.well-known'];
 const PUBLISHED_TOP_LEVEL = /\.(html|txt|xml|css)$/;
 const TEXT_FILE = /\.(html|md|json|txt|xml|js|mjs|ts|css|svg)$/;
-// A byte-for-byte copy whose digest validate-public-schemas.mjs pins; its wording changes upstream.
-const PINNED_COPIES = new Set(['schemas/diagnostic-bundle.v1.json', 'schemas/diagnostic-bundle.v1.provenance.json']);
 
 const REFERENCE_PATTERNS = [
   /(?<![\w.])github\.com\/honua-io\/([\w.-]+)/gi,
@@ -44,7 +42,7 @@ function publishedFiles() {
     for (const entry of readdirSync(path.join(root, relative), { withFileTypes: true })) {
       const child = path.posix.join(relative, entry.name);
       if (entry.isDirectory()) walk(child);
-      else if (TEXT_FILE.test(entry.name) && !PINNED_COPIES.has(child)) files.push(child);
+      else if (TEXT_FILE.test(entry.name)) files.push(child);
     }
   };
   for (const directory of PUBLISHED_ROOTS) walk(directory);
