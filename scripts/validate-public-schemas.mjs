@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const schemaPath = `${root}schemas/diagnostic-bundle.v1.json`;
-const provenancePath = `${root}schema-provenance/diagnostic-bundle.v1.provenance.json`;
+const provenancePath = `${root}scripts/schema-provenance/diagnostic-bundle.v1.provenance.json`;
 const schemaBytes = await readFile(schemaPath);
 const provenance = JSON.parse(await readFile(provenancePath, "utf8"));
 const schema = JSON.parse(schemaBytes.toString("utf8"));

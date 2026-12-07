@@ -107,7 +107,7 @@ validator locally to include the live response.
   the refresh contract.
 - `schemas/diagnostic-bundle.v1.json` — public, byte-pinned projection of the
   canonical sanitized support-bundle contract. Its provenance record lives in
-  `schema-provenance/`, which is not published.
+  `scripts/schema-provenance/`, which is not published.
 - `robots.txt`, `sitemap.xml`, `.well-known/security.txt` — crawler and
   security-contact discovery.
 - `_headers` and `edge/` — desired CSP/security headers and edge enforcement.
