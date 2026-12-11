@@ -989,7 +989,7 @@
         // backend when one is active; unchanged otherwise.
         config = BACKEND.rebase(config);
         return Promise.all([
-          config,
+          window.HonuaFeatureLayers.resolveConfig(config, config.server.baseUrl, window.fetch.bind(window)),
           fetchJson(config.fixtures.geoservices),
           fetchJson(config.fixtures.ogc),
           fetchJson(config.fixtures.odata),

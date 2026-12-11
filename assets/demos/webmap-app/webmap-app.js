@@ -1,6 +1,6 @@
 /*
  * honua.io "Maui Web Map" (demo-webmap-app.html): the controls people expect
- * from a web map app, every one of them an @honua/sdk-js or @honua/app-platform 0.7.0 element or
+ * from a web map app, every one of them an @honua/sdk-js or @honua/app-platform 0.8.0 element or
  * function, on live Maui data from demo.honua.io.
  *
  *   <honua-map> + createHonuaWebComponentController   web-components kit
@@ -23,7 +23,7 @@
  * reported in the status pill and the layer note.
  *
  * Bundle: assets/demos/webmap-app/sdk/honua-webmap.min.js (window.HonuaWebMap),
- * built from the published @honua/sdk-js and @honua/app-platform 0.7.0 tarballs; see sdk/README.md.
+ * built from the published @honua/sdk-js and @honua/app-platform 0.8.0 tarballs; see sdk/README.md.
  */
 (function () {
   "use strict";
@@ -33,10 +33,8 @@
   var TILES = function (collection) {
     return BASE + "/ogc/tiles/collections/" + collection + "/tiles/WebMercatorQuad/{z}/{y}/{x}";
   };
-  var ZONING_FS = BASE + "/rest/services/maui-zoning/FeatureServer/2";
   var INSPECTIONS_QUERY =
-    BASE +
-    "/rest/services/maui-inspections/FeatureServer/12/query?where=1%3D1&outFields=id,name,category,status,note,reported_at&returnGeometry=true&outSR=4326&f=geojson";
+    "/query?where=1%3D1&outFields=id,name,category,status,note,reported_at&returnGeometry=true&outSR=4326&f=geojson";
   var HOME = { center: [-156.36, 20.8], zoom: 9.4 };
   var MAUI_BIAS = "-156.40,20.82"; // proximity bias for the World geocoder
   var ATTRIBUTION = "County of Maui · Hawaiʻi Statewide GIS Program · FEMA NFHL · Overture Maps · USDA NAIP · USGS 3DEP · synthetic demo inspections";
@@ -219,6 +217,10 @@
 
   /* ── live data ── */
 
+  function featureLayerUrl(serviceId) {
+    return window.HonuaFeatureLayers.layerUrl(BASE, serviceId, window.fetch.bind(window));
+  }
+
   function fetchJson(url) {
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (response) {
       if (!response.ok) throw new Error(url.replace(BASE, "") + " → HTTP " + response.status);
@@ -227,7 +229,9 @@
   }
 
   function loadInspections() {
-    return fetchJson(INSPECTIONS_QUERY).then(function (fc) {
+    return featureLayerUrl("maui-inspections").then(function (layer) {
+      return fetchJson(layer + INSPECTIONS_QUERY);
+    }).then(function (fc) {
       (fc.features || []).forEach(function (feature) {
         var props = feature.properties || {};
         var t = Date.parse(props.reported_at);
@@ -585,7 +589,10 @@
 
   function zoningSource() {
     if (!app.zoning) {
-      app.zoning = W().connect({ endpoint: ZONING_FS, protocol: "auto", authorizationScopeFingerprint: "public", clientOptions: { timeoutMs: 15000 } })
+      app.zoning = featureLayerUrl("maui-zoning")
+        .then(function (endpoint) {
+          return W().connect({ endpoint: endpoint, protocol: "auto", authorizationScopeFingerprint: "public", clientOptions: { timeoutMs: 15000 } });
+        })
         .then(function (connection) { return connection.source(); })
         .catch(function (error) { app.zoning = null; throw error; });
     }
@@ -700,7 +707,7 @@
 
   var CODE = [
     '<script src="maplibre-gl.js"></script> <script src="pmtiles.js"></script>',
-    '<script src="honua-webmap.min.js"></script>  <!-- @honua/sdk-js + @honua/app-platform 0.7.0 subpaths, see sdk/README.md -->',
+    '<script src="honua-webmap.min.js"></script>  <!-- @honua/sdk-js + @honua/app-platform 0.8.0 subpaths, see sdk/README.md -->',
     "",
     "import { createHonuaWebComponentController } from \"@honua/app-platform/web-components\"; // also registers <honua-*>",
     "import { HonuaGeocodingClient } from \"@honua/sdk-js/geocoding\";",
@@ -731,7 +738,7 @@
     "registry.upsert({ id: \"zoning-island\", sourceScope: [\"zoning\"], field: \"island\", operator: \"=\", value: \"Maui\" });",
     "const { runtimeFilter, where } = projectFilterRegistryToQuery(registry.snapshot, { sourceId: \"zoning\" });",
     "map.setFilter(\"zoning-fill\", runtimeFilter);",
-    "const zoning = await (await connect({ endpoint: base + \"/rest/services/maui-zoning/FeatureServer/2\" })).source();",
+    "const zoning = await (await connect({ endpoint: base + \"/rest/services/maui-zoning/FeatureServer/0\" })).source();",
     "const { count, extent } = await zoning.queryExtent({ where });",
     "location.hash = \"filters=\" + serializeFilterRegistry(registry.snapshot);",
     "",

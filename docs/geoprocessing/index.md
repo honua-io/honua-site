@@ -41,7 +41,7 @@ Run a geoprocessing job — over OGC API - Processes, from JavaScript, Python an
 
 ```bash
 # Requires Node.js 22.12.0 or later.
-npm install @honua/sdk-js@0.7.0
+npm install @honua/sdk-js@0.8.0
 ```
 
 ```js
@@ -63,10 +63,8 @@ try {
 
 ### Python
 
-> Partly there in the Python SDK — [track the rest here](https://github.com/honua-io/honua-sdk-python/issues/196).
-
 ```bash
-python3 -m pip install honua-sdk==0.5.1
+python3 -m pip install honua-sdk==0.6.0
 ```
 
 ```python
@@ -119,7 +117,7 @@ Console.WriteLine(job.Status);
 
 ### Mobile
 
-> Not in the mobile SDKs yet — [track it here](https://github.com/honua-io/honua-mobile/issues/413).
+> Not in the mobile SDKs yet — [track it here](https://github.com/honua-io/honua-mobile/issues/530).
 
 ## Ask it
 

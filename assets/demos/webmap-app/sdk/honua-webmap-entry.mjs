@@ -1,8 +1,8 @@
 /*
  * Browser bundle entry for demo-webmap-app.html.
  *
- * Every import below is a PUBLIC @honua/sdk-js or @honua/app-platform 0.7.0
- * subpath export, resolved from the published npm tarballs (tag js-sdk-v0.7.0).
+ * Every import below is a PUBLIC @honua/sdk-js or @honua/app-platform 0.8.0
+ * subpath export, resolved from the published npm tarballs (tag js-sdk-v0.8.0).
  * Nothing reaches into src/ or dist/ internals. The published root browser
  * bundle (dist/browser/honua-sdk.min.js) only carries the root entry, so this
  * page needs its own bundle for the subpath kits. Rebuild recipe: README.md in

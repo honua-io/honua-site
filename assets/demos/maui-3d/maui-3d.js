@@ -823,6 +823,10 @@
       }),
     ])
       .then(function (configs) {
+        return window.HonuaFeatureLayers.resolveConfig(configs[0], configs[1].server.baseUrl, window.fetch.bind(window))
+          .then(function () { return configs; });
+      })
+      .then(function (configs) {
         var config = configs[0];
         var shared = configs[1];
 

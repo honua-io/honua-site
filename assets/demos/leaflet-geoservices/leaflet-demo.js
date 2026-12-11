@@ -580,6 +580,9 @@
         // layers.json is the canonical server contract; rebase it onto the override
         // backend when one is active, unchanged otherwise.
         shared = BACKEND.rebase(shared);
+        return window.HonuaFeatureLayers.resolveConfig(shared, shared.server.baseUrl, window.fetch.bind(window));
+      })
+      .then(function (shared) {
         ctx.shared = shared;
         ctx.base = shared.server.baseUrl;
 

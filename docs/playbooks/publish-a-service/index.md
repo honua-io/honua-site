@@ -24,7 +24,7 @@ export BASE=http://localhost:8080
 export KEY="${HONUA_ADMIN_PASSWORD:-quickstart-admin-password}"
 ```
 
-The walk below uses Python 3.11 or later with `honua-admin` 0.3.3 and `honua-sdk` 0.5.1, then Node.js 22.12.0 or later with `npm` to install `@honua/sdk-js` 0.7.0. See [client availability](../../../client-compatibility.html) for package details and 2026.1 RC.2 manifest pins. `jq` 1.6 or later is the tool the hand-written REST count checks used; this walk compares the CLI count instead. Run every block in the same shell.
+The walk below uses Python 3.11 or later with `honua-admin` 0.5.0 and `honua-sdk` 0.6.0, then Node.js 22.12.0 or later with `npm` to install `@honua/sdk-js` 0.8.0. See [client availability](../../../client-compatibility.html) for package details and 2026.1 RC.2 manifest pins. `jq` 1.6 or later is the tool the hand-written REST count checks used; this walk compares the CLI count instead. Run every block in the same shell.
 
 Supply a PostGIS database reachable **from the server**, its credentials, and an existing spatial table with an integer primary key and 1–1000 rows. Replace every placeholder below. `EXPECTED_SOURCE_COUNT` is the row count you measured directly in that source table before publishing, not a count copied from the published endpoint. Use a new connection, service, and layer name for this walkthrough.
 
@@ -49,7 +49,7 @@ export REQUESTED_SERVICE="<SERVICE_NAME>"
 export REQUESTED_LAYER="<LAYER_NAME>"
 export EXPECTED_SOURCE_COUNT="<EXPECTED_SOURCE_COUNT>"
 python3 -m venv .venv && . .venv/bin/activate
-pip install honua-admin==0.3.3 honua-sdk==0.5.1
+pip install honua-admin==0.5.0 honua-sdk==0.6.0
 ```
 
 For a TLS-enabled database, use `Require` and `true` for the two SSL settings. Only an isolated local database without TLS should use `Disable` and `false`. These are database connection settings, not permission to disable TLS on a public endpoint. Keep the source table unchanged until the readback finishes.
@@ -144,19 +144,24 @@ A published layer can be switched off later with `PUT /api/v1/admin/connections/
 ```python
 settings = admin.update_access_policy(published.service_name, allow_anonymous=True)
 print(settings.access_policy.allow_anonymous if settings.access_policy else None)
+from honua_sdk import HonuaClient
+
+client = HonuaClient(os.environ["BASE"], api_key=os.environ["KEY"])
+layers = client.feature_server(published.service_name).metadata().get("layers", [])
+layer_index = next(layer["id"] for layer in layers if layer["name"] == published.layer_name)
 path = "publish.env"
 quoted_service = "'" + published.service_name.replace("'", "'\"'\"'") + "'"
-path_text = f"SERVICE_NAME={quoted_service}\nLAYER_ID={published.storage_layer_id}\n"
+path_text = f"SERVICE_NAME={quoted_service}\nLAYER_ID={layer_index}\n"
 open(path, "w", encoding="utf-8").write(path_text)
 ```
 
 `update_access_policy` sends `{"allowAnonymous": true}` to `PUT /api/v1/admin/services/{serviceName}/access-policy`. The path segment is the **service name**, not an id. The request members are `allowAnonymous`, `allowAnonymousWrite`, `allowedRoles` and `allowedWriteRoles`; older examples showing `readRole`, `writeRole` or `allowAnonymousRead` do not match the request model the server accepts.
 
-The layer-scoped form is `PUT /api/v1/admin/services/{serviceName}/layers/{layerId}/metadata` with `{"accessPolicy":{"allowAnonymous":true}}`. `honua-admin` 0.3.3 has no method for that metadata body, so this walk opens the service.
+The layer-scoped form is `PUT /api/v1/admin/services/{serviceName}/layers/{layerId}/metadata` with `{"accessPolicy":{"allowAnonymous":true}}`. `honua-admin` 0.5.0 has no method for that metadata body, so this walk opens the service.
 
 ## Confirm it serves
 
-The same layer is reachable on the other protocol surfaces without further configuration: `/tiles/{layerId}/{z}/{x}/{y}.mvt` with its `/tiles/{layerId}/tile.json`, an auto style at `/api/styles/{publicationId}.json` (using the publication identifier from the collection or TileJSON links, not the numeric `layerId`), and the GeoServices REST `/rest/services/{serviceId}/FeatureServer` with `/{layerId}` and `/{layerId}/query` beneath it.
+The same layer is reachable on the other protocol surfaces without further configuration: `/tiles/{layerId}/{z}/{x}/{y}.mvt` with its `/tiles/{layerId}/tile.json`, an auto style at `/api/styles/{publicationId}.json` (using the publication identifier from the collection or TileJSON links, not the numeric `layerId`), and the GeoServices REST `/rest/services/{serviceId}/FeatureServer` with `/{index}` and `/{index}/query` beneath it, where `index` is the layer's position in its own service (0 for a service's first layer), not the storage `layerId`. The block above reads it from the service's layer list.
 
 From the `honua` CLI that `@honua/sdk-js` installs into this directory (run through `npx`, so nothing is installed globally), query the `SERVICE_NAME` and `LAYER_ID` this walkthrough just published. Do not replace them with IDs from another pre-existing service. `--count` is the FeatureServer count, and it has to equal the source-table count measured before publishing:
 
@@ -165,14 +170,14 @@ set -eo pipefail
 . ./publish.env
 export HONUA_BASE_URL="$BASE"
 export HONUA_API_KEY="$KEY"
-npm install --no-save @honua/sdk-js@0.7.0
+npm install --no-save @honua/sdk-js@0.8.0
 npx honua services
 npx honua layers "$SERVICE_NAME"
 COUNT="$(npx honua query "$SERVICE_NAME/$LAYER_ID" --count)"
 test "$COUNT" = "$EXPECTED_SOURCE_COUNT"
 ```
 
-The `honua` CLI in `@honua/sdk-js` 0.7.0 also exposes control-plane write commands alongside read queries, including `honua connection`, `honua import`, `honua map`, `honua export`, `honua gp`, `honua studio`, and the `honua admin <group> <operationId>` surface (`connect`, `import`, `publish`, `configure`, `secure`, `release`, `operate`). Use `npx honua admin operations` to list available admin operations; the Python `honua-admin` walkthrough above remains an equivalent typed path.
+The `honua` CLI in `@honua/sdk-js` 0.8.0 also exposes control-plane write commands alongside read queries, including `honua connection`, `honua import`, `honua map`, `honua export`, `honua gp`, `honua studio`, and the `honua admin <group> <operationId>` surface (`connect`, `import`, `publish`, `configure`, `secure`, `release`, `operate`). Use `npx honua admin operations` to list available admin operations; the Python `honua-admin` walkthrough above remains an equivalent typed path.
 
 ## Starting from a file instead
 

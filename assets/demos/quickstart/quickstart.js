@@ -22,8 +22,8 @@
  * status pill says "fixture". Geocoding has no fixture: it reports
  * unavailable rather than inventing a location.
  *
- * SDK: @honua/sdk-js 0.7.0 browser IIFE (window.HonuaSDK), vendored verbatim
- * from the npm tarball under assets/sdk-samples/0.7.0/c1343c9/browser/ and
+ * SDK: @honua/sdk-js 0.8.0 browser IIFE (window.HonuaSDK), vendored verbatim
+ * from the npm tarball under assets/sdk-samples/0.8.0/20ceeaa/browser/ and
  * loaded with its published SRI hash.
  */
 (function () {
@@ -31,7 +31,6 @@
 
   var BASE = "https://demo.honua.io";
   var LAYERS_CONFIG = "assets/demo/layers.json";
-  var PARCELS = BASE + "/rest/services/maui-parcels/FeatureServer/1";
   var ZONING_TILES = BASE + "/ogc/tiles/collections/maui-zoning/tiles/WebMercatorQuad/{z}/{y}/{x}";
   var PARCEL_TILES = BASE + "/ogc/tiles/collections/maui-parcels/tiles/WebMercatorQuad/{z}/{y}/{x}";
   var GEOCODER = BASE + "/arcgis/rest/services/World/GeocodeServer/findAddressCandidates";
@@ -73,7 +72,7 @@
 
   /* ── the copyable call site (kept ≤ 20 lines; it is what developers take away) ── */
   var CODE = [
-    '<script src="maplibre-gl.js"></script> <script src="honua-sdk.min.js"></script>  <!-- @honua/sdk-js 0.7.0 -->',
+    '<script src="maplibre-gl.js"></script> <script src="honua-sdk.min.js"></script>  <!-- @honua/sdk-js 0.8.0 -->',
     'const base = "https://demo.honua.io", S = HonuaSDK;',
     'const map = new maplibregl.Map({ container: "map", center: [-156.47, 20.89], zoom: 12, style: { version: 8, sources: {},',
     '  layers: [{ id: "bg", type: "background", paint: { "background-color": "#0a1a24" } }] } });',
@@ -81,7 +80,7 @@
     '  map.addSource("zoning", { type: "vector", tiles: [base + "/ogc/tiles/collections/maui-zoning/tiles/WebMercatorQuad/{z}/{y}/{x}"] });',
     '  map.addLayer({ id: "zoning", type: "fill", source: "zoning", "source-layer": "layer", paint: { "fill-opacity": 0.6,',
     '    "fill-color": ["match", ["slice", ["get", "zone_code"], 0, 1], "0", "#e8c862", "3", "#e0645c", "5", "#7fbf5a", "#7d95a3"] } });',
-    '  const parcels = (await S.connect({ endpoint: base + "/rest/services/maui-parcels/FeatureServer/1",',
+    '  const parcels = (await S.connect({ endpoint: base + "/rest/services/maui-parcels/FeatureServer/0",',
     '    protocol: "auto", authorizationScopeFingerprint: "public" })).source();',
     '  map.addSource("picked", { type: "geojson", data: { type: "FeatureCollection", features: [] } });',
     '  map.addLayer({ id: "picked", type: "fill", source: "picked", paint: { "fill-color": "#5fc4a6", "fill-opacity": 0.45 } });',
@@ -332,26 +331,30 @@
   function connectParcels() {
     var S = window.HonuaSDK;
     if (!S || typeof S.connect !== "function") return Promise.reject(new Error("SDK bundle not loaded"));
-    return S.connect({
-      endpoint: PARCELS,
-      protocol: "auto",
-      authorizationScopeFingerprint: "public",
-      clientOptions: {
-        timeoutMs: 10000,
-        interceptors: [
-          {
-            after: function (context) {
-              logRequest(context.request.method || "GET", context.request.url, String(context.response.status));
-            },
-            error: function (context) {
-              logRequest(context.request.method || "GET", context.request.url, "error");
-            },
+    return window.HonuaFeatureLayers.layerUrl(BASE, "maui-parcels", window.fetch.bind(window))
+      .then(function (endpoint) {
+        return S.connect({
+          endpoint: endpoint,
+          protocol: "auto",
+          authorizationScopeFingerprint: "public",
+          clientOptions: {
+            timeoutMs: 10000,
+            interceptors: [
+              {
+                after: function (context) {
+                  logRequest(context.request.method || "GET", context.request.url, String(context.response.status));
+                },
+                error: function (context) {
+                  logRequest(context.request.method || "GET", context.request.url, "error");
+                },
+              },
+            ],
           },
-        ],
-      },
-    }).then(function (connection) {
-      return connection.source();
-    });
+        });
+      })
+      .then(function (connection) {
+        return connection.source();
+      });
   }
 
   function highlightPickedParcel(map, feature) {
