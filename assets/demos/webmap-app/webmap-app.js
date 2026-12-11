@@ -33,10 +33,8 @@
   var TILES = function (collection) {
     return BASE + "/ogc/tiles/collections/" + collection + "/tiles/WebMercatorQuad/{z}/{y}/{x}";
   };
-  var ZONING_FS = BASE + "/rest/services/maui-zoning/FeatureServer/2";
   var INSPECTIONS_QUERY =
-    BASE +
-    "/rest/services/maui-inspections/FeatureServer/12/query?where=1%3D1&outFields=id,name,category,status,note,reported_at&returnGeometry=true&outSR=4326&f=geojson";
+    "/query?where=1%3D1&outFields=id,name,category,status,note,reported_at&returnGeometry=true&outSR=4326&f=geojson";
   var HOME = { center: [-156.36, 20.8], zoom: 9.4 };
   var MAUI_BIAS = "-156.40,20.82"; // proximity bias for the World geocoder
   var ATTRIBUTION = "County of Maui · Hawaiʻi Statewide GIS Program · FEMA NFHL · Overture Maps · USDA NAIP · USGS 3DEP · synthetic demo inspections";
@@ -219,6 +217,10 @@
 
   /* ── live data ── */
 
+  function featureLayerUrl(serviceId) {
+    return window.HonuaFeatureLayers.layerUrl(BASE, serviceId, window.fetch.bind(window));
+  }
+
   function fetchJson(url) {
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (response) {
       if (!response.ok) throw new Error(url.replace(BASE, "") + " → HTTP " + response.status);
@@ -227,7 +229,9 @@
   }
 
   function loadInspections() {
-    return fetchJson(INSPECTIONS_QUERY).then(function (fc) {
+    return featureLayerUrl("maui-inspections").then(function (layer) {
+      return fetchJson(layer + INSPECTIONS_QUERY);
+    }).then(function (fc) {
       (fc.features || []).forEach(function (feature) {
         var props = feature.properties || {};
         var t = Date.parse(props.reported_at);
@@ -585,7 +589,10 @@
 
   function zoningSource() {
     if (!app.zoning) {
-      app.zoning = W().connect({ endpoint: ZONING_FS, protocol: "auto", authorizationScopeFingerprint: "public", clientOptions: { timeoutMs: 15000 } })
+      app.zoning = featureLayerUrl("maui-zoning")
+        .then(function (endpoint) {
+          return W().connect({ endpoint: endpoint, protocol: "auto", authorizationScopeFingerprint: "public", clientOptions: { timeoutMs: 15000 } });
+        })
         .then(function (connection) { return connection.source(); })
         .catch(function (error) { app.zoning = null; throw error; });
     }
@@ -731,7 +738,7 @@
     "registry.upsert({ id: \"zoning-island\", sourceScope: [\"zoning\"], field: \"island\", operator: \"=\", value: \"Maui\" });",
     "const { runtimeFilter, where } = projectFilterRegistryToQuery(registry.snapshot, { sourceId: \"zoning\" });",
     "map.setFilter(\"zoning-fill\", runtimeFilter);",
-    "const zoning = await (await connect({ endpoint: base + \"/rest/services/maui-zoning/FeatureServer/2\" })).source();",
+    "const zoning = await (await connect({ endpoint: base + \"/rest/services/maui-zoning/FeatureServer/0\" })).source();",
     "const { count, extent } = await zoning.queryExtent({ where });",
     "location.hash = \"filters=\" + serializeFilterRegistry(registry.snapshot);",
     "",
