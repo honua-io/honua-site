@@ -8,7 +8,7 @@ const root = new URL("..", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 
 function loadFeatureLayers() {
-  const sandbox = {};
+  const sandbox = { setTimeout, clearTimeout };
   sandbox.globalThis = sandbox;
   vm.runInNewContext(read("assets/demos/feature-layers.js"), sandbox);
   return sandbox.HonuaFeatureLayers;

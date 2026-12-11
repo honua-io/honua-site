@@ -13,6 +13,7 @@
   "use strict";
 
   var FEATURE_SERVER_INDEX = /\/FeatureServer(?:\/\d+)?(?=\/|$)/;
+  var LAYER_LIST_TIMEOUT_MS = 8000;
   var pending = {};
 
   /* The id of the layer named `name` in FeatureServer metadata, or of its only layer. */
@@ -29,10 +30,21 @@
     return serviceId.slice(serviceId.lastIndexOf("/") + 1);
   }
 
+  /* A slow layer list must not hold a demo back: past the timeout the configured id is used. */
+  function withinTimeout(promise, label) {
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { reject(new Error(label + " timed out")); }, LAYER_LIST_TIMEOUT_MS);
+      promise.then(
+        function (value) { clearTimeout(timer); resolve(value); },
+        function (error) { clearTimeout(timer); reject(error); }
+      );
+    });
+  }
+
   function resolveLayerId(base, serviceId, fetchFn) {
     var url = base + "/rest/services/" + serviceId + "/FeatureServer?f=json";
     if (!pending[url]) {
-      pending[url] = fetchFn(url, { headers: { Accept: "application/json" } })
+      var read = fetchFn(url, { headers: { Accept: "application/json" } })
         .then(function (response) {
           if (!response.ok) throw new Error(serviceId + " FeatureServer → HTTP " + response.status);
           return response.json();
@@ -40,6 +52,7 @@
         .then(function (metadata) {
           return layerIdFrom(metadata, defaultLayerName(serviceId));
         });
+      pending[url] = withinTimeout(read, serviceId + " FeatureServer");
       pending[url].catch(function () { delete pending[url]; });
     }
     return pending[url];
