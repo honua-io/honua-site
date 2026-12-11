@@ -94,10 +94,10 @@ test("findUnexportedSubpaths flags removed 0.3.7 subpaths", () => {
   assert.equal(failures.length, 9);
 });
 
-test("site uses one JS SDK version (0.7.0) with RC.2 pin only on client-compatibility.html", () => {
+test("site uses one JS SDK version (0.8.0) with RC.2 pin only on client-compatibility.html", () => {
   const availability = JSON.parse(readRepoFile("data/sdk-availability.v1.json"));
   const version = availability.sdks.find((entry) => entry.productArea === "sdk-js").publishedVersion;
-  assert.equal(version, "0.7.0");
+  assert.equal(version, "0.8.0");
 
   const mustUseCurrent = [
     "demo.html",
@@ -124,7 +124,7 @@ test("site uses one JS SDK version (0.7.0) with RC.2 pin only on client-compatib
   const compat = readRepoFile("client-compatibility.html");
   assert.match(compat, /id="rc-clients"/);
   assert.match(compat, /<code>0\.5\.2<\/code>/);
-  assert.match(compat, /<code>0\.7\.0<\/code>/);
+  assert.match(compat, /<code>0\.8\.0<\/code>/);
 });
 
 test("demo date formatting converts evening HST edits into Pacific/Honolulu instead of tomorrow UTC", () => {
