@@ -266,10 +266,12 @@ body.sa-body { overflow: hidden; }
   .sa-code-strip { left: 8px; right: 8px; bottom: 8px; }
 }
 @media (max-width: 600px) {
-  #sa-status { top: auto; bottom: 56px; left: 8px; right: 8px; transform: none; text-align: center; }
-  .sa-panel { top: 8px; left: 8px; right: 8px; width: auto; max-width: none; max-height: 52vh; padding: 10px 12px; }
+  #sa-status { top: auto; bottom: 68px; left: 8px; right: 8px; transform: none; max-width: none; text-align: center; }
+  .sa-panel { top: 8px; left: 8px; right: 8px; width: auto; max-width: none; max-height: min(42vh, calc(100% - 160px)); padding: 10px 12px; }
   .sa-panel-sub { display: none; }
   .sa-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .sa-action-meta, .sa-data-note { display: none; }
   .sa-clear { grid-column: 1 / -1; }
+  .sa-shell .maplibregl-ctrl-bottom-left,
+  .sa-shell .maplibregl-ctrl-bottom-right { bottom: 104px; }
 }

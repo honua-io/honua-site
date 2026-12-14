@@ -2,8 +2,8 @@
   "format": "honua.site.sdk-docs-snapshot.v1",
   "schemaVersion": 1,
   "sourceUrl": "https://honua-io.github.io/honua-sdk-js/versions.json",
-  "manifestSha256": "sha256:d71108bc6c3a383dafb22bfa81da3a49d6a9f99bcc33d120e168fe79783ee6e4",
-  "refreshedAt": "2026-11-20T04:11:43.516Z",
+  "manifestSha256": "sha256:a4090b13489512ba544d71636872fb275e6b7792c074b8e5e8ebc186c3d875ad",
+  "refreshedAt": "2026-12-11T07:16:40.045Z",
   "manifest": {
     "format": "honua.sdk.docs-versions.v1",
     "schemaVersion": 1,
@@ -11,15 +11,15 @@
     "development": {
       "label": "trunk development",
       "sourceRef": "trunk",
-      "packageBaseline": "0.4.0",
+      "packageBaseline": "0.8.0",
       "docs": {
         "kind": "hosted-development",
         "guides": "https://honua-io.github.io/honua-sdk-js/guides/",
         "api": "https://honua-io.github.io/honua-sdk-js/api/"
       },
-      "sourceRevision": "b6e651c3f60ea7125dda275c30b2bbb9c7908362"
+      "sourceRevision": "819e0b04d1418b5a15fe77c2bedd603dae1b316d"
     },
-    "latestRelease": "0.4.0",
+    "latestRelease": "0.8.0",
     "supportPolicy": {
       "supportedPrior": {
         "status": "not-yet-designated",
@@ -38,6 +38,7 @@
         "@honua/honua-migrate": "0.3.0-beta.0",
         "@kepler.gl/actions": "^3.0.0",
         "@kepler.gl/processors": "^3.0.0",
+        "@maplibre/maplibre-gl-style-spec": "^24.7.0 || ^25.0.0 || ^26.0.0",
         "@turf/area": "^7.0.0",
         "@turf/bbox": "^7.0.0",
         "@turf/boolean-contains": "^7.0.0",
@@ -55,6 +56,9 @@
         "@turf/union": "^7.0.0",
         "apache-arrow": "^17.0.0",
         "cesium": "^1.139.0",
+        "fzstd": "~0.1.1",
+        "geotiff": "^2.1.0 || ^3.0.0",
+        "hyparquet": "~1.33.0",
         "maplibre-gl": "^6.4.1",
         "pmtiles": "^4.0.0",
         "proj4": "^2.11.0",
@@ -68,9 +72,87 @@
     },
     "versions": [
       {
-        "version": "0.4.0",
+        "version": "0.8.0",
         "channel": "stable",
         "status": "latest-stable",
+        "tag": "js-sdk-v0.8.0",
+        "releaseUrl": "https://github.com/honua-io/honua-sdk-js/compare/js-sdk-v0.7.0...js-sdk-v0.8.0",
+        "npmUrl": "https://www.npmjs.com/package/@honua/sdk-js/v/0.8.0",
+        "docs": {
+          "kind": "source-fallback",
+          "sourceBase": "https://github.com/honua-io/honua-sdk-js/blob/js-sdk-v0.8.0",
+          "reason": "Immutable hosted TypeDoc was not published for this release; use tagged source and release notes."
+        }
+      },
+      {
+        "version": "0.7.0",
+        "channel": "stable",
+        "status": "archived",
+        "tag": "js-sdk-v0.7.0",
+        "releaseUrl": "https://github.com/honua-io/honua-sdk-js/compare/js-sdk-v0.6.0...js-sdk-v0.7.0",
+        "npmUrl": "https://www.npmjs.com/package/@honua/sdk-js/v/0.7.0",
+        "docs": {
+          "kind": "source-fallback",
+          "sourceBase": "https://github.com/honua-io/honua-sdk-js/blob/js-sdk-v0.7.0",
+          "reason": "Immutable hosted TypeDoc was not published for this release; use tagged source and release notes."
+        }
+      },
+      {
+        "version": "0.6.0",
+        "channel": "stable",
+        "status": "archived",
+        "tag": "js-sdk-v0.6.0",
+        "releaseUrl": "https://github.com/honua-io/honua-sdk-js/compare/js-sdk-v0.5.2...js-sdk-v0.6.0",
+        "npmUrl": "https://www.npmjs.com/package/@honua/sdk-js/v/0.6.0",
+        "docs": {
+          "kind": "source-fallback",
+          "sourceBase": "https://github.com/honua-io/honua-sdk-js/blob/js-sdk-v0.6.0",
+          "reason": "Immutable hosted TypeDoc was not published for this release; use tagged source and release notes."
+        }
+      },
+      {
+        "version": "0.5.2",
+        "channel": "stable",
+        "status": "archived",
+        "tag": "js-sdk-v0.5.2",
+        "releaseUrl": "https://github.com/honua-io/honua-sdk-js/compare/js-sdk-v0.5.1...js-sdk-v0.5.2",
+        "npmUrl": "https://www.npmjs.com/package/@honua/sdk-js/v/0.5.2",
+        "docs": {
+          "kind": "source-fallback",
+          "sourceBase": "https://github.com/honua-io/honua-sdk-js/blob/js-sdk-v0.5.2",
+          "reason": "Immutable hosted TypeDoc was not published for this release; use tagged source and release notes."
+        }
+      },
+      {
+        "version": "0.5.1",
+        "channel": "stable",
+        "status": "archived",
+        "tag": "js-sdk-v0.5.1",
+        "releaseUrl": "https://github.com/honua-io/honua-sdk-js/compare/js-sdk-v0.5.0...js-sdk-v0.5.1",
+        "npmUrl": "https://www.npmjs.com/package/@honua/sdk-js/v/0.5.1",
+        "docs": {
+          "kind": "source-fallback",
+          "sourceBase": "https://github.com/honua-io/honua-sdk-js/blob/js-sdk-v0.5.1",
+          "reason": "Immutable hosted TypeDoc was not published for this release; use tagged source and release notes."
+        }
+      },
+      {
+        "version": "0.5.0",
+        "channel": "stable",
+        "status": "archived",
+        "tag": "js-sdk-v0.5.0",
+        "releaseUrl": "https://github.com/honua-io/honua-sdk-js/compare/js-sdk-v0.4.0...js-sdk-v0.5.0",
+        "npmUrl": "https://www.npmjs.com/package/@honua/sdk-js/v/0.5.0",
+        "docs": {
+          "kind": "source-fallback",
+          "sourceBase": "https://github.com/honua-io/honua-sdk-js/blob/js-sdk-v0.5.0",
+          "reason": "Immutable hosted TypeDoc was not published for this release; use tagged source and release notes."
+        }
+      },
+      {
+        "version": "0.4.0",
+        "channel": "stable",
+        "status": "archived",
         "tag": "js-sdk-v0.4.0",
         "releaseUrl": "https://github.com/honua-io/honua-sdk-js/compare/js-sdk-v0.3.7...js-sdk-v0.4.0",
         "npmUrl": "https://www.npmjs.com/package/@honua/sdk-js/v/0.4.0",

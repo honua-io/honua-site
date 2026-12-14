@@ -63,7 +63,7 @@ Run all scripts from the repo root.
   - Fails unless every non-local `uses:` is pinned to a 40-char commit SHA.
 - Validate operator claim status: `./scripts/validate-operator-claims.sh`
 - Validate public schema provenance: `node scripts/validate-public-schemas.mjs`
-  - Byte-pins `schemas/diagnostic-bundle.v1.json` to its provenance record.
+  - Byte-pins `schemas/diagnostic-bundle.v1.json` to its unpublished provenance record in `scripts/schema-provenance/`.
 - Regenerate/check generated page content (all support `--check` for CI mode):
   - `node scripts/gen-compatibility-matrix.mjs --check` — SDK availability
     table on `client-compatibility.html` from `data/sdk-availability.v1.json`.

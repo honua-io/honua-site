@@ -39,7 +39,13 @@ honua-legend::part(swatch) { border-radius: 3px; }
   grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas: "top top" "panel map";
   height: 100vh;
+  height: 100dvh;
   min-height: 560px;
+}
+@media (min-width: 901px) {
+  body.cookie-banner-visible.wm-body .wm-app {
+    height: max(560px, calc(100dvh - var(--honua-cookie-banner-space, 0px)));
+  }
 }
 .wm-top {
   grid-area: top;

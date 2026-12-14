@@ -1,6 +1,6 @@
 /*
  * honua.io "Maui Web Map" (demo-webmap-app.html): the controls people expect
- * from a web map app, every one of them an @honua/sdk-js or @honua/app-platform 0.3.7 element or
+ * from a web map app, every one of them an @honua/sdk-js or @honua/app-platform 0.8.0 element or
  * function, on live Maui data from demo.honua.io.
  *
  *   <honua-map> + createHonuaWebComponentController   web-components kit
@@ -8,12 +8,12 @@
  *   <honua-legend> derive mode                         controls kit
  *   <honua-basemap-control>                            web-components kit
  *   <honua-search> + HonuaGeocodingClient              geocoding
- *   identify popups: hitTestMap + preparePrimaryDetailModel   interactions
+ *   identify popups: hitTestMap + preparePrimaryDetailModel   runtime
  *   <honua-swipe-control>                              controls kit
  *   <honua-measurement>                                web-components kit
  *   <honua-time-slider> + createTemporalPlayback       map
- *   filter builder: createFilterRegistry + connect().queryExtent   filter-registry + root
- *   share link: serializeFilterRegistry / parseFilterRegistry      filter-registry
+ *   filter builder: createFilterRegistry + connect().queryExtent   runtime + root
+ *   share link: serializeFilterRegistry / parseFilterRegistry      runtime
  *   <honua-zoom> <honua-compass> <honua-home> <honua-fullscreen>
  *   <honua-scale-bar> <honua-attribution> <honua-bookmarks> <honua-print-export>
  *
@@ -23,7 +23,7 @@
  * reported in the status pill and the layer note.
  *
  * Bundle: assets/demos/webmap-app/sdk/honua-webmap.min.js (window.HonuaWebMap),
- * built from the published @honua/sdk-js and @honua/app-platform 0.3.7 tarballs; see sdk/README.md.
+ * built from the published @honua/sdk-js and @honua/app-platform 0.8.0 tarballs; see sdk/README.md.
  */
 (function () {
   "use strict";
@@ -33,10 +33,8 @@
   var TILES = function (collection) {
     return BASE + "/ogc/tiles/collections/" + collection + "/tiles/WebMercatorQuad/{z}/{y}/{x}";
   };
-  var ZONING_FS = BASE + "/rest/services/maui-zoning/FeatureServer/2";
   var INSPECTIONS_QUERY =
-    BASE +
-    "/rest/services/maui-inspections/FeatureServer/12/query?where=1%3D1&outFields=id,name,category,status,note,reported_at&returnGeometry=true&outSR=4326&f=geojson";
+    "/query?where=1%3D1&outFields=id,name,category,status,note,reported_at&returnGeometry=true&outSR=4326&f=geojson";
   var HOME = { center: [-156.36, 20.8], zoom: 9.4 };
   var MAUI_BIAS = "-156.40,20.82"; // proximity bias for the World geocoder
   var ATTRIBUTION = "County of Maui · Hawaiʻi Statewide GIS Program · FEMA NFHL · Overture Maps · USDA NAIP · USGS 3DEP · synthetic demo inspections";
@@ -147,7 +145,7 @@
 
   function zoningColor() {
     var X = W();
-    // @honua/sdk-js/expr: typed builders for the MapLibre expression. The
+    // @honua/sdk-js/style: typed builders for the MapLibre expression. The
     // first digit of the County zone code is the zoning family.
     var branches = ZONING.map(function (c) { return [c.key, c.color]; });
     return X.matchExpr.apply(null, [X.slice(X.coalesce(X.get("zone_code"), ""), 0, 1)].concat(branches, [ZONING_OTHER]));
@@ -219,6 +217,10 @@
 
   /* ── live data ── */
 
+  function featureLayerUrl(serviceId) {
+    return window.HonuaFeatureLayers.layerUrl(BASE, serviceId, window.fetch.bind(window));
+  }
+
   function fetchJson(url) {
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (response) {
       if (!response.ok) throw new Error(url.replace(BASE, "") + " → HTTP " + response.status);
@@ -227,7 +229,9 @@
   }
 
   function loadInspections() {
-    return fetchJson(INSPECTIONS_QUERY).then(function (fc) {
+    return featureLayerUrl("maui-inspections").then(function (layer) {
+      return fetchJson(layer + INSPECTIONS_QUERY);
+    }).then(function (fc) {
       (fc.features || []).forEach(function (feature) {
         var props = feature.properties || {};
         var t = Date.parse(props.reported_at);
@@ -338,7 +342,7 @@
     var attrib = el("wm-attrib");
     attrib.attributions = [ATTRIBUTION];
     attrib.map = map;
-    // <honua-compass> and <honua-home> drive a view (the esri-compat view
+    // <honua-compass> and <honua-home> drive a view (the client-compat view
     // shape: rotation + goTo). This adapter maps that onto the MapLibre map.
     var view = {
       get rotation() { return map.getBearing(); },
@@ -401,10 +405,7 @@
 
   function formatValue(name, value) {
     if (value === null || value === undefined || value === "") return "—";
-    if (name === "reported_at") {
-      var t = Date.parse(value);
-      if (Number.isFinite(t)) return new Date(t).toISOString().slice(0, 10);
-    }
+    if (name === "reported_at") return window.HonuaDemoDate.formatMauiDate(value);
     if (name === "status") return String(value).replace(/_/g, " ");
     return String(value);
   }
@@ -588,7 +589,10 @@
 
   function zoningSource() {
     if (!app.zoning) {
-      app.zoning = W().connect({ endpoint: ZONING_FS, protocol: "auto", authorizationScopeFingerprint: "public", clientOptions: { timeoutMs: 15000 } })
+      app.zoning = featureLayerUrl("maui-zoning")
+        .then(function (endpoint) {
+          return W().connect({ endpoint: endpoint, protocol: "auto", authorizationScopeFingerprint: "public", clientOptions: { timeoutMs: 15000 } });
+        })
         .then(function (connection) { return connection.source(); })
         .catch(function (error) { app.zoning = null; throw error; });
     }
@@ -703,13 +707,12 @@
 
   var CODE = [
     '<script src="maplibre-gl.js"></script> <script src="pmtiles.js"></script>',
-    '<script src="honua-webmap.min.js"></script>  <!-- @honua/sdk-js + @honua/app-platform 0.3.7 subpaths, see sdk/README.md -->',
+    '<script src="honua-webmap.min.js"></script>  <!-- @honua/sdk-js + @honua/app-platform 0.8.0 subpaths, see sdk/README.md -->',
     "",
     "import { createHonuaWebComponentController } from \"@honua/app-platform/web-components\"; // also registers <honua-*>",
     "import { HonuaGeocodingClient } from \"@honua/sdk-js/geocoding\";",
-    "import { hitTestMap, preparePrimaryDetailModel } from \"@honua/sdk-js/interactions\";",
-    "import { createFilterRegistry, projectFilterRegistryToQuery, serializeFilterRegistry } from \"@honua/sdk-js/filter-registry\";",
-    "import { matchExpr, get, slice, coalesce } from \"@honua/sdk-js/expr\";",
+    "import { hitTestMap, preparePrimaryDetailModel, createFilterRegistry, projectFilterRegistryToQuery, serializeFilterRegistry } from \"@honua/sdk-js/runtime\";",
+    "import { matchExpr, get, slice, coalesce } from \"@honua/sdk-js/style\";",
     "import { createTemporalPlayback } from \"@honua/sdk-js/map\";",
     "import { connect } from \"@honua/sdk-js\";",
     "",
@@ -735,7 +738,7 @@
     "registry.upsert({ id: \"zoning-island\", sourceScope: [\"zoning\"], field: \"island\", operator: \"=\", value: \"Maui\" });",
     "const { runtimeFilter, where } = projectFilterRegistryToQuery(registry.snapshot, { sourceId: \"zoning\" });",
     "map.setFilter(\"zoning-fill\", runtimeFilter);",
-    "const zoning = await (await connect({ endpoint: base + \"/rest/services/maui-zoning/FeatureServer/2\" })).source();",
+    "const zoning = await (await connect({ endpoint: base + \"/rest/services/maui-zoning/FeatureServer/0\" })).source();",
     "const { count, extent } = await zoning.queryExtent({ where });",
     "location.hash = \"filters=\" + serializeFilterRegistry(registry.snapshot);",
     "",

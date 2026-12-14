@@ -11,8 +11,7 @@ compatibility boundary:
 
 - JavaScript / TypeScript is a public npm package; the
   `@honua/sdk-client-compat` and `@honua/honua-migrate` companion packages are
-  tracked in the same record. The published migration CLI still targets
-  `@honua/sdk-esri-compat`, which remains listed at its published version.
+  tracked in the same record.
 - Python and .NET are public packages; `Honua.Sdk` is the .NET umbrella package
   and its version is reconciled against nuget.org in CI.
 - Honua has not published a general SDK-to-server version matrix.
@@ -66,4 +65,4 @@ from this file but its `evidence-*.html` page was left behind.
 
 ## AI assurance
 
-`ai-assurance.v1.json` is an allowlisted public projection from honua-compliance's AI control register. Do not hand-promote verification or certification status. Export with the compliance `scripts/ai-assurance.py` tool, review the diff, then run `node scripts/ai-assurance.mjs` and `node scripts/ai-assurance.mjs --check`. All initial evidence is pinned source inspection; installed verification is pending. The build rejects expired assessments, private fields and unsupported status promotions. A cached page marks itself overdue after its review date. Public source URLs must remain anonymously accessible.
+`ai-assurance.v1.json` is an allowlisted public projection from the AI control register. Do not hand-promote verification or certification status. Export with the compliance `scripts/ai-assurance.py` tool, review the diff, then run `node scripts/ai-assurance.mjs` and `node scripts/ai-assurance.mjs --check`. All initial evidence is pinned source inspection; installed verification is pending. The build rejects expired assessments, private fields and unsupported status promotions. A cached page marks itself overdue after its review date. Public source URLs must remain anonymously accessible.

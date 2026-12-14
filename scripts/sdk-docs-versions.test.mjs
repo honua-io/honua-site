@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { boundedResponseText, validateSnapshot } from "./sdk-docs-versions.mjs";
+import { boundedResponseText, reconcileRemoteManifest, validateSnapshot } from "./sdk-docs-versions.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const snapshot = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "sdk-docs-versions.v1.json"), "utf8"));
@@ -88,4 +88,30 @@ test("rejects oversized remote content before or during stream materialization",
     boundedResponseText(new Response(new Uint8Array(2_000_001)), "fixture"),
     /exceeds 2000000 bytes/,
   );
+});
+
+test("reconcileRemoteManifest allows an upstream git release ahead of npm when the pinned release remains intact", () => {
+  const local = structuredClone(snapshot.manifest);
+  const remoteAhead = structuredClone(snapshot.manifest);
+  remoteAhead.latestRelease = "0.6.0";
+  remoteAhead.versions = [
+    {
+      ...structuredClone(local.versions[0]),
+      version: "0.6.0",
+      tag: "js-sdk-v0.6.0",
+      status: "latest-stable",
+    },
+    { ...structuredClone(local.versions[0]), status: "archived" },
+    ...local.versions.slice(1),
+  ];
+
+  assert.deepEqual(reconcileRemoteManifest(local, remoteAhead), { ahead: true, remoteLatest: "0.6.0" });
+
+  const missingPinned = structuredClone(remoteAhead);
+  missingPinned.versions = missingPinned.versions.filter((entry) => entry.version !== local.latestRelease);
+  assert.throws(() => reconcileRemoteManifest(local, missingPinned), /missing from upstream versions/);
+
+  const driftedDocs = structuredClone(remoteAhead);
+  driftedDocs.versions[1].docs.sourceBase = "https://github.com/honua-io/honua-sdk-js/blob/js-sdk-v0.0.1";
+  assert.throws(() => reconcileRemoteManifest(local, driftedDocs), /disagrees with upstream/);
 });

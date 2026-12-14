@@ -17,3 +17,46 @@
 .h-site .h-article-hero .h-small{display:block;margin-top:22px}
 @media(max-width:700px){.h-site .h-prose th,.h-site .h-prose td{padding:10px 12px;font-size:14px}}
 .h-site .h-article-hero code{font:500 13px var(--h-mono);padding:3px 5px;background:var(--h-surface);color:var(--h-accent);overflow-wrap:anywhere;word-break:break-all}
+
+/* Trust Center: zero-vaporware security badges, guardrail layers, verification blocks, and CISO Q&A */
+.h-site .h-prose pre{margin-top:16px;padding:16px 18px;border:1px solid var(--h-line);background:var(--h-surface);overflow-x:auto;max-width:100%;font:500 13px/1.65 var(--h-mono);color:var(--h-ink);white-space:pre}
+.h-site .h-prose pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.h-site .h-callout-boundary{margin-top:20px;padding:16px 20px;border:1px solid var(--h-line);border-left:3px solid var(--honua-amber-bright);background:var(--h-surface);font-size:15px;line-height:1.65;color:var(--h-ink)}
+.h-site .h-callout-boundary strong{color:var(--honua-amber-bright)}
+.h-site .h-callout-verified{margin-top:20px;padding:16px 20px;border:1px solid var(--h-line);border-left:3px solid var(--honua-teal-bright);background:var(--h-surface);font-size:15px;line-height:1.65;color:var(--h-ink)}
+.h-site .h-callout-verified strong{color:var(--honua-teal-bright)}
+
+.h-site .h-badge-group-label{margin-top:26px;margin-bottom:10px;font:500 11px/1.6 var(--h-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--h-muted)}
+.h-site .h-badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1px;background:var(--h-line);border:1px solid var(--h-line);margin-top:10px}
+.h-site .h-badge-card{display:flex;flex-direction:column;gap:10px;padding:18px 20px;background:var(--h-surface);min-width:0}
+.h-site .h-badge-card-pending{background:var(--h-bg)}
+.h-site .h-badge-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.h-site .h-badge-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--h-line);font:500 11px/1.2 var(--h-mono);letter-spacing:.08em;text-transform:uppercase}
+.h-site .h-badge-pill-live{border-color:var(--honua-teal);color:var(--honua-teal-bright);background:var(--h-bg)}
+.h-site .h-badge-pill-pending{border-color:var(--honua-amber);color:var(--honua-amber-bright);background:var(--h-surface)}
+.h-site .h-badge-card h3{margin:0;font-size:16px;line-height:1.3;color:var(--h-ink)}
+.h-site .h-badge-card p{margin:0;font-size:14px;line-height:1.55;color:var(--h-muted)}
+.h-site .h-badge-card .h-badge-link{margin-top:auto;padding-top:6px;font:500 12px/1.4 var(--h-mono);color:var(--h-accent)}
+
+.h-site .h-layer-list{list-style:none;padding:0;margin-top:20px;display:grid;gap:1px;background:var(--h-line);border:1px solid var(--h-line)}
+.h-site .h-layer-list li{padding:18px 20px;background:var(--h-surface);margin:0}
+.h-site .h-layer-num{display:block;font:500 11px/1.5 var(--h-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--honua-teal-bright);margin-bottom:4px}
+.h-site .h-layer-list h3{margin:0 0 8px;font-size:17px;line-height:1.3;color:var(--h-ink)}
+.h-site .h-layer-list p{margin:0;font-size:15px;line-height:1.65;color:var(--h-muted)}
+.h-site .h-layer-list p strong{color:var(--h-ink)}
+
+.h-site .h-qa-list{margin-top:20px;border:1px solid var(--h-line);background:var(--h-surface)}
+.h-site details.h-qa{border-bottom:1px solid var(--h-line)}
+.h-site details.h-qa:last-child{border-bottom:0}
+.h-site details.h-qa summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:15px 18px;font-size:15px;font-weight:600;line-height:1.45;color:var(--h-ink)}
+.h-site details.h-qa summary::-webkit-details-marker{display:none}
+.h-site details.h-qa summary::after{content:"+";margin-left:auto;font:500 16px/1 var(--h-mono);color:var(--honua-teal-bright);flex-shrink:0}
+.h-site details.h-qa[open] summary::after{content:"\2212"}
+.h-site details.h-qa summary:hover{background:var(--h-bg)}
+.h-site .h-qa-idx{font:500 11px/1 var(--h-mono);letter-spacing:.1em;color:var(--honua-teal-bright);flex-shrink:0}
+.h-site .h-qa-body{padding:0 18px 18px 46px;font-size:15px;line-height:1.65;color:var(--h-muted)}
+.h-site .h-qa-body p{margin:0 0 10px}
+.h-site .h-qa-body p:last-child{margin-bottom:0}
+.h-site .h-qa-body strong{color:var(--h-ink)}
+.h-site .h-qa-proof{font:500 12px/1.5 var(--h-mono);color:var(--honua-blue-bright)}
+@media(max-width:700px){.h-site .h-qa-body{padding:0 14px 16px}}

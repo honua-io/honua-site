@@ -41,7 +41,7 @@ Run a geoprocessing job — over OGC API - Processes, from JavaScript, Python an
 
 ```bash
 # Requires Node.js 22.12.0 or later.
-npm install @honua/sdk-js@0.4.0
+npm install @honua/sdk-js@0.8.0
 ```
 
 ```js
@@ -63,10 +63,8 @@ try {
 
 ### Python
 
-> Partly there in the Python SDK — [track the rest here](https://github.com/honua-io/honua-sdk-python/issues/196).
-
 ```bash
-python3 -m pip install honua-sdk==0.3.2
+python3 -m pip install honua-sdk==0.6.0
 ```
 
 ```python
@@ -84,11 +82,11 @@ print(output['outputFeatureLayer']['value']['geometry']['type'])
 
 ### .NET
 
-> Partly there in the .NET SDK — [track the rest here](https://github.com/honua-io/honua-release/issues/1136).
+> Partly there in the .NET SDK — [track the rest here](https://github.com/honua-io/honua-sdk-dotnet/issues/489).
 
 ```bash
 dotnet new console -o geoprocessing && cd geoprocessing
-dotnet add package Honua.Sdk --version 2.2.0
+dotnet add package Honua.Sdk --version 7.0.0
 ```
 
 ```csharp
@@ -119,7 +117,7 @@ Console.WriteLine(job.Status);
 
 ### Mobile
 
-> Not in the mobile SDKs yet — [track it here](https://github.com/honua-io/honua-server/issues/2448).
+> Not in the mobile SDKs yet — [track it here](https://github.com/honua-io/honua-mobile/issues/530).
 
 ## Ask it
 

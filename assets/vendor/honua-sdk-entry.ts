@@ -60,9 +60,9 @@ export {
   createHonuaMapLibreMapOptions,
 } from "../honua-sdk-js/src/map/maplibre-target.js";
 
-// esri-compat (migration lane): API-compatible widget shims (state + events,
+// client-compat (migration lane): API-compatible widget shims (state + events,
 // no DOM). Imports stay per-file, not a barrel, to limit bundle growth; the
-// full surface lives in @honua/sdk-js/esri-compat.
+// full surface lives in @honua/sdk-js/client-compat.
 export {
   AttributionCompat,
   BasemapToggleCompat,
@@ -72,19 +72,19 @@ export {
   LocateCompat,
   ScaleBarCompat,
   ZoomCompat,
-} from "../honua-sdk-js/src/esri-compat/controls.js";
-export { BookmarksCompat } from "../honua-sdk-js/src/esri-compat/bookmarks.js";
-export { SwipeCompat } from "../honua-sdk-js/src/esri-compat/swipe.js";
-export { ExpandCompat } from "../honua-sdk-js/src/esri-compat/expand.js";
-export { LayerListCompat } from "../honua-sdk-js/src/esri-compat/layer-list.js";
+} from "../honua-sdk-js/src/client-compat/controls.js";
+export { BookmarksCompat } from "../honua-sdk-js/src/client-compat/bookmarks.js";
+export { SwipeCompat } from "../honua-sdk-js/src/client-compat/swipe.js";
+export { ExpandCompat } from "../honua-sdk-js/src/client-compat/expand.js";
+export { LayerListCompat } from "../honua-sdk-js/src/client-compat/layer-list.js";
 export {
   AreaMeasurement2DCompat,
   DistanceMeasurement2DCompat,
-} from "../honua-sdk-js/src/esri-compat/measurement-2d.js";
-export { SketchCompat } from "../honua-sdk-js/src/esri-compat/sketch.js";
-export { PopupCompat } from "../honua-sdk-js/src/esri-compat/popup.js";
-export { PopupTemplateCompat } from "../honua-sdk-js/src/esri-compat/popup-template.js";
-export { PrintCompat } from "../honua-sdk-js/src/esri-compat/print.js";
-export { FeatureLayerCompat } from "../honua-sdk-js/src/esri-compat/feature-layer.js";
-export { FeatureTableCompat } from "../honua-sdk-js/src/esri-compat/feature-table.js";
-export { CompatEventBus } from "../honua-sdk-js/src/esri-compat/event-bus.js";
+} from "../honua-sdk-js/src/client-compat/measurement-2d.js";
+export { SketchCompat } from "../honua-sdk-js/src/client-compat/sketch.js";
+export { PopupCompat } from "../honua-sdk-js/src/client-compat/popup.js";
+export { PopupTemplateCompat } from "../honua-sdk-js/src/client-compat/popup-template.js";
+export { PrintCompat } from "../honua-sdk-js/src/client-compat/print.js";
+export { FeatureLayerCompat } from "../honua-sdk-js/src/client-compat/feature-layer.js";
+export { FeatureTableCompat } from "../honua-sdk-js/src/client-compat/feature-table.js";
+export { CompatEventBus } from "../honua-sdk-js/src/client-compat/event-bus.js";

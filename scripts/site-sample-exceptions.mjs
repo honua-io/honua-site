@@ -17,16 +17,16 @@ const MANIFEST = "assets/samples/manifest.json";
 const AUDIT = "assets/samples/audit.json";
 const SITE_COMMIT = "96f42fa6f30ec9d01e7f29d895ec42b1d446dd3c";
 const LEGACY_SDK_COMMIT = "43fe4fab7dc6e1ffed232677302d4143fd5bdff7";
-const CURRENT_SDK_COMMIT = "4ee1e2fca86d84bbd7c6c566c419aa4efbb1045a";
+const CURRENT_SDK_COMMIT = "20ceeaa131bb8d8e3a144906ced7f7ac475104bc";
 const ADMISSION_OBSERVED_AT = "2026-08-01T18:22:03.402Z";
-// @honua/sdk-js 0.2.10 browser IIFE, vendored byte-for-byte from the npm
+// @honua/sdk-js 0.8.0 browser IIFE, vendored byte-for-byte from the npm
 // tarball (dist/browser/) together with the producer's own
 // honua.sdk.browser-artifacts.v1 manifest. demo.html loads it with the SRI the
 // producer published; validateBrowserBundles() below fails closed on drift.
-const SDK_0210 = {
-  version: "0.2.10",
-  gitCommit: "965c013637722cb70d1a781c3d2d4f6537e6bf44",
-  root: "assets/sdk-samples/0.2.10/965c013/browser",
+const QUICKSTART_SDK = {
+  version: "0.8.0",
+  gitCommit: CURRENT_SDK_COMMIT,
+  root: "assets/sdk-samples/0.8.0/20ceeaa/browser",
 };
 const API_REFERENCE = "https://honua-io.github.io/honua-sdk-js/api/";
 const GUIDE_INDEX = "https://honua-io.github.io/honua-sdk-js/guides/";
@@ -90,14 +90,14 @@ const specs = [
     renderers: ["MapLibre"],
     sdk: {
       package: "@honua/sdk-js",
-      version: SDK_0210.version,
-      gitCommit: SDK_0210.gitCommit,
+      version: QUICKSTART_SDK.version,
+      gitCommit: QUICKSTART_SDK.gitCommit,
       role: "embedded npm browser bundle (dist/browser/honua-sdk.min.js, producer SRI)",
     },
-    symbolSource: `${SDK_0210.root}/honua-sdk.min.js`,
+    symbolSource: `${QUICKSTART_SDK.root}/honua-sdk.min.js`,
     browserBundle: {
-      manifest: `${SDK_0210.root}/honua-sdk.browser-artifacts.v1.json`,
-      file: `${SDK_0210.root}/honua-sdk.min.js`,
+      manifest: `${QUICKSTART_SDK.root}/honua-sdk.browser-artifacts.v1.json`,
+      file: `${QUICKSTART_SDK.root}/honua-sdk.min.js`,
       producerPath: "dist/browser/honua-sdk.min.js",
     },
     data: {
@@ -109,7 +109,7 @@ const specs = [
     },
     evidence: noLiveEnvelope("fixture"),
     expectedDegradation: "An unreachable server switches the map to the labelled Kahului fixture; a missing basemap archive leaves a dark background with a visible chip; geocoding reports unavailable and has no fixture.",
-    requiredSymbols: ["connect", "explainQuery", "mountSourceToMapLibre", "queryFilter", "point"],
+    requiredSymbols: ["connect", "explainQuery", "executeQueryPlan", "queryFilter", "point"],
   },
   {
     id: "webmap-app",
@@ -123,9 +123,9 @@ const specs = [
     renderers: ["MapLibre", "Honua web components"],
     sdk: {
       package: "@honua/sdk-js",
-      version: "0.3.7",
-      gitCommit: "4843a99e9c7d8233c47ee75b6a479f42171bd3db",
-      role: "site-built browser bundle of public 0.3.7 subpath exports (@honua/app-platform web-components, controls; @honua/sdk-js interactions, filter-registry, expr, geocoding, map, root), compiled from the published npm tarballs; entry and rebuild recipe in assets/demos/webmap-app/sdk/",
+      version: "0.8.0",
+      gitCommit: CURRENT_SDK_COMMIT,
+      role: "site-built browser bundle of public 0.8.0 subpath exports (@honua/app-platform web-components, controls; @honua/sdk-js runtime, style, geocoding, map, root), compiled from the published npm tarballs; entry and rebuild recipe in assets/demos/webmap-app/sdk/",
     },
     symbolSource: "assets/demos/webmap-app/sdk/honua-webmap-entry.mjs",
     data: {

@@ -243,11 +243,32 @@ async function fetchRemoteManifest() {
   return validateManifest(JSON.parse(await boundedResponseText(response, "manifest refresh")));
 }
 
+export function reconcileRemoteManifest(manifest, remote) {
+  const pinnedVersion = manifest.latestRelease;
+  const remoteEntry = remote.versions.find((entry) => entry.version === pinnedVersion);
+  if (!remoteEntry) {
+    fail(`committed latestRelease ${pinnedVersion} is missing from upstream versions[]`);
+  }
+  const localEntry = manifest.versions[0];
+  for (const field of ["version", "channel", "tag", "releaseUrl", "npmUrl", "docs"]) {
+    if (JSON.stringify(localEntry[field]) !== JSON.stringify(remoteEntry[field])) {
+      fail(`committed release ${pinnedVersion} ${field} disagrees with upstream`);
+    }
+  }
+  const ahead = remote.latestRelease !== pinnedVersion;
+  if (!ahead) {
+    for (const key of ["supportPolicy", "compatibility", "versions"]) {
+      if (JSON.stringify(manifest[key]) !== JSON.stringify(remote[key])) {
+        fail(`committed ${key} is stale against upstream`);
+      }
+    }
+  }
+  return { ahead, remoteLatest: remote.latestRelease };
+}
+
 async function verifyRemote(snapshot, manifest) {
   const remote = await fetchRemoteManifest();
-  for (const key of ["latestRelease", "supportPolicy", "compatibility", "versions"]) {
-    if (JSON.stringify(manifest[key]) !== JSON.stringify(remote[key])) fail(`committed ${key} is stale against upstream`);
-  }
+  const { ahead, remoteLatest } = reconcileRemoteManifest(manifest, remote);
   const commitUrl = `${SDK_REPOSITORY.replace("https://github.com/", "https://api.github.com/repos/")}/commits/${manifest.development.sourceRevision}`;
   const headers = { accept: "application/vnd.github.sha" };
   if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -255,8 +276,11 @@ async function verifyRemote(snapshot, manifest) {
   if (!commit.ok || (await commit.text()).trim() !== manifest.development.sourceRevision) {
     fail("pinned development sourceRevision is not an accessible SDK commit");
   }
+  const releaseSummary = ahead
+    ? `pinned release ${manifest.latestRelease} verified in upstream versions[] (upstream latestRelease ${remoteLatest} ahead of npm pin)`
+    : "release state current";
   process.stdout.write(
-    `SDK docs upstream: release state current; pinned development ${snapshot.manifest.development.sourceRevision.slice(0, 12)} exists\n`,
+    `SDK docs upstream: ${releaseSummary}; pinned development ${snapshot.manifest.development.sourceRevision.slice(0, 12)} exists\n`,
   );
 }
 
