@@ -24,6 +24,9 @@ test("no page presents NVIDIA as a partner or endorser", () => {
     /NVIDIA\s+(?:partner|partnership|alliance)/i,
     /partner(?:ed|ship)?\s+with\s+NVIDIA/i,
     /(?<!not\s)(?:endorsed|certified|backed)\s+by\s+NVIDIA/i,
+    // NVIDIA's writing rules: never "Nvidia", never reordered.
+    /\bNvidia\b/,
+    /Inception Program by NVIDIA/i,
   ];
   for (const f of pages) {
     const html = text(f).replace(/<[^>]+>/g, " ");
