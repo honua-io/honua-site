@@ -33,4 +33,9 @@ cp -R "${repo_root}/.well-known" "${dist_dir}/.well-known"
 node "${repo_root}/scripts/gen-slice-pages.mjs" --out "${dist_dir}/docs"
 node "${repo_root}/scripts/sdk-docs-versions.mjs" --project "${dist_dir}"
 
+# Customer policies linked from support.html ship with the site so the
+# published text stays reachable without access to the source repository.
+mkdir -p "${dist_dir}/policies"
+cp "${repo_root}"/docs/policies/*.md "${dist_dir}/policies/"
+
 echo "Built static artifact at ${dist_dir}"
