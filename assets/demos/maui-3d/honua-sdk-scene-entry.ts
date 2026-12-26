@@ -11,6 +11,11 @@
  *
  * Rebuild instructions live in assets/demos/maui-3d/README.md in the
  * honua-site repo (same staging-directory convention as assets/vendor).
+ *
+ * NOTE: `../honua-sdk-js/src/scene-workspace/primitives.js` was removed from
+ * `honua-sdk-js` `origin/trunk` in ADR-0081 (`43915e2d8`). This entry only
+ * builds against the pinned pre-ADR-0081 commit
+ * `1888872095421fe09f9d5720ebabf70c7a35258e` (`0.0.14-alpha.0`).
  */
 
 // Scene-workspace runtime primitives + the MapLibre 2.5D adapter

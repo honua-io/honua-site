@@ -11,15 +11,15 @@
  *                           primitives + the MapLibre 2.5D adapter)
  * MapLibre GL (window.maplibregl) does pure rendering.
  *
- * WHY 2.5D (and not Cesium): the SDK ships a Cesium scene adapter and Honua
- * Server ships a Community-edition 3D Tiles route (/scenes/{id}/tileset.json),
- * but the live demo server has no published scene tileset and no
- * quantized-mesh terrain route — Cesium can't drape our terrarium PMTiles.
- * Rather than fake terrain or stream someone else's globe, this page renders
- * the honest path: the SAME renderer-neutral scene primitives
- * (elevation-source + extrusion) applied through the SDK's MapLibre adapter.
- * A Cesium adapter reads these primitives unchanged the day a scene tileset
- * is published.
+ * WHY 2.5D (and not Cesium): Honua Server ships a Community-edition 3D Tiles
+ * route (/scenes/{id}/tileset.json) and a Community-edition quantized-mesh
+ * terrain route (/terrain/{datasetId}/layer.json and .terrain,
+ * QuantizedMeshTerrainEndpoints.cs), but the live demo server has no published
+ * scene tileset and its seeded terrain asset is terrarium PMTiles rather than
+ * quantized-mesh tiles. Rather than fake terrain or stream someone else's
+ * globe, this page renders the honest path: renderer-neutral scene primitives
+ * (elevation-source + extrusion) applied through the pinned pre-ADR-0081
+ * MapLibre 2.5D adapter (honua-sdk-scene.min.js).
  *
  * Endpoints come from TWO contracts:
  *   - assets/demo/layers.json          (shared: basemap, bases, glyphs, DEM)
@@ -406,7 +406,7 @@
       capabilities: [
         { label: "Vector tiles (MVT) — static PMTiles range proxy", edition: "Community" },
         { label: "Live MVT rendering — OGC API Tiles", edition: "Community" },
-        { label: "Scene runtime primitives — @honua/sdk-js scene-workspace, MapLibre 2.5D adapter", edition: "Community" },
+        { label: "Scene runtime primitives — pinned pre-ADR-0081 bundle, MapLibre 2.5D adapter", edition: "Community" },
         { label: "Terrain tiles — terrarium DEM, static PMTiles range proxy", edition: "Community" },
       ],
       code: function (config, shared) {
@@ -425,8 +425,7 @@
               "// buildings arrive as MVT from Honua's OGC API Tiles route",
               'map.addSource("buildings", { type: "vector",',
               '  tiles: ["' + shared.server.baseUrl + b.tiles.tileTemplate + '"] });',
-              "// renderer-neutral scene primitives through the SDK's MapLibre adapter",
-              "// (a Cesium adapter consumes these same primitives unchanged)",
+              "// renderer-neutral scene primitives through the pinned MapLibre 2.5D adapter",
               "HonuaSceneSDK.applyMapLibreScenePrimitives(map, [",
             ];
         if (runtime.dem) {
