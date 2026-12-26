@@ -1,10 +1,10 @@
 {
   "AWSTemplateFormatVersion": "2010-09-09",
-  "Description": "Private S3 + CloudFront hosting for honua.io, generated from _headers.",
+  "Description": "Private S3 + CloudFront hosting for honua.io, www.honua.io, and docs.honua.io, generated from _headers.",
   "Parameters": {
     "CertificateArn": {
       "Type": "String",
-      "Description": "Issued ACM certificate ARN in us-east-1 covering honua.io and www.honua.io",
+      "Description": "Issued ACM certificate ARN in us-east-1 covering honua.io, www.honua.io, and docs.honua.io",
       "AllowedPattern": "^arn:[^:]+:acm:us-east-1:[0-9]{12}:certificate/.+$"
     },
     "PriceClass": {
@@ -51,10 +51,24 @@
         },
         "AutoPublish": true,
         "FunctionConfig": {
-          "Comment": "Map trailing-slash directory URLs onto their index.html object key",
+          "Comment": "Rewrite docs.honua.io into /docs/* and map trailing-slash directory URLs onto index.html",
           "Runtime": "cloudfront-js-2.0"
         },
-        "FunctionCode": "function handler(event) {\n  var request = event.request;\n  var uri = request.uri;\n  if (uri.endsWith('/')) {\n    request.uri = uri + 'index.html';\n  }\n  return request;\n}\n"
+        "FunctionCode": "function isSharedRootPath(uri) {\n  if (uri === '/assets' || uri.startsWith('/assets/')) return true;\n  if (uri === '/data' || uri.startsWith('/data/')) return true;\n  if (uri === '/schemas' || uri.startsWith('/schemas/')) return true;\n  if (uri === '/.well-known' || uri.startsWith('/.well-known/')) return true;\n  if (uri === '/robots.txt' || uri === '/sitemap.xml' || uri === '/styles.css') return true;\n  if (uri === '/llms.txt' || uri === '/llms-full.txt') return true;\n  return uri.startsWith('/') && uri.indexOf('/', 1) === -1 && uri.endsWith('.html');\n}\n\nfunction handler(event) {\n  var request = event.request;\n  var uri = request.uri;\n  var headers = request.headers || {};\n  var host = headers.host && headers.host.value\n    ? headers.host.value.toLowerCase().split(':')[0]\n    : '';\n\n  if (host === 'docs.honua.io') {\n    var isAlreadyDocs = uri === '/docs' || uri.startsWith('/docs/');\n    if (!isSharedRootPath(uri) && !isAlreadyDocs) {\n      uri = '/docs' + (uri.startsWith('/') ? uri : '/' + uri);\n      request.uri = uri;\n    }\n  }\n\n  if (uri.endsWith('/')) {\n    request.uri = uri + 'index.html';\n  }\n  return request;\n}\n"
+      }
+    },
+    "DocsResponseHeadersFunction": {
+      "Type": "AWS::CloudFront::Function",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}-docs-response-headers"
+        },
+        "AutoPublish": true,
+        "FunctionConfig": {
+          "Comment": "Apply the generated /docs/* CSP when docs.honua.io hits the default cache behavior",
+          "Runtime": "cloudfront-js-2.0"
+        },
+        "FunctionCode": "var DOCS_CSP = \"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; frame-src https://samples.honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests\";\n\nfunction handler(event) {\n  var request = event.request;\n  var response = event.response;\n  var headers = request.headers || {};\n  var host = headers.host && headers.host.value\n    ? headers.host.value.toLowerCase().split(':')[0]\n    : '';\n  if (host === 'docs.honua.io' && request.uri.startsWith('/docs/')) {\n    response.headers['content-security-policy'] = { value: DOCS_CSP };\n  }\n  return response;\n}\n"
       }
     },
     "OriginAccessControl": {
@@ -395,13 +409,57 @@
         }
       }
     },
+    "ResponseHeadersPolicy07": {
+      "Type": "AWS::CloudFront::ResponseHeadersPolicy",
+      "Properties": {
+        "ResponseHeadersPolicyConfig": {
+          "Name": {
+            "Fn::Sub": "${AWS::StackName}-headers-p07"
+          },
+          "Comment": "Generated from _headers for /docs/*",
+          "SecurityHeadersConfig": {
+            "ContentSecurityPolicy": {
+              "ContentSecurityPolicy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; frame-src https://samples.honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests",
+              "Override": true
+            },
+            "ContentTypeOptions": {
+              "Override": true
+            },
+            "ReferrerPolicy": {
+              "ReferrerPolicy": "strict-origin-when-cross-origin",
+              "Override": true
+            },
+            "StrictTransportSecurity": {
+              "AccessControlMaxAgeSec": 31536000,
+              "IncludeSubdomains": false,
+              "Override": true,
+              "Preload": false
+            },
+            "FrameOptions": {
+              "FrameOption": "DENY",
+              "Override": true
+            }
+          },
+          "CustomHeadersConfig": {
+            "Items": [
+              {
+                "Header": "Permissions-Policy",
+                "Value": "camera=(), microphone=(), geolocation=()",
+                "Override": true
+              }
+            ]
+          }
+        }
+      }
+    },
     "SiteDistribution": {
       "Type": "AWS::CloudFront::Distribution",
       "Properties": {
         "DistributionConfig": {
           "Aliases": [
             "honua.io",
-            "www.honua.io"
+            "www.honua.io",
+            "docs.honua.io"
           ],
           "Comment": "Honua public static site",
           "DefaultRootObject": "index.html",
@@ -454,6 +512,15 @@
                 "FunctionARN": {
                   "Fn::GetAtt": [
                     "DirectoryIndexFunction",
+                    "FunctionARN"
+                  ]
+                }
+              },
+              {
+                "EventType": "viewer-response",
+                "FunctionARN": {
+                  "Fn::GetAtt": [
+                    "DocsResponseHeadersFunction",
                     "FunctionARN"
                   ]
                 }
@@ -856,6 +923,39 @@
                 }
               ],
               "PathPattern": "/endpoints.html"
+            },
+            {
+              "TargetOriginId": "site-s3-origin",
+              "ViewerProtocolPolicy": "redirect-to-https",
+              "AllowedMethods": [
+                "GET",
+                "HEAD",
+                "OPTIONS"
+              ],
+              "CachedMethods": [
+                "GET",
+                "HEAD",
+                "OPTIONS"
+              ],
+              "Compress": true,
+              "CachePolicyId": {
+                "Ref": "SiteCachePolicy"
+              },
+              "ResponseHeadersPolicyId": {
+                "Ref": "ResponseHeadersPolicy07"
+              },
+              "FunctionAssociations": [
+                {
+                  "EventType": "viewer-request",
+                  "FunctionARN": {
+                    "Fn::GetAtt": [
+                      "DirectoryIndexFunction",
+                      "FunctionARN"
+                    ]
+                  }
+                }
+              ],
+              "PathPattern": "/docs/*"
             }
           ],
           "CustomErrorResponses": [

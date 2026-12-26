@@ -175,3 +175,16 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
+
+# /docs/* hosts the capability-slice docs bundle (also served at the root of
+# docs.honua.io via CloudFront viewer-request rewrite). Slice pages may frame
+# live samples from samples.honua.io (#215 / #231), so frame-src is scoped to
+# that origin here without loosening the site-wide default policy. Meta CSP
+# parity for framed pages is enforced separately in #215.
+/docs/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; frame-src https://samples.honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
