@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { forbiddenClaims } from "./forbidden-claims.mjs";
+import { forbiddenClaims, scanSiblingClaimDocuments } from "./forbidden-claims.mjs";
 import { claimedPackages, proseVersionFailures, reconcilePackageClaim } from "./registry-claims.mjs";
 import { hasTrademarkNotice, namesTrademark } from "./trademark-notice.mjs";
 import { pausedPages } from "./paused-pages.mjs";
@@ -86,6 +86,9 @@ for (const page of corePages) {
     }
   }
 }
+
+const siblingResult = scanSiblingClaimDocuments(root);
+failures.push(...siblingResult.failures);
 
 const ogImage = readFileSync(join(root, "assets", "og-image.png"));
 requireCondition(ogImage.subarray(1, 4).toString("ascii") === "PNG", "og-image.png is not a PNG");
@@ -229,4 +232,7 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Site claim validation passed for ${corePages.length} non-sample pages.`);
+const siblingNote = siblingResult.scanned.length
+  ? ` and ${siblingResult.scanned.length} sibling doc(s)`
+  : "";
+console.log(`Site claim validation passed for ${corePages.length} non-sample pages${siblingNote}.`);
