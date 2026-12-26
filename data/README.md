@@ -16,7 +16,7 @@ compatibility boundary:
   and its version is reconciled against nuget.org in CI.
 - Honua has not published a general SDK-to-server version matrix.
 - Server compatibility is read from `/api/v1/admin/capabilities`, not the
-  ArcGIS-compatible `/rest/info` response.
+  GeoServices REST `/rest/info` response.
 
 Each SDK carries a `registry` (`npm`, `nuget` or `pypi`) that routes it to the
 reader `scripts/validate-site-claims.mjs` uses; `scripts/registry-claims.mjs`
