@@ -95,3 +95,47 @@ test('Legacy navigation renders one Demos link, with no Samples link, and marks 
   assert.equal(nav.children[1].getAttribute('aria-current'), 'page');
   assert.ok(!nav.children.some(link => link.textContent === 'Samples'));
 });
+
+test('Primary navigation includes Security before Docs across marketing pages', () => {
+  const expected = '<a href="security.html">Security</a><a href="https://docs.honua.io/">Docs</a>';
+  for (const name of marketingPages) {
+    const html = readFileSync(new URL(name, root), 'utf8');
+    const primary = html.match(/<nav\b[^>]*\bid="primary-navigation"[^>]*>[\s\S]*?<\/nav>/i)?.[0];
+    assert.ok(primary?.includes(expected), `${name}: Security precedes Docs in primary navigation`);
+  }
+  const securityHtml = readFileSync(new URL('security.html', root), 'utf8');
+  const securityPrimary = securityHtml.match(/<nav\b[^>]*\bid="primary-navigation"[^>]*>[\s\S]*?<\/nav>/i)?.[0];
+  assert.ok(
+    securityPrimary?.includes('<a href="security.html" aria-current="page">Security</a><a href="https://docs.honua.io/">Docs</a>'),
+    'security.html marks Security current in primary navigation',
+  );
+});
+
+test('Legacy navigation includes Security before Docs and marks it current on security.html', () => {
+  function element() {
+    const attributes = new Map();
+    return {
+      dataset: {}, children: [], classList: { add() {}, remove() {}, contains() { return false; } },
+      setAttribute(key, value) { attributes.set(key, value); },
+      getAttribute(key) { return attributes.get(key); },
+      appendChild(child) { this.children.push(child); },
+      replaceChildren(fragment) { this.children = [...fragment.children]; },
+      addEventListener() {}, focus() {},
+    };
+  }
+  const toggle = element();
+  const nav = element();
+  const document = {
+    readyState: 'complete', documentElement: element(), body: element(),
+    querySelector(selector) { return selector === '.nav-toggle' ? toggle : nav; },
+    createDocumentFragment: element, createElement: element, addEventListener() {},
+  };
+  vm.runInNewContext(readFileSync(new URL('assets/nav.js', root), 'utf8'), {
+    document, window: { location: { pathname: '/security.html' }, addEventListener() {} },
+  });
+  const secIdx = nav.children.findIndex(link => link.textContent === 'Security');
+  const docsIdx = nav.children.findIndex(link => link.textContent === 'Docs');
+  assert.ok(secIdx >= 0 && docsIdx === secIdx + 1, 'Security precedes Docs');
+  assert.equal(nav.children[secIdx].href, 'security.html');
+  assert.equal(nav.children[secIdx].getAttribute('aria-current'), 'page');
+});
