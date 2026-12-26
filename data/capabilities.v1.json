@@ -77,11 +77,11 @@
       "statusNote": {
         "capability": "ai.agent-operations",
         "reasonCode": "cross-cutting-gate",
-        "reason": "Validation-layer gate applied across several existing MCP/spec routes rather than a distinct route of its own; see ai.spec-apply and ai.grounding for the gated route surfaces.",
+        "reason": "Validation-layer gate applied across several existing MCP/spec routes rather than a distinct route of its own; see ai.spec-apply for the gated route surface.",
         "category": "Ai",
         "edition": "Pro"
       },
-      "summary": "Agent-initiated changes run through a validation layer — planned, dry-run, validated, with a pre-change snapshot/backup gate before apply (spec apply, NL grounding mutations, and MCP execute tools).",
+      "summary": "Agent-initiated changes run through a validation layer — planned, dry-run, validated, with a pre-change snapshot/backup gate before apply (spec apply and MCP execute tools).",
       "evidence": {
         "tests": 0,
         "citeSuites": [],
@@ -118,26 +118,6 @@
       "links": {
         "docs": "docs.html",
         "evidence": "evidence-ai-approval-workflows.html"
-      }
-    },
-    {
-      "key": "ai.grounding",
-      "displayName": "Spec Grounding Mutations",
-      "category": "AI",
-      "edition": "pro",
-      "status": "source-backed",
-      "statusNote": null,
-      "summary": "Ground natural-language turns into validated spec mutation plans.",
-      "evidence": {
-        "tests": 11,
-        "citeSuites": [],
-        "interopClients": [],
-        "benchmarks": []
-      },
-      "gaps": [],
-      "links": {
-        "docs": "docs.html",
-        "evidence": "evidence-ai-grounding.html"
       }
     },
     {
