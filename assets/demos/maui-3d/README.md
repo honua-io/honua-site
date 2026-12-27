@@ -22,21 +22,22 @@ showing the real SDK calls.
 
 Investigated first, per the demo ground rules (no faked capability):
 
-- The SDK **does** ship a Cesium scene adapter
-  (`@honua/app-platform/scene-workspace`, `createCesiumSceneAdapter`) and Honua
-  Server **does** ship a Community-edition 3D Tiles route
-  (`/scenes/{sceneId}/tileset.json`, `Honua.Protocols.Scene`).
-- But the live demo server has **no published scene tileset** (the
+- Previous pre-ADR-0081 `@honua/sdk-js` builds shipped a Cesium scene adapter
+  (`@honua/app-platform/scene-workspace`, `createCesiumSceneAdapter`, removed
+  in `honua-sdk-js` ADR-0081 commit `43915e2d8`). Honua Server **does** ship
+  a Community-edition 3D Tiles route (`/scenes/{sceneId}/tileset.json`,
+  `Honua.Protocols.Scene`) and a Community-edition quantized-mesh terrain route
+  (`/terrain/{datasetId}/layer.json` and
+  `/terrain/{datasetId}/{z}/{x}/{y}.terrain`,
+  `QuantizedMeshTerrainEndpoints.cs`).
+- However, the live demo server has **no published scene tileset** (the
   `/api/scenes` registry is filesystem-backed — ephemeral on the Lambda
-  deployment) and **no quantized-mesh terrain route** (quantized-mesh is a
-  tracked follow-up in honua-server; the seeded terrain is terrarium-encoded
-  raster-dem PMTiles, which Cesium cannot drape).
+  deployment), and the seeded terrain asset is terrarium-encoded raster-dem
+  PMTiles rather than quantized-mesh tiles.
 - Rather than render buildings on a flat ellipsoid or stream a third-party
   globe, the page renders the honest path: the same renderer-neutral scene
-  primitives (`elevation-source` + `extrusion`) applied through the SDK's
-  MapLibre 2.5D adapter (`applyMapLibreScenePrimitives`). A Cesium adapter
-  consumes those primitives unchanged the day a scene tileset is published —
-  that upgrade is a data seeding task, not a page rewrite.
+  primitives (`elevation-source` + `extrusion`) applied through the pinned
+  pre-ADR-0081 MapLibre 2.5D adapter (`applyMapLibreScenePrimitives`).
 
 ## Lanes
 
@@ -81,8 +82,12 @@ scene-workspace module, so it ships a second, page-scoped bundle built the
 same way (the vendor bundle is never modified):
 
 - Source: `github.com/honua-io/honua-sdk-js`
-  - commit `1888872095421fe09f9d5720ebabf70c7a35258e`
+  - pinned pre-ADR-0081 commit `1888872095421fe09f9d5720ebabf70c7a35258e`
   - package version `0.0.14-alpha.0`
+  - Note: `src/scene-workspace/primitives.js` and `@honua/app-platform/scene-workspace`
+    were removed on `honua-sdk-js` `origin/trunk` in ADR-0081 (`43915e2d8`);
+    the committed `honua-sdk-scene.min.js` is frozen to that pinned commit and
+    cannot be rebuilt from current `honua-sdk-js` `trunk`.
 - Entry file: `honua-sdk-scene-entry.ts` (committed next to this README).
 - Build command (run from a directory containing both the entry file and a
   checkout of `honua-sdk-js` as a sibling `honua-sdk-js/` directory; no
