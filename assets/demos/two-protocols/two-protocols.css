@@ -68,7 +68,14 @@ body.tp-app-body {
 }
 #tp-status[data-state="live"] { color: var(--bed-teal-bright); border-color: var(--bed-teal); }
 #tp-status[data-state="sample"] { color: var(--bed-amber); border-color: var(--bed-amber); }
-#tp-status[data-state="error"] { color: #e08c8c; border-color: #a05555; }
+#tp-status[data-state="error"] {
+  color: #e08c8c;
+  border-color: #a05555;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+}
 
 /* ── Layout: sidebar + work area ─────────────────────────────── */
 
