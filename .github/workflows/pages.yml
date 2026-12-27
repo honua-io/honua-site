@@ -15,6 +15,9 @@ on:
 
 permissions:
   contents: read
+  # validate-slices.mjs reads this repo's issues through the REST API; a
+  # private repository needs this scope or those reads return 404.
+  issues: read
 
 jobs:
   validate:
