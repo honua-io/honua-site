@@ -133,7 +133,7 @@ Two honest limits on that path:
 
 > The `honua://jobs/*` resource URIs still sit outside the standard resource vocabulary in `geospatial-mcp`, recorded there as a known gap in its own schema index; MCP clients that stick to tools can use `honua_list_jobs`, `honua_get_job_results`, `honua_diagnose_job` and `honua_job_evidence` instead.
 
-> There is no MCP verb that runs `geometry.buffer` directly. The standard analysis names — `buffer_features`, `overlay_features`, `summarize_statistics`, `reproject_features`, `join_features`, `export_dataset` — are all registered with no reference tool behind them, so the route is a hand-built plan through `honua_execute_plan`. The slice page calls the MCP surface for this capability partial for exactly that reason — [track it here](https://github.com/honua-io/honua-server/issues/3269).
+> There is no MCP verb that runs `geometry.buffer` directly. The MCP specification withdrew the analysis profile (`buffer_features`, `overlay_features`, `summarize_statistics`, `reproject_features`, `join_features`, `export_dataset`) on 21 Dec 2026, so those six direct verbs are no longer part of the standard this server implements ([honua-server#3269](https://github.com/honua-io/honua-server/issues/3269), closed as superseded). Geoprocessing remains available to agents through the plan and job surface above.
 
 ## Next
 

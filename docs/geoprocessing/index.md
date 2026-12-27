@@ -123,8 +123,6 @@ Console.WriteLine(job.Status);
 
 ### MCP
 
-> Partly there in the MCP server — [track the rest here](https://github.com/honua-io/honua-server/issues/3269).
-
 Tools: `honua_validate_plan`, `honua_dry_run_plan`, `honua_execute_plan`, `honua_list_jobs`, `honua_get_job_results`, `honua_cancel_job`, `honua_diagnose_job`, `honua_job_evidence`, `honua_publish_result`
 
 ## Underneath
