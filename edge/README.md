@@ -41,7 +41,7 @@ frame samples safely (honua-site#215, honua-samples#41).
 | Host | Origin | Distribution | State |
 | --- | --- | --- | --- |
 | `honua.io`, `www.honua.io` | this repo's `dist/` in private S3 | the stack below | prepared, not activated (#38) |
-| `docs.honua.io` | same bucket, `/docs` prefix | **same distribution, added alias** | not built; needs the alias, the cert SAN, and a host rewrite (#231) |
+| `docs.honua.io` | same bucket, `/docs` prefix | **same distribution, added alias** | template prepared, not activated (#231, #38) |
 | `samples.honua.io` | `honua-samples` build | **its own stack** | Pages today; separate stack because it is a different repo, build, and deploy job (honua-samples#41) |
 | `demo.honua.io` | API Gateway | existing `<demo-distribution-id>` | live; **must not be reused or modified** |
 
@@ -92,8 +92,8 @@ Observed July 11, 2026:
 - the only issued `us-east-1` ACM certificate covers `demo.honua.io`;
 - no site S3 bucket, site distribution, or `honua.io` certificate exists.
 - the account has one existing custom response-headers policy; this template
-  deduplicates identical path contracts into seven policies, keeping the total
-  below CloudFront's default quota of 20.
+  deduplicates identical path contracts into eight policies (including `/docs/*`),
+  keeping the total below CloudFront's default quota of 20.
 
 No AWS, Porkbun, DNS, secret, or repository-environment mutation is performed by
 the repository preparation.
@@ -135,7 +135,7 @@ Re-verified August 13, 2026 (read-only calls against the configured AWS account)
    validation CNAMEs, not two.
 
    Use `aws acm describe-certificate --region us-east-1 --certificate-arn
-   <arn>` to obtain the two `DomainValidationOptions[].ResourceRecord` values.
+   <arn>` to obtain the three `DomainValidationOptions[].ResourceRecord` values.
    Add those CNAMEs at Porkbun and wait for `ISSUED`. Do not remove them; ACM
    uses them for renewal.
 2. Validate the generated template without changing state:

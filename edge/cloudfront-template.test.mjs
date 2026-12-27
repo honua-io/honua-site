@@ -45,8 +45,13 @@ test("CloudFront uses a private versioned S3 origin with OAC", () => {
   });
 });
 
-test("distribution uses modern TLS and both production aliases", () => {
-  assert.deepEqual(distribution.Aliases, ["honua.io", "www.honua.io"]);
+test("distribution uses modern TLS and all three production aliases", () => {
+  assert.deepEqual(distribution.Aliases, ["honua.io", "www.honua.io", "docs.honua.io"]);
+  assert.match(template.Description, /honua\.io, www\.honua\.io, and docs\.honua\.io/);
+  assert.match(
+    template.Parameters.CertificateArn.Description,
+    /honua\.io, www\.honua\.io, and docs\.honua\.io/,
+  );
   assert.equal(distribution.ViewerCertificate.MinimumProtocolVersion, "TLSv1.2_2021");
   assert.equal(distribution.ViewerCertificate.SslSupportMethod, "sni-only");
   assert.equal(distribution.DefaultCacheBehavior.ViewerProtocolPolicy, "redirect-to-https");
@@ -226,7 +231,8 @@ test("directory URLs resolve to an index.html object key on the private origin",
   // Run the emitted source, so the test exercises the shipped code rather than
   // matching on it.
   const handler = new Function(`${fn.Properties.FunctionCode}; return handler;`)();
-  const rewrite = (uri) => handler({ request: { uri } }).uri;
+  const rewrite = (uri, host = "honua.io") =>
+    handler({ request: { uri, headers: { host: { value: host } } } }).uri;
   assert.equal(rewrite("/docs/geoprocessing/"), "/docs/geoprocessing/index.html");
   assert.equal(rewrite("/docs/"), "/docs/index.html");
   assert.equal(rewrite("/"), "/index.html");
@@ -236,16 +242,79 @@ test("directory URLs resolve to an index.html object key on the private origin",
   assert.equal(rewrite("/assets/slice.css"), "/assets/slice.css");
   assert.equal(rewrite("/docs/geoprocessing/index.md"), "/docs/geoprocessing/index.md");
   assert.equal(rewrite("/no-such-page"), "/no-such-page");
+
+  // Host-keyed rewrite for docs.honua.io maps docs paths into /docs/* while
+  // keeping shared root assets/top-level pages accessible and avoiding /docs/docs/.
+  assert.equal(rewrite("/", "docs.honua.io"), "/docs/index.html");
+  assert.equal(rewrite("/geoprocessing/", "docs.honua.io"), "/docs/geoprocessing/index.html");
+  assert.equal(rewrite("/geoprocessing/index.md", "docs.honua.io"), "/docs/geoprocessing/index.md");
+  assert.equal(rewrite("/geoprocessing/index.html", "DOCS.HONUA.IO:443"), "/docs/geoprocessing/index.html");
+  assert.equal(rewrite("/playbooks/install-with-docker/", "docs.honua.io"), "/docs/playbooks/install-with-docker/index.html");
+  assert.equal(rewrite("/docs/geoprocessing/", "docs.honua.io"), "/docs/geoprocessing/index.html");
+  assert.equal(rewrite("/no-such-page", "docs.honua.io"), "/docs/no-such-page");
+  assert.equal(rewrite("/assets/slice.css", "docs.honua.io"), "/assets/slice.css");
+  assert.equal(rewrite("/data/capabilities.v1.json", "docs.honua.io"), "/data/capabilities.v1.json");
+  assert.equal(rewrite("/schemas/slice.v1.schema.json", "docs.honua.io"), "/schemas/slice.v1.schema.json");
+  assert.equal(rewrite("/.well-known/security.txt", "docs.honua.io"), "/.well-known/security.txt");
+  assert.equal(rewrite("/capabilities.html", "docs.honua.io"), "/capabilities.html");
+  assert.equal(rewrite("/index.html", "docs.honua.io"), "/index.html");
+  assert.equal(rewrite("/robots.txt", "docs.honua.io"), "/robots.txt");
+  assert.equal(rewrite("/sitemap.xml", "docs.honua.io"), "/sitemap.xml");
+  assert.equal(rewrite("/llms.txt", "docs.honua.io"), "/llms.txt");
+  assert.equal(rewrite("/llms-full.txt", "docs.honua.io"), "/llms-full.txt");
+  assert.equal(rewrite("/styles.css", "docs.honua.io"), "/styles.css");
+});
+
+test("docs.honua.io receives the scoped /docs/* CSP on viewer-response", () => {
+  const docsRule = rules.find((rule) => rule.match === "/docs/*");
+  assert.ok(docsRule, "missing /docs/* rule in edge/header-rules.json");
+  const docsCsp = new Map(docsRule.headers).get("Content-Security-Policy");
+  assert.match(docsCsp, /\bframe-src https:\/\/samples\.honua\.io\b/);
+
+  const defaultCsp = new Map(rules[0].headers).get("Content-Security-Policy");
+  assert.doesNotMatch(defaultCsp, /\bframe-src\b/);
+
+  const fn = resources.DocsResponseHeadersFunction;
+  assert.equal(fn.Type, "AWS::CloudFront::Function");
+  assert.equal(fn.Properties.AutoPublish, true);
+  assert.equal(fn.Properties.FunctionConfig.Runtime, "cloudfront-js-2.0");
+
+  const handler = new Function(`${fn.Properties.FunctionCode}; return handler;`)();
+  const apply = (host, uri) => {
+    const response = {
+      headers: { "content-security-policy": { value: defaultCsp } },
+    };
+    return handler({
+      request: { uri, headers: { host: { value: host } } },
+      response,
+    }).headers["content-security-policy"].value;
+  };
+
+  assert.equal(apply("docs.honua.io", "/docs/geoprocessing/index.html"), docsCsp);
+  assert.equal(apply("DOCS.HONUA.IO:443", "/docs/index.html"), docsCsp);
+  assert.equal(apply("docs.honua.io", "/index.html"), defaultCsp);
+  assert.equal(apply("docs.honua.io", "/assets/slice.css"), defaultCsp);
+  assert.equal(apply("honua.io", "/index.html"), defaultCsp);
+  assert.equal(apply("honua.io", "/capabilities.html"), defaultCsp);
 });
 
 test("every cache behaviour carries the directory-index rewrite", () => {
   // A path-pattern behaviour without it would be a directory URL that 404s only
   // under that pattern — the hardest version of this bug to find.
   for (const behavior of [distribution.DefaultCacheBehavior, ...distribution.CacheBehaviors]) {
+    const expected = [
+      { EventType: "viewer-request", FunctionARN: { "Fn::GetAtt": ["DirectoryIndexFunction", "FunctionARN"] } },
+    ];
+    if (!behavior.PathPattern) {
+      expected.push({
+        EventType: "viewer-response",
+        FunctionARN: { "Fn::GetAtt": ["DocsResponseHeadersFunction", "FunctionARN"] },
+      });
+    }
     assert.deepEqual(
       behavior.FunctionAssociations,
-      [{ EventType: "viewer-request", FunctionARN: { "Fn::GetAtt": ["DirectoryIndexFunction", "FunctionARN"] } }],
-      `${behavior.PathPattern ?? "default"} is missing the rewrite`
+      expected,
+      `${behavior.PathPattern ?? "default"} has unexpected function associations`,
     );
   }
 });
