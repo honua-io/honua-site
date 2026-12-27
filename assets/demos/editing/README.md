@@ -5,7 +5,7 @@ Field-ready feature editing through the **open protocols**: one map of
 where clicking a point opens an editable card and Save sends a plain
 **OData v4 PATCH** to a live scratch layer on demo.honua.io — with the
 literal wire request and the server's answer shown in the code strip.
-"Add inspection" is a plain POST. The Esri FeatureServer `applyEdits`
+"Add inspection" is a plain POST. The GeoServices REST FeatureServer `applyEdits`
 surface (Pro) exists on the same layer and is deliberately **not** used; that
 contrast is the page's story.
 
@@ -113,5 +113,5 @@ node generate-inspections.mjs
 
 Capability badges mirror the published split on `editions.html`: feature
 editing via open protocols (OGC API Features, WFS-T, OData, gRPC) =
-Community; Esri FeatureServer `applyEdits` = Pro; serving/query = Community;
+Community; GeoServices REST FeatureServer `applyEdits` = Pro; serving/query = Community;
 SDK UI controls = Community (Apache 2.0 SDK).
