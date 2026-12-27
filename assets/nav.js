@@ -10,7 +10,7 @@
       var links = [
         ['architecture.html', 'How it works'], ['demos.html', 'Demos'],
         ['editions.html', 'Editions'],
-        ['blog.html', 'Blog'], ['https://docs.honua.io/', 'Docs'],
+        ['blog.html', 'Blog'], ['security.html', 'Security'], ['https://docs.honua.io/', 'Docs'],
         ['https://github.com/honua-io', 'GitHub'], ['index.html#contact', 'Talk to us']
       ];
       var fragment = document.createDocumentFragment();
