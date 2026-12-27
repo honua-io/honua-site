@@ -19,13 +19,13 @@ A running server ([install it with Docker](../install-with-docker/index.md)) wit
 
 Discovery is anonymous. Execution is not — `POST .../execution` needs an authenticated caller holding `Process.Execute`. Mutating processes additionally need `Process.ExecuteMutatingProcess`, and operator-supplied code additionally needs `Process.ExecuteCustomCode`. The admin password from the install playbook doubles as the `X-API-Key` on this compose install, and the admin role holds the execute grant. The block below exports that generated `HONUA_ADMIN_PASSWORD` as `KEY`. In a new shell, replace `quickstart-admin-password` with your server's admin password, or export `HONUA_ADMIN_PASSWORD` first; `quickstart-admin-password` is the default only in the repository root compose file.
 
-Python 3.11 or later, and `honua-sdk` 0.6.0. See [client availability](../../../client-compatibility.html) for package details and 2026.1 RC.2 manifest pins. The client sends `Prefer: respond-async` when `respond_async` is true, and it reads the job id from the status body or the `Location` header.
+Python 3.11 or later, and `honua-sdk` 0.6.1. See [client availability](../../../client-compatibility.html) for package details and 2026.1 RC.2 manifest pins. The client sends `Prefer: respond-async` when `respond_async` is true, and it reads the job id from the status body or the `Location` header.
 
 ```bash
 export BASE=http://localhost:8080
 export KEY="${HONUA_ADMIN_PASSWORD:-quickstart-admin-password}"
 python3 -m venv .venv && . .venv/bin/activate
-pip install honua-sdk==0.6.0
+pip install honua-sdk==0.6.1
 ```
 
 ## Find a process
@@ -133,7 +133,7 @@ Two honest limits on that path:
 
 > The `honua://jobs/*` resource URIs still sit outside the standard resource vocabulary in `geospatial-mcp`, recorded there as a known gap in its own schema index; MCP clients that stick to tools can use `honua_list_jobs`, `honua_get_job_results`, `honua_diagnose_job` and `honua_job_evidence` instead.
 
-> There is no MCP verb that runs `geometry.buffer` directly. The standard analysis names — `buffer_features`, `overlay_features`, `summarize_statistics`, `reproject_features`, `join_features`, `export_dataset` — are all registered with no reference tool behind them, so the route is a hand-built plan through `honua_execute_plan`. The slice page calls the MCP surface for this capability partial for exactly that reason — [track it here](https://github.com/honua-io/honua-server/issues/3269).
+> There is no MCP verb that runs `geometry.buffer` directly. The MCP specification withdrew the analysis profile (`buffer_features`, `overlay_features`, `summarize_statistics`, `reproject_features`, `join_features`, `export_dataset`) on 21 Dec 2026, so those six direct verbs are no longer part of the standard this server implements ([honua-server#3269](https://github.com/honua-io/honua-server/issues/3269), closed as superseded). Geoprocessing remains available to agents through the plan and job surface above.
 
 ## Next
 
