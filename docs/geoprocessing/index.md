@@ -64,7 +64,7 @@ try {
 ### Python
 
 ```bash
-python3 -m pip install honua-sdk==0.6.0
+python3 -m pip install honua-sdk==0.6.1
 ```
 
 ```python
