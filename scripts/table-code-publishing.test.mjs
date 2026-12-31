@@ -5,7 +5,7 @@ import { renderHub, presentation } from './capability-hub-render.mjs';
 const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
 const snapshot = JSON.parse(read('data/capabilities.v1.json'));
 const page = read('architecture.html');
-const panel = page.match(/<section\b[^>]*id="esri"[^>]*>[\s\S]*?<\/section>/)?.[0];
+const panel = page.match(/<section\b[^>]*id="migration"[^>]*>[\s\S]*?<\/section>/)?.[0];
 
 test('Existing-table publishing is visible alongside file and service imports', () => {
   const before = JSON.stringify(snapshot);
@@ -31,7 +31,7 @@ test('Capabilities is regenerated and existing table search terms remain availab
 });
 test('Migration explains data, web app conversion and Python translation before the stepper', () => {
   assert.ok(panel);
-  assert.match(page, /id="architecture-tab-esri"[^>]*>Migration<\/button>/);
+  assert.match(page, /id="architecture-tab-migration"[^>]*>Migration<\/button>/);
   assert.match(panel, /Bring your services, apps, and code/);
   for (const track of ['data', 'web', 'python']) assert.ok(panel.indexOf(`data-migration-track="${track}"`) < panel.indexOf('data-stepper='));
   assert.match(panel, /automated code conversion/);

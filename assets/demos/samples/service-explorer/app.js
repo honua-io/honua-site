@@ -26,10 +26,10 @@
   // FeatureServer /query?f=geojson path is intentionally avoided (405 here);
   // features come from OGC API Features items instead.
   var PROTOCOLS = [
-    { key: "featureserver", name: "GeoServices FeatureServer", tag: "esri-feature", cache: "",
+    { key: "featureserver", name: "GeoServices FeatureServer", tag: "geoservices-feature", cache: "",
       path: "/rest/services/maui-zoning/FeatureServer?f=json",
       note: "GeoServices REST JSON feature service · query + edit + metadata" },
-    { key: "imageserver", name: "GeoServices ImageServer", tag: "esri-image", cache: "",
+    { key: "imageserver", name: "GeoServices ImageServer", tag: "geoservices-image", cache: "",
       path: "/rest/services/maui-hillshade/ImageServer?f=json",
       note: "Raster / image service · exportImage + identify" },
     { key: "ogc-features", name: "OGC API — Features", tag: "ogc-features", cache: "",

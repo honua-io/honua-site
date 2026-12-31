@@ -1,9 +1,9 @@
-# Esri Leaflet demo (`/demo-leaflet-geoservices.html`)
+# Leaflet GeoServices REST demo (`/demo-leaflet-geoservices.html`)
 
 The BYO-web-client proof: this page's map stack is **unmodified Leaflet +
-Esri Leaflet** (vendored verbatim — see `assets/vendor/README.md`), not
+its GeoServices REST plugin** (vendored verbatim — see `assets/vendor/README.md`), not
 Honua's SDK. Every layer and query goes through Honua Server's GeoServices
-REST surface exactly as it would against ArcGIS. Only the URLs point at
+REST surface exactly as it would against any GeoServices REST server. Only the URLs point at
 demo.honua.io.
 
 ## Files
@@ -11,7 +11,7 @@ demo.honua.io.
 | File | Purpose |
 | --- | --- |
 | `../../../demo-leaflet-geoservices.html` | The page (app shell, no site nav, noindex). |
-| `leaflet-demo.js` | All page logic — scenes, probes, the esri-leaflet wiring. |
+| `leaflet-demo.js` | All page logic — scenes, probes, the plugin wiring. |
 | `leaflet-demo.css` | Scoped styles (`.el-` / `#el-` prefixes) + dark-theme restyling of Leaflet's own chrome. |
 
 Shared, consumed **read-only**: `assets/demo/layers.json` (server base URL,

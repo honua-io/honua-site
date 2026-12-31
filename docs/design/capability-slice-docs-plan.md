@@ -35,7 +35,7 @@ One page per capability slice. Each slice covers every seat at the table:
 - the **developer** consuming it (JS, Python, .NET, Mobile),
 - the **agent** asking about it (MCP),
 
-with the live sample at the top and the protocol fine print at the bottom. "Realtime" is one page, not five scattered doc properties. Nobody in GIS has this — Esri splits exactly these surfaces across Server docs, Pro docs, SDK docs, and REST docs.
+with the live sample at the top and the protocol fine print at the bottom. "Realtime" is one page, not five scattered doc properties. Other GIS platforms split these surfaces across separate server, desktop, SDK, and REST docs.
 
 This is act two. The samples gallery redesign (the wow slate) ships first and is not blocked by anything here.
 
@@ -72,7 +72,7 @@ Twenty-one. Names get founder-voice treatment at design time; working list. "Wav
 | 2 | Serve your data | 2 | Import → many protocols out |
 | 3 | Query & analyze | 1 | Matches the audit's first job |
 | 4 | Maps & interaction | 1 | Mounting, controls, interaction — SDK-side (was "Maps & styling") |
-| 5 | Style & cartography | 2 | **New split.** Styles, SLD, Esri renderers, labels, legends, print |
+| 5 | Style & cartography | 2 | **New split.** Styles, SLD, GeoServices renderers, labels, legends, print |
 | 6 | Catalog & discovery | 2 | **New.** No public doc home exists today — the biggest hole |
 | 7 | Edit & sync | 3 | Mobile SDK's showcase; AI panel is read-only by policy |
 | 8 | Imagery & raster | 1 | STAC/COG demo already in the wow slate |
@@ -82,7 +82,7 @@ Twenty-one. Names get founder-voice treatment at design time; working list. "Wav
 | 12 | Realtime, time & geofencing | **0** | **Prototype slice** — exercises every panel |
 | 13 | Search, routing & geometry | 3 | Blocked on demo services (Phase 0) |
 | 14 | Auth & identity | 3 | Was "Auth & deploy"; deploy half moved to Operations |
-| 15 | Migrate from Esri | 2 | Assess, codemods, cutover — no longer riding with AI |
+| 15 | Migrate from a commercial GIS | 2 | Assess, codemods, cutover — no longer riding with AI |
 | 16 | Operate: the AI ops loop | 4 | **New from the AI split.** Reference-shaped template |
 | 17 | Build an app from a prompt | 4 | **New from the AI split.** Studio; gated on the AI release |
 | 18 | Connect an agent (MCP) | 4 | **New from the AI split.** The governed tool contract |
@@ -104,7 +104,7 @@ Epic **sdk-js#1113** (open) states the product position this slice inherits: clo
 
 **Catalog & discovery.** Publish → catalog entry → discoverable through every protocol. Keys are scattered across four categories: `serve.ogc-api-records`, `serve.stac`, `serve.geoservices-root`, `scene.catalog`, `discovery.capability-manifest`, `ai.mcp-discovery`. Behind them sits metadata-v2 — crosswalk, extensions, admin input model, prevalidation, parity matrix. **Every one of those docs is under `docs/internal/`.** There is no public page between "import a file" and "query a service" explaining how a thing becomes findable. The slice also owns two real operator footguns: a server without an activated v2 snapshot 500s, and honua-server#3172 (a status-less service defaults to Draft and goes silently invisible on every protocol).
 
-**Style & cartography.** Split out of the old slice 4, which fused map mounting (developer) with cartographic authoring (operator-cartographer). Covers styleId-keyed first-class styles (ADR-0048), OGC API–Styles, SLD import, Esri `drawingInfo` dual-mode authoring, auto-suggest/defaults, legends, and the two `printing.*` keys. Its buyer-facing twin is honua-site#189. Two honest caveats: the visual editor is unbuilt (honua-studio#22, filed 2026-08-13), so the Set-it-up tab is CLI/admin API only; and there is **no labeling capability key** in the 110 — resolve whether that's a vocabulary gap or a product gap before the page makes a labeling claim.
+**Style & cartography.** Split out of the old slice 4, which fused map mounting (developer) with cartographic authoring (operator-cartographer). Covers styleId-keyed first-class styles (ADR-0048), OGC API–Styles, SLD import, GeoServices `drawingInfo` dual-mode authoring, auto-suggest/defaults, legends, and the two `printing.*` keys. Its buyer-facing twin is honua-site#189. Two honest caveats: the visual editor is unbuilt (honua-studio#22, filed 2026-08-13), so the Set-it-up tab is CLI/admin API only; and there is **no labeling capability key** in the 110 — resolve whether that's a vocabulary gap or a product gap before the page makes a labeling claim.
 
 ### Alerts and geofencing: realtime, not ops
 
@@ -357,7 +357,7 @@ The OKF knowledge-graph program (`agent-delivery-spec/.specifica/okf-knowledge-g
 
 **5. Phase 4 order → ranked by evaluator evidence (owner-approved 2026-08-13).** Not a guess: the 2026-08 persona evaluation (four personas, two rounds, backlog honua-site#196) is a record of what evaluators asked for and could not find, and the 2026-06-09 positioning session settles the buying motion as migration and conversion — scan-as-quote, partners converting web app builder apps, Python geoprocessing scripts, model builder tools — on an adoption ladder that starts at "Pro and QGIS connect unchanged" and ends at "outputs ship to maps and dashboards."
 
-- **Wave 2, the cutover conversation:** Migrate from Esri (the whole GTM is a conversion motion) · Catalog & discovery (no doc home at all, and #192's estate-scoping question about portal and web maps is a catalog question) · Style & cartography (#189 by name; #191's day-in-the-life is publish → style → share) · Serve your data (the admin's actual cutover work, rung 1 of the ladder).
+- **Wave 2, the cutover conversation:** Migrate from a commercial GIS (the whole GTM is a conversion motion) · Catalog & discovery (no doc home at all, and #192's estate-scoping question about portal and web maps is a catalog question) · Style & cartography (#189 by name; #191's day-in-the-life is publish → style → share) · Serve your data (the admin's actual cutover work, rung 1 of the ladder).
 - **Wave 3, as evaluation deepens:** Auth & identity (procurement gate, 8 keys, portal-sharing crosswalk) · Edit & sync (Survey123 → `fieldops.forms`; a named estate workload) · Search, routing & geometry (#192 names NAServer scoping) · Warehouse analytics (a differentiator, but no migration blocks on it).
 - **Wave 4, after the gates clear:** Operate: the AI ops loop · Build an app from a prompt · Connect an agent (MCP) · Cloud-native architecture · Frameworks · Debug, test & perf.
 
@@ -395,7 +395,7 @@ First map · Query & analyze · Maps & interaction · Imagery & raster · Tiles 
 
 Order per decision 5.
 
-- **Wave 2:** Migrate from Esri · Catalog & discovery · Style & cartography · Serve your data (which also absorbs the CRS/projection statement).
+- **Wave 2:** Migrate from a commercial GIS · Catalog & discovery · Style & cartography · Serve your data (which also absorbs the CRS/projection statement).
 - **Wave 3:** Auth & identity · Edit & sync · Search, routing & geometry · Warehouse analytics.
 - **Wave 4 (gated, not queued):** Operate: the AI ops loop · Build an app from a prompt · Connect an agent (MCP) · Cloud-native architecture · Frameworks · Debug, test & perf. The first three start when their release gate goes green, not when wave 3 ends.
 
@@ -435,7 +435,7 @@ Filed 2026-08-13. Umbrella: **honua-site#213** — *Epic: capability-slice docs 
 |---|---|---|
 | C0 | **#224** — Prototype: Realtime, time & geofencing | Hand-built, template-locking. Blocked on demo-infra#53 and the alerts test-depth gap |
 | C1–C6 | Wave 1: First map · Query & analyze · Maps & interaction · Imagery & raster · Tiles & offline · Cloud-native formats | Filed once the template locks; one bundle PR per wave |
-| C7 | **#225** — Migrate from Esri | Wave 2, rank 1 |
+| C7 | **#225** — Migrate from a commercial GIS | Wave 2, rank 1 |
 | C8 | **#226** — Catalog & discovery | Wave 2, rank 2; blocked by honua-server#3201 |
 | C9 | **#227** — Style & cartography | Wave 2, rank 3; gaps link honua-studio#22 and honua-server#3202 |
 | C10 | **#228** — Serve your data | Wave 2, rank 4; carries the CRS statement (site#190) |
@@ -456,7 +456,7 @@ Filed 2026-08-13. Umbrella: **honua-site#213** — *Epic: capability-slice docs 
 | U8 | **honua-server#3202** — resolve labeling: vocabulary gap or product gap | Blocks slice 5's labeling claims |
 | U9 | **honua-server#3203** — publish the two Studio AI guides in `SUMMARY.md` | Also carried in the AI release plan |
 
-Related, filed earlier the same day: **honua-studio#22** (dual-mode Maputnik + Esri style editor — the Style & cartography slice's Console tab), **honua-sdk-dotnet#292** (unpublished DocFX site — the .NET tab's reference link), **honua-server#3192** (ADR-0007 home correction).
+Related, filed earlier the same day: **honua-studio#22** (dual-mode Maputnik + GeoServices style editor — the Style & cartography slice's Console tab), **honua-sdk-dotnet#292** (unpublished DocFX site — the .NET tab's reference link), **honua-server#3192** (ADR-0007 home correction).
 
 Standing process, not a ticket: every missing SDK tab discovered while writing a slice files an issue in that SDK's repo. That is how the docs grind feeds the SDK gap list instead of hiding it.
 
@@ -465,7 +465,7 @@ Standing process, not a ticket: every missing SDK tab discovered while writing a
 | Blocker | Blocks |
 |---|---|
 | Demo services absent: geocoding, routing, live feed | Slices 12, 13; three gallery demos |
-| honua-server#3188 — catalog styles ignore negotiated Esri encoding, reject `PUT` | The Esri authoring mode, and honua-studio#22 |
+| honua-server#3188 — catalog styles ignore the negotiated GeoServices encoding, reject `PUT` | The GeoServices authoring mode, and honua-studio#22 |
 | honua-studio live E2E red 8 nights — `POST /api/v1/studio/package-drafts` 500s on demo | Slice 17 (can't claim what isn't live-proven) |
 | Alerts evaluator threshold/dwell/exit untested | Slice 12's claims |
 | honua-console frozen since 2026-07-01 | Console tabs across most slices |
@@ -474,7 +474,7 @@ Standing process, not a ticket: every missing SDK tab discovered while writing a
 
 ## Filed 2026-08-13
 
-- **honua-studio#22** — dual-mode visual style editor (Maputnik/MapLibre + Esri `drawingInfo`), under Studio epic #2. Records the home correction: ADR-0007 routed this to honua-console before honua-console#324 decided to retire the Blazor per-family editors and embed the JS Studio.
+- **honua-studio#22** — dual-mode visual style editor (Maputnik/MapLibre + GeoServices `drawingInfo`), under Studio epic #2. Records the home correction: ADR-0007 routed this to honua-console before honua-console#324 decided to retire the Blazor per-family editors and embed the JS Studio.
 - **honua-server#3192** — amend ADR-0007 accordingly; stop honua-server#2446's "completed" closure from reading as a shipped style studio.
 - **honua-sdk-dotnet#292** — publish the DocFX site; deploy steps are gated on an unset `DEPLOY_GITHUB_PAGES` repo variable, so the job is green and publishes nothing.
 - Comment on **honua-console#324** tying `StudioStyleEditorPage.razor`'s retirement to #22.

@@ -13,7 +13,12 @@ export function scopeLabel(cap) {
 }
 const badge = text => text ? `<span class="hub-badge">${e(text)}</span>` : '';
 // Public name: the upstream matrix prefixes the portal surfaces with the vendor name; the site names the protocol family only.
-export function publicName(cap) { return cap.displayName.replace(/^ArcGIS Portal /, 'Portal '); }
+export function publicName(cap) { return cap.displayName; }
+/** Client lanes keep their upstream ids in the data; the page names the kind of client. */
+export function laneLabel(lane) {
+  if (lane.startsWith("bi-")) return "bi-client";
+  return lane.replace(/^desktop-(?!qgis)\S+$/, "desktop-gis");
+}
 function label(cap, group = {}) { return group.labels?.[cap.key] || publicName(cap); }
 export function assignGroups(snapshot) {
   if (!Array.isArray(snapshot.capabilities)) throw new Error('Missing capability list');

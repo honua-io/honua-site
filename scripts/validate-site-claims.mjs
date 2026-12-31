@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { forbiddenClaims, scanSiblingClaimDocuments } from "./forbidden-claims.mjs";
 import { claimedPackages, proseVersionFailures, reconcilePackageClaim } from "./registry-claims.mjs";
-import { hasTrademarkNotice, namesTrademark } from "./trademark-notice.mjs";
+import { shownText, vendorNames } from "./vendor-names.mjs";
 import { pausedPages } from "./paused-pages.mjs";
 import { fetchWithRetry } from "./fetch-retry.mjs";
 
@@ -27,7 +27,7 @@ for (const page of corePages) {
   for (const [pattern, description] of forbiddenClaims) {
     requireCondition(!pattern.test(html), `${page}: ${description}`);
   }
-  requireCondition(!namesTrademark(html) || hasTrademarkNotice(html), `${page}: names an Esri mark without the trademark notice`);
+  requireCondition(vendorNames(shownText(html)).length === 0, `${page}: names a commercial GIS vendor`);
 
   const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/>/i)?.[1];
   if (description) {

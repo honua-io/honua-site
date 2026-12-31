@@ -16,7 +16,7 @@ const labels = source => [...source.matchAll(/<span>([^<]+)<\/span>/g)].map(m =>
 test('The existing-tools card names clients by role, not by vendor product', () => {
   const clients = article('arch-layer-clients');
   assert.deepEqual(labels(clients), ['Desktop GIS', 'QGIS', 'Web apps', 'SDKs', 'MCP agents']);
-  assert.doesNotMatch(page.replace(/Esri and ArcGIS are trademarks of Esri\. Honua is independent and is not affiliated with or endorsed by Esri\./g, ''), /ArcGIS|Esri/);
+  assert.doesNotMatch(page, /ArcGIS|Esri/);
   assert.doesNotMatch(clients, /Desktop GIS clients/);
 });
 

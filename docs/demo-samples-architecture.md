@@ -16,22 +16,13 @@ not reconstruct one another's inventory.
 `demo.honua.io` remains a seeded live API target. Its root is not a fourth
 gallery.
 
-## Competitor survey
+## What other galleries do
 
-The [ArcGIS JavaScript sample index](https://developers.arcgis.com/javascript/latest/sample-code/)
-is a searchable code product with hundreds of entries and dense technical tag
-filters. A detail page such as
-[Query](https://developers.arcgis.com/javascript/latest/sample-code/query/index.html)
-offers sandbox, CodePen, and live transitions before the explanatory material.
-Separate [tutorials](https://developers.arcgis.com/javascript/latest/tutorials/)
-own longer learning journeys.
-
-The [CARTO examples gallery](https://docs.carto.com/carto-for-developers/examples)
-is smaller and visually organized by recognizable intents such as basemaps,
-styling, raster, and widgets. Separate
-[guides](https://docs.carto.com/carto-for-developers/guides) own complete
-solution paths such as public applications, private applications, massive
-datasets, and embedding.
+Two patterns are common. One is a searchable catalog of hundreds of entries
+with dense technical tags, where a detail page offers sandbox and live
+transitions before the explanation. The other is a smaller gallery organized by
+recognizable intents such as basemaps, styling, raster, and widgets. Both keep
+longer tutorials and complete solution guides separate from samples.
 
 Honua should combine the useful parts of both models:
 

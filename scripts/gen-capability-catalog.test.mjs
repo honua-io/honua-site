@@ -4,6 +4,8 @@ import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { laneLabel } from "./capability-hub-render.mjs";
+
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const policy = JSON.parse(readFileSync(join(repoRoot, "data", "capabilities.v1.json"), "utf8"));
 const pageFor = (cap) => readFileSync(join(repoRoot, `evidence-${cap.key.replace(/\./g, "-")}.html`), "utf8");
@@ -27,7 +29,7 @@ test("interop rows retain each lane freshness state and observation date", () =>
   assert.equal(clients.filter(({ client }) => client.freshness.state === "unknown").length, 15);
   for (const { cap, client } of clients) {
     const page = pageFor(cap);
-    const detail = [client.clientLane, client.protocol].filter(Boolean).join(" · ");
+    const detail = [laneLabel(client.clientLane), client.protocol].filter(Boolean).join(" · ");
     assert.match(page, new RegExp(`<td>${detail}<\\/td>`));
     if (client.freshness.state === "stale") {
       assert.match(page, new RegExp(`past the 14-day freshness window · ${client.freshness.ageDays} days old<\\/td><td>${client.freshness.runDate.slice(0, 10)}`));

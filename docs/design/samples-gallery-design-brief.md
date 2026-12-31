@@ -92,8 +92,8 @@ Brand assets — logo, Geist font files, Bedrock values, focus ring, dot grid �
 
 ## Steal / refuse
 
-- **Steal** — Esri: keyless runnable samples, real-screenshot thumbnails. Mapbox: complete standalone code documents; metadata-driven cards; a markdown twin of every page for LLMs. deck.gl/CARTO: dark map drama, live counters, stated scale as implicit perf proof, map + tiny insight panel.
-- **Refuse** — Esri: 412-sample sprawl and title-only search. Mapbox: static screenshots in the buyer path; rotting demo subdomains. CARTO: live demos buried three properties away from buyers. All three: account walls anywhere.
+- **Steal** — keyless runnable samples and real-screenshot thumbnails; complete standalone code documents; metadata-driven cards; a markdown twin of every page for LLMs; dark map drama, live counters, stated scale as implicit perf proof, map + tiny insight panel.
+- **Refuse** — hundreds of samples behind title-only search; static screenshots in the buyer path; rotting demo subdomains; live demos buried far from buyers; account walls anywhere.
 - **Beat all three with:** a live map as the landing hero (none of them has one), and no token, key, or signup anywhere.
 
 ## Constraints
@@ -126,7 +126,7 @@ Brand assets — logo, Geist font files, Bedrock values, focus ring, dot grid �
 
 - Slate order.
 - Whether the desktop GIS demo is video, live, or both.
-- Gallery analytics: Mapbox measures per-example usage; Honua's "no phone-home" promise is about the product — does it extend to the website?
+- Gallery analytics: other galleries measure per-example usage; Honua's "no phone-home" promise is about the product — does it extend to the website?
 
 ## Engineering notes (not design — file as tickets)
 
