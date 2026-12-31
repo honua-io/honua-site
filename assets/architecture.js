@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var TAB_IDS = ["concept", "overview", "deployment", "esri", "ops"];
+  var TAB_IDS = ["concept", "overview", "deployment", "migration", "ops"];
   var AUTOPLAY_DELAY = 5000;
   var TRACE_DELAY = 700;
   var motionQuery = window.matchMedia
@@ -46,7 +46,7 @@
       return "";
     }
 
-    var aliases = { platform: "concept", operations: "ops", migration: "esri", compute: "deployment", aws: "deployment", azure: "deployment" };
+    var aliases = { platform: "concept", operations: "ops", esri: "migration", compute: "deployment", aws: "deployment", azure: "deployment" };
     value = aliases[value] || value;
     if (TAB_IDS.indexOf(value) !== -1) return value;
     var target = document.getElementById(value);

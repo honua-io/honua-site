@@ -19,7 +19,7 @@
   "clientLabels": {
     "desktop-gis": "desktop GIS clients",
     "vendor-js-sdk": "the vendor JavaScript SDK",
-    "esri-leaflet": "a Leaflet GeoServices REST plugin",
+    "leaflet-geoservices": "a Leaflet GeoServices REST plugin",
     "this page": "this site"
   },
   "families": [
@@ -38,7 +38,7 @@
       "id": "geoservices-root", "family": "geoservices", "title": "Service directory",
       "capabilityKeys": ["serve.geoservices-root"], "manifestIds": [],
       "example": "/rest/services?f=json",
-      "clients": ["desktop-gis", "QGIS", "esri-leaflet"],
+      "clients": ["desktop-gis", "QGIS", "leaflet-geoservices"],
       "usedBy": { "label": "Connect a desktop GIS client", "href": "connect.html#qgis" },
       "expectation": "live",
       "probe": { "kind": "json", "expect": { "arrayAt": "services" } }
@@ -48,7 +48,7 @@
       "capabilityKeys": ["serve.geoservices-featureserver"], "manifestIds": [],
       "source": { "demoServices": { "protocol": "featureServer", "service": "maui-zoning", "field": "path", "suffix": "/query?where=1%3D1&returnCountOnly=true&f=json" } },
       "example": "/rest/services/maui-zoning/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
-      "clients": ["esri-leaflet", "desktop-gis", "QGIS"],
+      "clients": ["leaflet-geoservices", "desktop-gis", "QGIS"],
       "usedBy": { "label": "Unmodified Leaflet GeoServices REST demo", "href": "demo-leaflet-geoservices.html" },
       "expectation": "live",
       "probe": { "kind": "json", "expect": { "numberAt": "count" } }
@@ -57,7 +57,7 @@
       "id": "mapserver-export", "family": "geoservices", "title": "MapServer export (image)",
       "capabilityKeys": ["serve.geoservices-mapserver"], "manifestIds": [],
       "example": "/rest/services/maui-zoning/MapServer/export?bbox=-156.7,20.6,-156.2,21.05&bboxSR=4326&size=256,256&f=image",
-      "clients": ["esri-leaflet", "desktop-gis"],
+      "clients": ["leaflet-geoservices", "desktop-gis"],
       "usedBy": { "label": "Unmodified Leaflet GeoServices REST demo", "href": "demo-leaflet-geoservices.html" },
       "expectation": "live",
       "probe": { "kind": "image" }
@@ -76,7 +76,7 @@
       "id": "imageserver-export", "family": "geoservices", "title": "ImageServer exportImage",
       "capabilityKeys": ["serve.geoservices-imageserver"], "manifestIds": ["serve.geoservices-imageserver"],
       "example": "/rest/services/maui-imagery/ImageServer/exportImage?bbox=-156.5,20.8,-156.45,20.85&bboxSR=4326&size=64,64&f=image",
-      "clients": ["desktop-gis", "esri-leaflet"],
+      "clients": ["desktop-gis", "leaflet-geoservices"],
       "usedBy": { "label": "Raster overlay sample", "href": "sample-raster-overlay.html" },
       "expectation": "live",
       "probe": { "kind": "image" }
@@ -86,7 +86,7 @@
       "capabilityKeys": ["serve.geoservices-imageserver"], "manifestIds": ["serve.geoservices-imageserver"],
       "source": { "demoServices": { "protocol": "imageServerTiles", "service": "maui-hillshade", "field": "tileTemplate", "tile": { "z": 12, "x": 267, "y": 1804 } } },
       "example": "/rest/services/maui-hillshade/ImageServer/tile/12/1804/267",
-      "clients": ["MapLibre", "esri-leaflet"],
+      "clients": ["MapLibre", "leaflet-geoservices"],
       "usedBy": { "label": "Maui in 3D", "href": "demo-maui-3d.html" },
       "expectation": "live",
       "probe": { "kind": "image" }
@@ -114,7 +114,7 @@
       "id": "geocode-forward", "family": "geoservices", "title": "GeocodeServer findAddressCandidates",
       "capabilityKeys": ["serve.geoservices-geocodeserver", "geocoding.forward"], "manifestIds": [],
       "example": "/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Kahului&f=json",
-      "clients": ["desktop-gis", "esri-leaflet", "MapLibre"],
+      "clients": ["desktop-gis", "leaflet-geoservices", "MapLibre"],
       "usedBy": { "label": "Put a map on the page", "href": "demo.html" },
       "expectation": "live",
       "probe": { "kind": "json", "expect": { "arrayAt": "candidates" } }
@@ -123,7 +123,7 @@
       "id": "geocode-reverse", "family": "geoservices", "title": "GeocodeServer reverseGeocode",
       "capabilityKeys": ["serve.geoservices-geocodeserver", "geocoding.reverse"], "manifestIds": [],
       "example": "/arcgis/rest/services/World/GeocodeServer/reverseGeocode?location=-156.47,20.89&f=json",
-      "clients": ["desktop-gis", "esri-leaflet"],
+      "clients": ["desktop-gis", "leaflet-geoservices"],
       "usedBy": { "label": "Geocoding sample", "href": "sample-geocoding.html" },
       "expectation": "live",
       "probe": { "kind": "json", "expect": { "objectAt": "address" } }
@@ -283,7 +283,7 @@
       "id": "odata", "family": "catalog-data", "title": "OData v4",
       "capabilityKeys": ["serve.odata"], "manifestIds": [],
       "example": "/odata/Layers",
-      "clients": ["Excel", "Power BI"],
+      "clients": ["spreadsheets", "BI tools"],
       "usedBy": { "label": "Inspect and edit", "href": "demo-editing.html" },
       "expectation": "live",
       "probe": { "kind": "json", "expect": { "arrayAt": "value" } }

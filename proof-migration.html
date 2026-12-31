@@ -50,7 +50,7 @@
       </ol>
 
       <h2>Step 1 — Inventory the existing footprint</h2>
-      <p><a href="https://github.com/honua-io/honua-esri-assess" target="_blank" rel="noopener noreferrer"><code>honua-io/honua-esri-assess</code></a> is Apache-2.0 footprint-assessment tooling, kept open so evaluators can audit the code before running it against their own ArcGIS Online, ArcGIS Server, or FileGDB inventories. It produces a versioned <code>EsriFootprint.json</code> artifact.</p>
+      <p><a href="https://github.com/honua-io/honua-migrate" target="_blank" rel="noopener noreferrer"><code>honua-io/honua-migrate</code></a> includes Apache-2.0 footprint-assessment tooling, kept open so evaluators can audit the code before running it against their own hosted portal, GIS server, or FileGDB inventories. It produces a versioned <code>AssessmentFootprint.json</code> artifact.</p>
       <p><strong>Scanner boundary:</strong> network inventory uses <strong><code>GET</code>-only</strong> requests, while local FileGDB scans read metadata from the specified files. The tool does not modify a source, mint credentials, contact a database server, or send network telemetry by default. It accepts credentials only through <code>--token-env VAR</code>; logs record the environment-variable name, not its value.</p>
       <p>Supported sources:</p>
       <div class="h-table-wrap" tabindex="0" role="region" aria-label="Scrollable data table">
@@ -60,30 +60,30 @@
             <tr><th scope="col">Source</th><th scope="col">CLI surface</th><th scope="col">Notes</th></tr>
           </thead>
           <tbody>
-            <tr><td>ArcGIS Online</td><td><code>scan agol --target &lt;…/sharing/rest&gt;</code></td><td>Portal Sharing REST API, read-only</td></tr>
-            <tr><td>ArcGIS Server</td><td><code>scan server --target &lt;…/arcgis/rest&gt;</code></td><td>ArcGIS Server REST service metadata, read-only</td></tr>
+            <tr><td>Hosted GIS portal</td><td><code>scan agol --target &lt;…/sharing/rest&gt;</code></td><td>Portal Sharing REST API, read-only</td></tr>
+            <tr><td>GIS server</td><td><code>scan server --target &lt;…/rest&gt;</code></td><td>GeoServices REST service metadata, read-only</td></tr>
             <tr><td>FileGDB (descriptor)</td><td><code>scan filegdb --target &lt;path&gt;</code></td><td>Reads a local <code>_inventory.json</code> descriptor; no network</td></tr>
             <tr><td>FileGDB (workspace)</td><td><code>scan filegdb-workspace --target &lt;path.gdb&gt;</code></td><td>Read-only <code>pyogrio</code>/GDAL metadata on a local <code>.gdb</code></td></tr>
-            <tr><td>RBAC / access</td><td><code>scan rbac --target &lt;portal-or-server-admin-url&gt;</code></td><td>Read-only identity/RBAC posture into <code>EsriAccessFootprint.json</code></td></tr>
+            <tr><td>RBAC / access</td><td><code>scan rbac --target &lt;portal-or-server-admin-url&gt;</code></td><td>Read-only identity/RBAC posture into <code>AssessmentAccessFootprint.json</code></td></tr>
           </tbody>
         </table>
       </div>
-      <p><strong>Install status:</strong> no PyPI package is published yet; <a href="https://github.com/honua-io/honua-migrate/issues/81" target="_blank" rel="noopener noreferrer">issue #81 ↗</a> tracks registry publication. Until then, install the verified 0.7.1 source revision by immutable commit:</p>
-<pre tabindex="0"><code>pipx install 'honua-esri-assess[filegdb] @ git+https://github.com/honua-io/honua-esri-assess.git@c4dccd9db14836e3227143e6944baef6b1369534'
-export AGOL_TOKEN="..."
-honua-esri-assess scan agol \
-  --target https://yourorg.maps.arcgis.com/sharing/rest \
-  --token-env AGOL_TOKEN \
-  --output EsriFootprint.json --validate
-honua-esri-assess report --input EsriFootprint.json --output readiness-report.md</code></pre>
+      <p><strong>Install:</strong> the assessment commands ship in the <code>honua-migrate</code> package on PyPI and run as <code>honua-migrate assess</code>:</p>
+<pre tabindex="0"><code>pipx install 'honua-migrate[filegdb]'
+export PORTAL_TOKEN="..."
+honua-migrate assess scan agol \
+  --target https://portal.example.com/sharing/rest \
+  --token-env PORTAL_TOKEN \
+  --output AssessmentFootprint.json --validate
+honua-migrate assess report --input AssessmentFootprint.json --output readiness-report.md</code></pre>
       <p>The <code>filegdb</code> extra installs <code>pyogrio</code> for workspace scans; it is not required for REST or descriptor-only inventory.</p>
-      <p>The repository publishes the <code>EsriFootprint.json</code> v0.1 schema, an example artifact, an example readiness report, and the handoff contract between this open assessment tool and Honua's commercial migration service. The v0.x schema may change; stability begins with v1.0.</p>
+      <p>The repository publishes the <code>AssessmentFootprint.json</code> v0.2 schema, an example artifact, an example readiness report, and the handoff contract between this open assessment tool and Honua's commercial migration service. The v0.x schema may change; stability begins with v1.0.</p>
 
       <h2>Step 2 — Validate the workflows that must keep working</h2>
       <p>After the data lands in Honua, use the <a href="proof-compatibility.html">Compatibility Matrix</a> to map each required operation and parameter to public evidence. Then run the actual desktop GIS, Python scripting, SDK, and raw GeoServices workflows in the migration scope against the exact Honua revision or pilot build you are evaluating.</p>
       <p>The site demos illustrate selected paths; they are not a substitute for testing the customer's versions, authentication flow, extensions, and operation inventory.</p>
       <ul>
-        <li>esri-leaflet / GeoServices demo: <a href="demo-leaflet-geoservices.html">honua.io/demo-leaflet-geoservices.html</a></li>
+        <li>Leaflet over GeoServices REST demo: <a href="demo-leaflet-geoservices.html">honua.io/demo-leaflet-geoservices.html</a></li>
         <li>Two-protocol (same data via GeoServices REST and OGC) demo: <a href="demo-two-protocols.html">honua.io/demo-two-protocols.html</a></li>
         <li>Editing round-trip demo: <a href="demo-editing.html">honua.io/demo-editing.html</a></li>
       </ul>
@@ -108,7 +108,7 @@ honua-esri-assess report --input EsriFootprint.json --output readiness-report.md
       <div class="h-callout"><strong>No public customer case study.</strong><p>Honua has not yet published a customer migration with a measured scope, timeline, and outcome.</p></div></article></div>
 </main>
 
-    <footer class="h-footer"><div class="h-footer-top"><a class="h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><p>Spatial systems, reimagined.</p><a href="mailto:info@honua.io">info@honua.io ↗</a></div><div class="h-footer-links"><a href="capabilities.html">Capabilities &amp; evidence</a><a href="security.html">Security</a><a href="trust.html">Trust</a><a href="https://github.com/honua-io/honua-server/releases">Releases</a><a href="https://github.com/honua-io/honua-server/discussions">Community</a><a href="privacy.html">Privacy &amp; cookies</a><a href="terms.html">Terms</a><button data-cookie-reset="" type="button">Cookie settings</button></div><div class="h-footer-bottom"><p>Server: Fair Core License (FCL-1.0-ALv2). Other platform components: Apache 2.0.<br/>Mobile SDK and Collect are experimental.</p><p>Esri, ArcGIS, and the Esri product names used here are trademarks, registered trademarks, or service marks of Esri in the United States and other countries. They identify the products Honua is compatible with; Honua is not affiliated with, sponsored by, or endorsed by Esri.</p></div></footer>
+    <footer class="h-footer"><div class="h-footer-top"><a class="h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><p>Spatial systems, reimagined.</p><a href="mailto:info@honua.io">info@honua.io ↗</a></div><div class="h-footer-links"><a href="capabilities.html">Capabilities &amp; evidence</a><a href="security.html">Security</a><a href="trust.html">Trust</a><a href="https://github.com/honua-io/honua-server/releases">Releases</a><a href="https://github.com/honua-io/honua-server/discussions">Community</a><a href="privacy.html">Privacy &amp; cookies</a><a href="terms.html">Terms</a><button data-cookie-reset="" type="button">Cookie settings</button></div><div class="h-footer-bottom"><p>Server: Fair Core License (FCL-1.0-ALv2). Other platform components: Apache 2.0.<br/>Mobile SDK and Collect are experimental.</p></div></footer>
     <script defer src="assets/nav.js"></script>
   </body>
 </html>

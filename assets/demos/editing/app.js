@@ -3,7 +3,7 @@
  *
  * The story: full feature editing ships on the OPEN protocols — this page's
  * Save button is a plain OData PATCH and "Add inspection" is a plain POST,
- * with the literal request shown in the code strip every time. The Esri
+ * with the literal request shown in the code strip every time. The GeoServices REST
  * FeatureServer applyEdits surface (Pro) exists on the same server and is
  * deliberately NOT used here.
  *

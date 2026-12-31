@@ -191,10 +191,10 @@ try {
   await search('');
   await sectionCapture('group-bring-data','existing-table-publishing-desktop');
   await load('architecture.html#migration');
-  assert.equal(await evaluate('document.getElementById("esri").hidden'),false);
-  assert.equal(await evaluate('document.getElementById("architecture-tab-esri").textContent.trim()'),'Migration');
-  assert.equal(await evaluate('document.querySelectorAll("#esri [data-migration-track]").length'),3);
-  await sectionCapture('esri','migration-app-code-desktop');
+  assert.equal(await evaluate('document.getElementById("migration").hidden'),false);
+  assert.equal(await evaluate('document.getElementById("architecture-tab-migration").textContent.trim()'),'Migration');
+  assert.equal(await evaluate('document.querySelectorAll("#migration [data-migration-track]").length'),3);
+  await sectionCapture('migration','migration-app-code-desktop');
   await evaluate('document.getElementById("migration-step-tab-import").click()');
   assert.equal(await evaluate('document.getElementById("migration-step-import").hidden'),false);
   assert.ok((await evaluate('document.getElementById("migration-step-import").textContent')).includes('JavaScript/TypeScript'));
@@ -202,12 +202,12 @@ try {
   assert.equal(await evaluate('document.getElementById("migration-step-validate").hidden'),false);
   assert.equal(await evaluate('document.activeElement.id'),'migration-step-tab-validate');
   for (const width of [1024,768,390,320]) {
-    await load('architecture.html#esri',width,1600);
+    await load('architecture.html#migration',width,1600);
     assert.equal(await evaluate('document.documentElement.scrollWidth>innerWidth+1'),false);
-    assert.equal(await evaluate('document.getElementById("esri").hidden'),false);
+    assert.equal(await evaluate('document.getElementById("migration").hidden'),false);
   }
-  await load('architecture.html#esri',390,1600);
-  await sectionCapture('esri','migration-app-code-mobile');
+  await load('architecture.html#migration',390,1600);
+  await sectionCapture('migration','migration-app-code-mobile');
   await load('capabilities.html',390,1600);
   await sectionCapture('group-bring-data','existing-table-publishing-mobile');
 

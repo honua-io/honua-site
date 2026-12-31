@@ -1,11 +1,11 @@
 /*
- * honua.io Esri Leaflet demo — /demo-leaflet-geoservices.html
+ * honua.io Leaflet GeoServices REST demo — /demo-leaflet-geoservices.html
  *
  * The interoperability proof for web developers: the map stack on this page
- * is UNMODIFIED Leaflet + Esri Leaflet (vendored verbatim — see
+ * is UNMODIFIED Leaflet + its GeoServices REST plugin (vendored verbatim — see
  * assets/vendor/README.md), not Honua's SDK. Every layer and query goes
  * through Honua Server's GeoServices REST surface exactly as it would
- * against ArcGIS:
+ * against any GeoServices REST server:
  *
  *   - L.esri.featureLayer(...)  → FeatureServer query (GeoJSON out)
  *   - L.esri.query(...)         → FeatureServer spatial query on click
@@ -19,7 +19,7 @@
  *                                 surface, and CloudFront caches the tiles for
  *                                 24 h. The static PMTiles lanes star on the
  *                                 other demos. NOTE: consumed via plain
- *                                 L.tileLayer on the Esri-shaped template
+ *                                 L.tileLayer on the GeoServices tile template
  *                                 rather than L.esri.tiledMapLayer. The
  *                                 metadata fetch is fast since
  *                                 honua-server#1643, but tiledMapLayer still
@@ -34,7 +34,7 @@
  * the canonical assets/demo/layers.json contract (read-only, the same
  * precedent as the other demo pages). Scenes pattern per demo.html.
  *
- * esri-leaflet's edit methods call FeatureServer applyEdits. Honua 2026.1
+ * The plugin's edit methods call FeatureServer applyEdits. Honua 2026.1
  * ships with licensing Disabled and all catalog entitlements active;
  * authentication, authorization and capability maturity still apply.
  * This demo only reads data.
@@ -234,7 +234,7 @@
     return ctx.base + def.service.path.replace(/\/FeatureServer(?:\/\d+)?$/, "/MapServer");
   }
 
-  // esri-leaflet's dynamicMapLayer asks export for f=json and then loads the
+  // The plugin's dynamicMapLayer asks export for f=json and then loads the
   // returned href, so probe exactly that. GeoServices errors arrive as HTTP 200
   // with an {error} body, so both have to be clean.
   function probeExport(url) {
@@ -316,18 +316,18 @@
       id: "features",
       name: "Feature layers",
       caption:
-        "L.esri.featureLayer — zoning polygons styled by district family and GNIS place names with popups, both streaming from Honua's FeatureServer as if it were ArcGIS. Click any feature.",
+        "Feature layers: zoning polygons styled by district family and GNIS place names with popups, both streaming from Honua's FeatureServer. Click any feature.",
       view: { center: [20.885, -156.498], zoom: 14 },
       requires: ["zoning", "place-names"],
       legend: true,
       capabilities: [
-        { label: "GeoServices FeatureServer — query, metadata, pagination (esri-leaflet featureLayer)", edition: "Community" },
+        { label: "GeoServices FeatureServer — query, metadata, pagination (featureLayer)", edition: "Community" },
         { label: "GeoJSON output from GeoServices REST query (f=geojson)", edition: "Community" },
       ],
       code: function () {
         var zoning = findLayerDef(ctx.shared, "zoning");
         return [
-          "// unmodified esri-leaflet — only the URL points at Honua:",
+          "// stock plugin, only the URL points at Honua:",
           "const zoning = L.esri.featureLayer({",
           '  url: "' + serviceUrl(zoning) + '",',
           "  style: (f) => ({ color: familyColor(f.properties." + ZONING_ATTRIBUTE + "), weight: 1, fillOpacity: 0.45 }),",
@@ -399,17 +399,17 @@
       id: "query",
       name: "Click to query",
       caption:
-        "L.esri.query — click anywhere and the page runs a point-intersects query against the parcels FeatureServer, the exact call an ArcGIS app would make. The literal request appears below.",
+        "Click anywhere and the page runs a point-intersects query against the parcels FeatureServer, the same call any GeoServices REST client would make. The literal request appears below.",
       view: { center: [20.79, -156.46], zoom: 15 },
       requires: ["parcels"],
       capabilities: [
         { label: "GeoServices FeatureServer — spatial query (geometry intersects)", edition: "Community" },
-        { label: "FeatureServer editing (applyEdits) — what esri-leaflet's edit methods would call. This demo only reads data. Honua 2026.1 has all catalog entitlements active; authorization still applies", edition: "Enabled" },
+        { label: "FeatureServer editing (applyEdits) — what the plugin's edit methods would call. This demo only reads data. Honua 2026.1 has all catalog entitlements active; authorization still applies", edition: "Enabled" },
       ],
       code: function () {
         var parcels = findLayerDef(ctx.shared, "parcels");
         return [
-          "// the same query an ArcGIS app would issue — click the map:",
+          "// the query any GeoServices REST client would issue. Click the map:",
           'L.esri.query({ url: "' + serviceUrl(parcels) + '" })',
           "  .intersects(e.latlng)",
           "  .run((err, fc) => showPopup(fc.features[0]));",
@@ -449,13 +449,13 @@
                 .setContent(
                   '<strong class="el-popup-kicker">Parcel (TMK)</strong>' +
                     rows +
-                    '<span class="el-popup-sub">L.esri.query().intersects() · ' +
+                    '<span class="el-popup-sub">query().intersects() · ' +
                     ms +
                     " ms</span>"
                 )
                 .openOn(ctx.map);
 
-              codeStrip.set("// esri-leaflet — the query that just ran", [
+              codeStrip.set("// the query that just ran", [
                 'L.esri.query({ url: "' + serviceUrl(parcelsDef) + '" })',
                 "  .intersects(L.latLng(" + event.latlng.lat.toFixed(5) + ", " + event.latlng.lng.toFixed(5) + "))",
                 "  .run(callback); // → " + featureCollection.features.length + " feature(s) in " + ms + " ms",
@@ -480,7 +480,7 @@
       code: function () {
         var imagery = findBaseDef(ctx.shared, "imagery");
         return [
-          "// Esri-shaped tile endpoints — tiledMapLayer just works:",
+          "// GeoServices tile endpoints work with tiledMapLayer:",
           "const naip = L.esri.tiledMapLayer({",
           '  url: "' + ctx.base + (imagery ? imagery.service.path : "") + '",',
           "}).addTo(map);",
@@ -531,7 +531,7 @@
     el("el-scene-pending").hidden = !pending;
 
     renderCapabilities(scene);
-    codeStrip.set("// esri-leaflet — “" + scene.name + "”", scene.code());
+    codeStrip.set("// “" + scene.name + "”", scene.code());
     setActiveChip(scene.id);
     if (!pending) scene.enter();
   }
@@ -633,19 +633,19 @@
             ctx.available[key] = results[i];
           });
 
-          // Bases — server-rendered rasters on the Esri-shaped ImageServer
+          // Bases — server-rendered rasters on the GeoServices ImageServer
           // tile route ({z}/{y}/{x}); CloudFront caches them for 24 h.
           var bases = {};
           var dark = window.L.layerGroup(); // empty group — the dark shell background shows through
           bases["Dark"] = dark;
-          function esriTileLayer(template, attribution) {
-            // Esri-shaped tile endpoint ({Service}/tile/{z}/{y}/{x}) via plain
+          function geoServicesTileLayer(template, attribution) {
+            // GeoServices tile endpoint ({Service}/tile/{z}/{y}/{x}) via plain
             // L.tileLayer — same URLs L.esri.tiledMapLayer would request.
             // The tiledMapLayer flip was attempted 2026-06-12 after
             // honua-server#1643 made ImageServer f=json fast, but it is still
             // blocked by the metadata CONTRACT: Honua reports
             // singleFusedMapCache=false with no tileInfo block, and
-            // esri-leaflet's TiledMapLayer throws reading
+            // The plugin's TiledMapLayer throws reading
             // metadata.tileInfo.lods (verified headless). Flip back once the
             // server advertises a tiled cache (tileInfo +
             // singleFusedMapCache) in ImageServer metadata.
@@ -655,7 +655,7 @@
             });
           }
           if (ctx.available.hillshade) {
-            ctx.layers.hillshade = esriTileLayer(
+            ctx.layers.hillshade = geoServicesTileLayer(
               terrainBase.hillshade.service.tileTemplate,
               "USGS 3DEP · rendered by Honua Server"
             );
@@ -665,7 +665,7 @@
             dark.addTo(map);
           }
           if (ctx.available.imagery) {
-            ctx.layers.imagery = esriTileLayer(
+            ctx.layers.imagery = geoServicesTileLayer(
               imageryBase.service.tileTemplate,
               "USDA NAIP · rendered by Honua Server"
             );
@@ -688,7 +688,7 @@
           } else {
             setStatus(
               "live",
-              "demo.honua.io · GeoServices REST · " + live + " of " + keys.length + " services live · client: esri-leaflet 3.0.19"
+              "demo.honua.io · GeoServices REST · " + live + " of " + keys.length + " services live · client: Leaflet GeoServices REST plugin 3.0.19"
             );
           }
         });

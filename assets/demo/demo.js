@@ -604,7 +604,7 @@
       if (def.pmtiles && def.pmtiles.proxyUrl && ensurePMTilesProtocol()) {
         // Static terrarium-encoded DEM tiles (PMTiles). NOTE: encodings
         // differ by source — the archive is terrarium, the dynamic /terrain
-        // fallback route is Mapbox Terrain-RGB.
+        // fallback route is Terrain-RGB.
         map.addSource(sourceId, {
           type: "raster-dem",
           url: "pmtiles://" + def.pmtiles.proxyUrl,

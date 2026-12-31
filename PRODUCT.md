@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Primary (confirmed): the GIS or IT lead who owns an ArcGIS Enterprise estate (or a GeoServer/PostGIS stack) and feels its licence cost and operations burden. They arrive evaluating whether Honua can replace pieces of that estate without breaking the desktop, field, QGIS and web mapping clients their organisation already runs. Their job on the site: decide whether Honua is credible enough to pilot beside what they run today, then start a conversation or a migration pilot.
+Primary (confirmed): the GIS or IT lead who owns a commercial enterprise GIS estate (or a GeoServer/PostGIS stack) and feels its licence cost and operations burden. They arrive evaluating whether Honua can replace pieces of that estate without breaking the desktop, field, QGIS and web mapping clients their organisation already runs. Their job on the site: decide whether Honua is credible enough to pilot beside what they run today, then start a conversation or a migration pilot.
 
 Secondary (confirmed): platform and application developers building spatial apps who want a self-hosted server with open protocols, SDKs, samples and AI tooling. Their job: install it, try it live, read the API and sample code, and judge compatibility.
 
@@ -22,7 +22,7 @@ The site exists to turn an evaluator into a qualified conversation (the contact 
 
 ## Positioning
 
-One server exposes the protocols every existing client already speaks: GeoServices REST (FeatureServer, MapServer, ImageServer, VectorTileServer, GeocodeServer), OGC API and WMS/WFS/WMTS/WCS, OData, STAC, vector and raster tiles, gRPC, and MCP, so ArcGIS and open-source clients keep working while the server underneath changes. It runs in the customer's own cloud or on-premises, with the customer's own models: AI acts only through explicit tools, permissions and approval policies, and never edits source feature data directly. Serving, coordination and batch geoprocessing scale independently instead of one server sized for peak. Migration from ArcGIS and GeoServer is automated for supported workflows. Licensing is Fair Source (FCL-1.0-ALv2) for Honua Server, Apache 2.0 for the rest (including Honua Collect). The claim a neighbour cannot copy: compatibility with the Esri client estate plus open protocols plus customer-controlled AI, in one self-hosted image.
+One server exposes the protocols every existing client already speaks: GeoServices REST (FeatureServer, MapServer, ImageServer, VectorTileServer, GeocodeServer), OGC API and WMS/WFS/WMTS/WCS, OData, STAC, vector and raster tiles, gRPC, and MCP, so existing commercial and open-source clients keep working while the server underneath changes. It runs in the customer's own cloud or on-premises, with the customer's own models: AI acts only through explicit tools, permissions and approval policies, and never edits source feature data directly. Serving, coordination and batch geoprocessing scale independently instead of one server sized for peak. Migration from commercial GIS servers and GeoServer is automated for supported workflows. Licensing is Fair Source (FCL-1.0-ALv2) for Honua Server, Apache 2.0 for the rest (including Honua Collect). The claim a neighbour cannot copy: compatibility with the GeoServices REST client estate plus open protocols plus customer-controlled AI, in one self-hosted image.
 
 **Operational SDI vs. static publishing SDI:** Static publishing stacks put read-only cloud-native files (GeoParquet, PMTiles, COG, STAC) in object storage or query them from an analytics warehouse—fast for immutable archives, but unable to run live transactional edits, desktop GIS write workflows, asynchronous geoprocessing, or application-level access controls. Honua is a self-hosted operational SDI that keeps PostGIS as the live system of record across GeoServices REST, OGC API Features, WFS 2.0, OData v4, STAC, and GPServer while serving vector tiles (MVT/PMTiles), STAC API, and HTTP-range COGs today—with self-describing Cloud-Native Exports behind a CDN (`#8260`–`#8265`), scheduled automatic refresh (`#8271`), and bucket-layout STAC catalogs (`#4718`) explicitly tracked on the roadmap.
 
@@ -32,7 +32,7 @@ One server exposes the protocols every existing client already speaks: GeoServic
 
 Evaluators read the homepage, then move to `replaces.html` (what Honua replaces, row by row, with release maturity), `architecture.html` (platform, deployment topology, safe operations), `editions.html` (Community / Pro / Enterprise from the committed capability registry), `demos.html` and live demos on demo.honua.io against one Maui dataset, `samples.honua.io`, `docs.honua.io`, GitHub, and `install-with-agent.html`. Capability claims resolve to `capabilities.html` and per-capability `evidence-*.html` pages generated from `data/capabilities.v1.json`. A dated GeoServer benchmark lives on `proof-benchmarks.html`. Trust, security, privacy and terms pages carry legal and security posture.
 
-Typical usage scene: a desk evaluation on a laptop or external monitor during work hours, often with ArcGIS Enterprise admin consoles and procurement documents open beside it. Mobile visits come from shared links.
+Typical usage scene: a desk evaluation on a laptop or external monitor during work hours, often with their current GIS admin consoles and procurement documents open beside it. Mobile visits come from shared links.
 
 ## Capabilities and Constraints
 
@@ -42,7 +42,7 @@ Typical usage scene: a desk evaluation on a laptop or external monitor during wo
 - `scripts/prepare-marketing-pages.mjs` rewrites metadata, font preloads, JSON-LD, CSP hash and skip-link on the marketing routes; CI runs it with `--check`.
 - Lead-capture contract on the homepage: the FormSubmit form, hidden `lead_*` attribution inputs, honeypot, privacy text, and `data-analytics-event="cta_click"` plus label and destination on buyer-path CTAs. `validate-lead-capture.sh` enforces it exactly. `analytics.js` must never read name, email, company or message.
 - Truth gates: `validate-site-claims.mjs`, operator-claims and capability-link validators. Preview and Experimental labels stay visible at the claim. No GA purchasing claims for Preview capabilities; no final usage rates or capacity bands; no hosted Studio demonstration exists.
-- Esri trademark notice must remain on every page that names Esri products; Honua is independent of Esri.
+- No page names another commercial GIS vendor or its products. Say what kind of product it is, and call the protocol GeoServices REST. GeoServer and other open-source projects may be named. `scripts/vendor-names.test.mjs` enforces this.
 - Default branch is `trunk`; deploys on push to trunk via GitHub Pages. Redesign work happens on `site/redesign-impeccable` in a worktree.
 - Open decision: the redesign establishes its world on `index.html` first, then rolls it through `remodel.css` so other marketing pages inherit. Legacy `styles.css` pages are out of scope for this pass.
 
@@ -51,11 +51,11 @@ Typical usage scene: a desk evaluation on a laptop or external monitor during wo
 - Name: Honua. Wordmark set lowercase "honua" beside `assets/honua-logo.svg` (also `.png`); favicon and OG image exist.
 - Binding visual constraint (confirmed by the owner): the dark teal "ocean" palette. Ground `#08131a`, surfaces `#0e1e27` / `#162a34` / `#1f3a47`, lines `#22343f`, text `#e6efee`, muted `#8ea7a6`, teal `#3aa088` / `#5fc4a6`, blue `#5fa1cc` / `#85c9f4` / `#3a7aa0`, amber `#d9824a` / `#f2aa78`, cream `#e9efed`, danger `#f29c95`. Recorded in `assets/theme.css`. Typography is open; the current Geist / Geist Mono are not binding.
 - Voice: plain, specific, non-hyped; claims are scoped and labelled; "AI-first, customer-controlled"; "Your infrastructure. Your data. Your AI." Tagline in use: "Spatial systems, reimagined."
-- Legal: Fair Source and Apache 2.0 split stated in the footer; Mobile SDK and Collect are experimental; Esri disclaimer.
+- Legal: Fair Source and Apache 2.0 split stated in the footer; Mobile SDK and Collect are experimental.
 
 ## Evidence on Hand
 
-- Live demos on demo.honua.io (Maui 3D, one layer five protocols, web map app, spatial analytics, editing, Esri Leaflet unmodified) and a samples gallery; `assets/demos/` and `assets/sdk-samples/` hold published samples; `assets/maui-zoning-live-render.png` is a real render.
+- Live demos on demo.honua.io (Maui 3D, one layer five protocols, web map app, spatial analytics, editing, stock Leaflet over GeoServices REST) and a samples gallery; `assets/demos/` and `assets/sdk-samples/` hold published samples; `assets/maui-zoning-live-render.png` is a real render.
 - Capability registry `data/capabilities.v1.json` with per-capability evidence pages; SDK availability matrix `data/sdk-availability.v1.json`; `replaces.html` product-by-product replacement table with maturity.
 - Dated GeoServer benchmark on `proof-benchmarks.html`.
 - Engineering blog articles: platform vision, AI mapmaking, geoprocessing, safe operations.

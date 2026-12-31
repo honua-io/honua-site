@@ -33,7 +33,7 @@ const REPOS = [
   { name: 'honua-mobile',      cat: 'SDK',           accent: C.blue,  desc: '.NET MAUI mobile SDK & offline GeoPackage foundation' },
   { name: 'honua-collect',     cat: 'FIELD APP',     accent: '#8CC56A', desc: 'Offline-first mobile field data collection' },
   { name: 'honua-qgis-plugin', cat: 'TOOL',          accent: C.amber, desc: 'Local-first AI assistant plugin for QGIS' },
-  { name: 'honua-esri-assess', cat: 'TOOL',          accent: C.amber, desc: 'Esri footprint assessment CLI for migration discovery' },
+  { name: 'honua-migrate',     cat: 'TOOL',          accent: C.amber, desc: 'Read-only GIS estate assessment and migration CLI' },
   { name: 'geospatial-grpc',   cat: 'OPEN STANDARD', accent: C.cream, desc: 'Open gRPC protocol standard for geospatial data' },
   { name: 'geospatial-mcp',    cat: 'OPEN STANDARD', accent: C.cream, desc: 'Open geospatial MCP standard for AI workflows' },
   { name: 'geobench',          cat: 'BENCHMARKS',    accent: C.amber, desc: 'Vendor-neutral benchmarks for geospatial servers' },

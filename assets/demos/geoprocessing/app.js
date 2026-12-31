@@ -624,7 +624,7 @@
       .catch(function () { return null; });
   }
 
-  // GeometryServer uses the Esri-defined JSON ring format; convert its buffer output to GeoJSON.
+  // GeometryServer uses the GeoServices JSON ring format; convert its buffer output to GeoJSON.
   function geoServicesPolygonsToGeoJson(body) {
     var geoms = (body && body.geometries) || [];
     return {

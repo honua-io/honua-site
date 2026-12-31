@@ -36,7 +36,7 @@
     <main id="main-content" tabindex="-1">
       <header class="h-wrap hub-doc-hero"><h1>Connect the tools you already use in five minutes.</h1><p class="h-lede">A live Honua demo server runs at <code>demo.honua.io</code>, seeded with public Maui datasets (zoning, buildings, roads, flood hazard, hillshade). Every endpoint below answers anonymously — paste a URL into your desktop client and you are looking at Honua-served layers before your coffee cools.</p></header>
       <div class="h-wrap"><article class="hub-doc">
-      <p>Jump to your tool: <a href="#qgis">QGIS</a> · <a href="#desktop-gis">other desktop GIS</a> · <a href="#odata">Excel and Power BI</a> · <a href="#agents">AI agents</a> · <a href="#apps">your own applications</a>. For every protocol the demo enables, with a live status check, see <a href="endpoints.html">all demo endpoints</a>.</p>
+      <p>Jump to your tool: <a href="#qgis">QGIS</a> · <a href="#desktop-gis">other desktop GIS</a> · <a href="#odata">spreadsheets and BI tools</a> · <a href="#agents">AI agents</a> · <a href="#apps">your own applications</a>. For every protocol the demo enables, with a live status check, see <a href="endpoints.html">all demo endpoints</a>.</p>
       <p class="doc-note">The demo server is a shared evaluation instance with no uptime commitment. It doesn't replace checking your own workflows, operation by operation, against the <a href="proof-compatibility.html">compatibility matrix</a>. Client behaviour differs by version, so record what you test.</p>
       <p>These protocols are exercised, not just published. Recorded CI interop lanes run a desktop QGIS lane against WMS, WMTS, WFS, and OGC API Features, and a GeoServices REST client lane against FeatureServer and MapServer. The dated lane records live on each capability's evidence page — for example <a href="evidence-serve-wms.html">WMS</a> and <a href="evidence-serve-geoservices-featureserver.html">FeatureServer</a>.</p>
 
@@ -81,7 +81,7 @@
         <li><strong>WMS / WMTS:</strong> in the Browser panel, right-click <em>WMS/WMTS → New Connection…</em>, paste the WMS or WMTS URL above, then expand the connection and drag a layer (for example <em>maui-zoning</em>) onto the map.</li>
         <li><strong>WFS / OGC API Features:</strong> right-click <em>WFS / OGC API Features → New Connection…</em> and paste either the WFS GetCapabilities URL or the OGC API Features URL — QGIS handles both through the same connection type. Feature layers load with attributes you can identify, filter, and export.</li>
         <li><strong>Vector tiles:</strong> right-click <em>Vector Tiles → New Generic Connection…</em>, paste the vector tile URL above as the URL template (keep the <code>{z}</code>, <code>{y}</code> and <code>{x}</code> placeholders exactly as written: OGC API Tiles puts the row before the column), set min zoom 0 and max zoom 18, and optionally set the style URL to <code>https://demo.honua.io/api/styles/2.json</code>. Written for QGIS 3.34 LTR or later; generic vector tile connections have been in QGIS since 3.14. The demo has no GeoServices VectorTileServer, so use this connection for vector tiles.</li>
-        <li><strong>GeoServices REST:</strong> right-click <em>ArcGIS REST Servers → New Connection…</em> and paste <code>https://demo.honua.io/rest/services</code> to browse the same datasets through the GeoServices surface.</li>
+        <li><strong>GeoServices REST:</strong> in the Browser panel, add a new GeoServices REST server connection and paste <code>https://demo.honua.io/rest/services</code> to browse the same datasets.</li>
       </ul>
 
       <h2 id="desktop-gis">Other desktop GIS clients</h2>
@@ -90,13 +90,11 @@
         <li><strong>GeoServices REST:</strong> desktop clients that speak GeoServices REST, listed in the <a href="client-compatibility.html">client compatibility table</a>, can add <code>https://demo.honua.io/rest/services/maui-buildings/FeatureServer/0</code> as data to load the buildings layer, with attribute queries served by Honua's GeoServices REST surface.</li>
         <li><strong>Coverage caveat:</strong> desktop clients exercise many operations per workflow; supported operations are tracked per client in the <a href="client-compatibility.html">client compatibility matrix</a>. If an operation misbehaves, that matrix is the first place to check whether it is a known gap.</li>
       </ul>
-      <p class="doc-note">Esri, ArcGIS, and the Esri product names used here are trademarks, registered trademarks, or service marks of Esri in the United States and other countries. They identify the products Honua is compatible with; Honua is not affiliated with, sponsored by, or endorsed by Esri.</p>
 
-      <h2 id="odata">Excel and Power BI</h2>
+      <h2 id="odata">Spreadsheets and BI tools</h2>
       <ul>
-        <li><strong>Excel:</strong> choose Data → Get Data → From Other Sources → From OData Feed, paste <code>https://demo.honua.io/odata/</code>, and pick a table in the Navigator.</li>
-        <li><strong>Power BI Desktop:</strong> choose Get data → OData feed and paste the same URL.</li>
-        <li><strong>What is tested:</strong> the OData v4 endpoint is covered by the server's own tests. Honua has not published a dated Excel or Power BI run yet, so if a table does not load, <a href="index.html#contact">tell us what you saw</a>.</li>
+        <li><strong>Connect:</strong> open your tool's OData feed option, paste <code>https://demo.honua.io/odata/</code>, and pick a table.</li>
+        <li><strong>What is tested:</strong> the OData v4 endpoint is covered by the server's own tests. We have not published a dated test run with spreadsheet or BI tools yet, so if a table does not load, <a href="index.html#contact">tell us what you saw</a>.</li>
       </ul>
 
       <h2 id="agents">AI agents</h2>
@@ -110,7 +108,7 @@
       <ul>
         <li><strong>Start from working code:</strong> the <a href="demos.html#code-samples">runnable code samples</a> has browser examples against the demo server.</li>
         <li><strong>SDKs:</strong> there are packages for JavaScript, Python and .NET. The <a href="api-reference.html">API reference</a> has the request and response contracts.</li>
-        <li><strong>Existing ArcGIS JavaScript code:</strong> the <a href="sample-codemod.html">codemod sample</a> shows what the automated rewrite changes and what it flags for review.</li>
+        <li><strong>Existing JavaScript map code:</strong> the <a href="sample-codemod.html">codemod sample</a> shows what the automated rewrite changes and what it flags for review.</li>
       </ul>
 
       <h2 id="verify">Verify what you tested</h2>

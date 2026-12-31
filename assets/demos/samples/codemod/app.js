@@ -1,6 +1,6 @@
 /*
  * Sample: honua-migrate codemod (before/after) — "Migrate web map code".
- * The differentiator: existing ArcGIS Maps SDK for JavaScript widget code
+ * The differentiator: existing JavaScript map widget code
  * (FeatureLayer / Search / map.add) runs against Honua Server with minimal or
  * zero changes via the client-compat shims, and the honua-migrate codemod can
  * rewrite it to native @honua/sdk-js. The before/after code panes are static

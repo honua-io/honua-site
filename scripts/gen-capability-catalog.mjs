@@ -11,12 +11,11 @@
 //   (no args)  rewrite the generated region + evidence-*.html pages in place
 //   --check    exit non-zero if any generated output is out of date (CI)
 
-import { renderHub, renderDetailsPage, modernizeEvidence, publicName } from "./capability-hub-render.mjs";
+import { renderHub, renderDetailsPage, modernizeEvidence, publicName, laneLabel } from "./capability-hub-render.mjs";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { normalizeCapabilityMetadata } from "./capability-page-shell.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { withTrademarkNotice } from "./trademark-notice.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dataPath = join(repoRoot, "data", "capabilities.v1.json");
@@ -59,9 +58,9 @@ function linkLabel(href) {
 
 function normalizeGap(gap) {
   const text = String(gap);
-  if (text.includes("Esri parity: complete")) return null;
-  if (text.includes("Esri parity: partial")) {
-    const surface = text.split(" Esri parity:")[0];
+  if (text.includes("GeoServices parity: complete")) return null;
+  if (text.includes("GeoServices parity: partial")) {
+    const surface = text.split(" GeoServices parity:")[0];
     return `${surface} has documented long-tail exceptions; see the GeoServices operation matrix.`;
   }
   return text;
@@ -363,7 +362,7 @@ function renderEvidencePage(policy, cap) {
   for (const lane of interop) {
     const age = cap.evidence.interopClients.find((c) => typeof c === "object" && c.clientLane === lane.clientLane && (c.protocol ?? "") === (lane.protocol ?? ""))?.freshness?.ageDays ?? lane.ageDays ?? null;
     const state = lane.state === "fresh" ? "Fresh run" : lane.state === "stale" ? `Run on file, past the 14-day freshness window${age == null ? "" : ` · ${age} days old`}` : "No dated run on file";
-    receiptRows.push(`<tr><td>Interop client lane</td><td>${esc([lane.clientLane, lane.protocol].filter(Boolean).join(" · "))}</td><td>${esc(state)}</td><td>${esc(lane.runDate ?? "—")}</td></tr>`);
+    receiptRows.push(`<tr><td>Interop client lane</td><td>${esc([laneLabel(lane.clientLane), lane.protocol].filter(Boolean).join(" · "))}</td><td>${esc(state)}</td><td>${esc(lane.runDate ?? "—")}</td></tr>`);
   }
   for (const bench of join?.benchmarks ?? cap.evidence.benchmarks) {
     const name = typeof bench === "string" ? bench : bench.name ?? "";
@@ -512,7 +511,7 @@ for (const notice of retirementNotices) {
 }
 for (const cap of policy.capabilities) {
   const outPath = join(repoRoot, evidenceFile(cap.key));
-  const rendered = withTrademarkNotice(modernizeEvidence(renderEvidencePage(policy, cap), policy, cap).replace(/^[ \t]+$/gm, ""));
+  const rendered = modernizeEvidence(renderEvidencePage(policy, cap), policy, cap).replace(/^[ \t]+$/gm, "");
   if (check) {
     let existing = "";
     try {

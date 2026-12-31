@@ -136,11 +136,16 @@ export function sceneEvidenceProjection(scene, sceneEvidence) {
   return { scopeNote: scene.scopeNote, evidenceSource: sceneEvidence.matrixUrl };
 }
 
+/** Upstream prefixes the portal entries with a vendor name; the public catalog names the surface only. */
+function publicDisplayName(name) {
+  return name.replace(/^\S+ (?=Portal (?:Sharing|Token)\b)/, "");
+}
+
 function deriveGaps(cap) {
   const gaps = [];
   for (const parity of cap.parity ?? []) {
     if (parity.parity && parity.parity !== "full") {
-      gaps.push(`${parity.displayName ?? parity.serviceId} Esri parity: ${parity.parity} — see the GeoServices parity matrix.`);
+      gaps.push(`${parity.displayName ?? parity.serviceId} GeoServices parity: ${parity.parity} — see the GeoServices parity matrix.`);
     }
   }
   return gaps;
@@ -165,7 +170,7 @@ async function main() {
   // Site-owned wording may be narrower than internal capability descriptions.
   // This changes copy only; status, entitlement and evidence stay source-owned.
   const publicSummaries = {
-    // Summaries that name the protocol family rather than the vendor; upstream descriptions say "Esri GeoServices".
+    // Summaries that name the protocol family or the open format; upstream descriptions name a vendor.
     "editing.featureserver-edits": "Create, update, and delete features through the GeoServices FeatureServer write surface — applyEdits, addFeatures, updateFeatures, deleteFeatures, and calculate.",
     "identity.portal-sharing": "Expose the read-only /sharing/rest Portal facade (info, portals/self, search, content/items) so portal-aware GeoServices clients can discover Honua services.",
     "identity.portal-token": "Expose POST/GET /sharing/rest/generateToken so portal-aware GeoServices clients can authenticate against Honua-secured /rest/services.",
@@ -175,6 +180,7 @@ async function main() {
     "serve.geoservices-imageserver": "Serve raster imagery and coverage metadata through the GeoServices ImageServer surface.",
     "serve.geoservices-mapserver": "Serve map images, identify, and export through the GeoServices MapServer surface.",
     "serve.geoservices-vectortileserver": "Serve vector tile services through the GeoServices VectorTileServer surface.",
+    "serve.vector-tiles": "Serve vector tiles (MVT), TileJSON descriptors, and PMTiles archives.",
     "process.geoprocessing": "Submit and poll geoprocessing tasks through the GeoServices GPServer surface. Print/export-specific tasks are gated by printing.* entitlement keys.",
   };
   let links = {};
@@ -203,7 +209,7 @@ async function main() {
     const slug = cap.key.replace(/\./g, "-");
     return {
       key: cap.key,
-      displayName: cap.displayName,
+      displayName: publicDisplayName(cap.displayName),
       category: cap.category,
       edition: (cap.edition ?? "community").toLowerCase(),
       status,

@@ -291,13 +291,13 @@
       }
     },
     {
-      "id": "migrate-arcgis",
+      "id": "migrate-web-map",
       "contractRef": "site:codemod",
       "legacyId": "codemod",
       "goal": "migrate",
       "kicker": "Migration workflow",
-      "title": "Move an ArcGIS file without rewriting the application",
-      "userProblem": "I need a credible, incremental path away from ArcGIS-specific imports and services.",
+      "title": "Move a map application file without a rewrite",
+      "userProblem": "I need a credible, incremental path away from vendor-specific imports and services.",
       "outcome": "Compare the original file with codemod output, then inspect a migrated layer running against an open Honua endpoint.",
       "href": "sample-codemod.html",
       "duration": "6 min",
@@ -310,7 +310,7 @@
         "runtimeState": "The migrated map reports endpoint failure instead of substituting fabricated results."
       },
       "next": {
-        "label": "See stock Esri Leaflet",
+        "label": "See the stock Leaflet plugin",
         "href": "demo-leaflet-geoservices.html"
       }
     }
@@ -326,7 +326,7 @@
     { "id": "geocoding", "contractRef": "site:geocoding", "journey": "field-operations", "title": "Geocode and suggest places", "blurb": "Run forward, reverse, and typeahead search with a labeled fixture fallback.", "href": "sample-geocoding.html", "execution": { "mode": "demo-live", "fallback": "fixture", "auth": "none" }, "tags": ["geocoding", "search"] },
     { "id": "spatial-analytics", "contractRef": "site:spatial-analytics-flagship", "journey": "spatial-analytics-live", "title": "Run spatial analytics on the server", "blurb": "Cluster, join, buffer, and bin Maui data on the live server and draw the GeoJSON it returns.", "href": "demo-spatial-analytics.html", "execution": { "mode": "demo-live", "fallback": "degraded", "auth": "none" }, "tags": ["clustering", "spatial join", "H3"] },
     { "id": "gp-runner", "contractRef": "site:gp-runner", "journey": "linked-large-data-analysis", "title": "Run a geoprocessing job", "blurb": "Submit, poll, inspect, and cancel an asynchronous process.", "href": "demo-geoprocessing.html", "execution": { "mode": "demo-live", "fallback": "fixture", "auth": "none" }, "tags": ["OGC Processes", "jobs"] },
-    { "id": "esri-leaflet", "contractRef": "site:esri-leaflet", "journey": "migrate-arcgis", "title": "Run stock Esri Leaflet", "blurb": "Use the compatibility station against live Honua-served data.", "href": "demo-leaflet-geoservices.html", "execution": { "mode": "demo-live", "fallback": "degraded", "auth": "none" }, "tags": ["Esri Leaflet", "compatibility"] },
+    { "id": "esri-leaflet", "contractRef": "site:esri-leaflet", "journey": "migrate-web-map", "title": "Run a stock Leaflet plugin", "blurb": "Use the compatibility station against live Honua-served data.", "href": "demo-leaflet-geoservices.html", "execution": { "mode": "demo-live", "fallback": "degraded", "auth": "none" }, "tags": ["Leaflet", "compatibility"] },
     { "id": "standalone-public-map", "contractRef": "site:standalone-public-map", "journey": "connect-existing-gis", "title": "Connect without a Honua server", "blurb": "Inspect the SDK-owned first-map quickstart for a public FeatureServer or OGC API Features service and MapLibre.", "href": "https://github.com/honua-io/honua-sdk-js/tree/4ee1e2fca86d84bbd7c6c566c419aa4efbb1045a/examples/maplibre-quickstart", "execution": { "mode": "public-live", "fallback": "fixture", "auth": "none" }, "tags": ["public data", "standalone", "MapLibre"] }
   ]
 }
