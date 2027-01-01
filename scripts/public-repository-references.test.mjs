@@ -14,6 +14,7 @@ const PUBLIC_REPOSITORIES = new Set([
   'honua-release', 'honua-samples', 'honua-sdk-dotnet', 'honua-sdk-js', 'honua-sdk-python', 'honua-server',
   'honua-site', 'honua-studio',
   'honua-collect', 'honua-esri-assess',
+  'honua-fire', 'honua-nvidia-packs',
 ]);
 
 const PUBLISHED_ROOTS = ['assets', 'data', 'docs', 'excel-addin', 'schemas', 'slices', '.well-known'];

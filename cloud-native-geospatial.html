@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud-native geospatial in Honua</title>
+  <meta name="description" content="Honua serves GeoParquet, PMTiles, cloud-optimized GeoTIFF, Zarr and STAC right next to your PostGIS tables." />
+  <link rel="canonical" href="https://honua.io/cloud-native-geospatial.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cloud-native geospatial in Honua" />
+  <meta property="og:description" content="Honua serves GeoParquet, PMTiles, cloud-optimized GeoTIFF, Zarr and STAC right next to your PostGIS tables." />
+  <meta property="og:url" content="https://honua.io/cloud-native-geospatial.html" />
+  <meta property="og:site_name" content="Honua" />
+  <meta property="og:image" content="https://honua.io/assets/og-image.png" />
+  <meta property="og:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cloud-native geospatial in Honua" />
+  <meta name="twitter:description" content="Honua serves GeoParquet, PMTiles, cloud-optimized GeoTIFF, Zarr and STAC right next to your PostGIS tables." />
+  <meta name="twitter:image" content="https://honua.io/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" />
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/simple.css" />
+  <script defer src="assets/analytics.js"></script>
+  <script defer src="assets/nav.js"></script>
+</head><body class="simple">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/honua-logo.svg" alt="" width="26" height="26"><span>honua</span></a>
+<nav aria-label="Site" id="primary-navigation">
+<a href="platform.html">Platform</a>
+<a href="trust.html">Security</a>
+<a class="hide" href="license.html">Pricing</a>
+<a class="hide" href="https://docs.honua.io/">Docs</a>
+<a class="hide" href="https://github.com/honua-io">GitHub</a>
+<a href="about.html">About</a>
+<a class="btn p" href="index.html#partner">Talk to us</a>
+</nav>
+</div></header>
+<main id="main-content" class="pg" tabindex="-1"><div class="wrap">
+<a class="back" href="index.html">← What Honua is</a>
+<h1>Honua speaks cloud-native geospatial.</h1>
+<p class="lede">More and more geospatial data lives as files in object storage instead of in a database. Honua serves those files right next to your PostGIS tables, so you don't have to load everything into one place first.</p>
+<ul class="pts">
+<li><b>GeoParquet.</b> Import, export and query it. Query results can also come back as GeoArrow.</li>
+<li><b>PMTiles.</b> Serve whole tile archives from object storage through your CDN.</li>
+<li><b>Cloud-optimized GeoTIFF.</b> Serve imagery and elevation that clients read in pieces over HTTP.</li>
+<li><b>Zarr.</b> Register Zarr stores and pull subsets out as coverages. NetCDF, HDF5 and GRIB files can be converted to Zarr.</li>
+<li><b>STAC.</b> Publish a STAC catalog so people and tools can find your imagery and datasets.</li>
+<li><b>FlatGeobuf.</b> Import it and get query results in it.</li>
+<li><b>DuckDB.</b> An optional query engine, included in the full server image.</li>
+</ul>
+<h2>Let storage do the easy work</h2>
+<p>For public data that lots of people read, we suggest keeping it in these formats behind your CDN. Browsers and tools read it straight from storage, and the server only handles the live work: queries, edits and analysis. Our JavaScript SDK can read GeoParquet, PMTiles, cloud-optimized GeoTIFF and Zarr in the browser.</p>
+<div class="deeper"><h2>Go deeper</h2><ul><li><a href="https://docs.honua.io">Data and format docs</a></li><li><a href="https://github.com/honua-io/honua-sdk-js">JavaScript SDK on GitHub</a></li></ul></div>
+<div class="cta-end"><p>Want to see this on your own data? We're looking for design partners.</p><a class="btn p" href="index.html#partner">Become a design partner</a></div>
+</div></main>
+<footer><div class="wrap">
+<span>Honua Geo Inc. · Honua Server: Fair Core License (FCL-1.0-ALv2). SDKs and other components: Apache 2.0.</span>
+<nav><a href="about.html">About</a><a href="trust.html">Security</a><a href="license.html">License and pricing</a><a href="https://docs.honua.io">Docs</a><a href="https://github.com/honua-io">GitHub</a></nav>
+<div class="member"><img src="assets/badges/nvidia-inception-member.svg" alt="NVIDIA Inception Program member badge" height="32" loading="lazy"><p>Honua Geo Inc. is a member of NVIDIA Inception. © 2025 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries. Membership does not mean NVIDIA endorses Honua.</p></div>
+</div></footer>
+</body></html>

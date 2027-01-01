@@ -42,7 +42,7 @@ test('Only explicitly remodeled routes can be normalized', () => {
 test('Pricing transition is noindex and preserves the old comparison fragment', () => {
   const html = pricingRedirect();
   assert.match(html, /noindex,follow/);
-  assert.match(html, /0;url=editions.html/);
+  assert.match(html, /0;url=license.html/);
   assert.match(html, /id="pricing-table"/);
   assert.match(html, /id="main-content"/);
   assert.doesNotMatch(html, /\$\d/);

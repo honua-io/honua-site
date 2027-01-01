@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Honua is fast</title>
+  <meta name="description" content="How Honua stays fast: an open benchmark, a lighter gRPC protocol for agents and slow networks, and less work for the server." />
+  <link rel="canonical" href="https://honua.io/fast.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Honua is fast" />
+  <meta property="og:description" content="How Honua stays fast: an open benchmark, a lighter gRPC protocol for agents and slow networks, and less work for the server." />
+  <meta property="og:url" content="https://honua.io/fast.html" />
+  <meta property="og:site_name" content="Honua" />
+  <meta property="og:image" content="https://honua.io/assets/og-image.png" />
+  <meta property="og:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Honua is fast" />
+  <meta name="twitter:description" content="How Honua stays fast: an open benchmark, a lighter gRPC protocol for agents and slow networks, and less work for the server." />
+  <meta name="twitter:image" content="https://honua.io/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" />
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/simple.css" />
+  <script defer src="assets/analytics.js"></script>
+  <script defer src="assets/nav.js"></script>
+</head><body class="simple">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/honua-logo.svg" alt="" width="26" height="26"><span>honua</span></a>
+<nav aria-label="Site" id="primary-navigation">
+<a href="platform.html">Platform</a>
+<a href="trust.html">Security</a>
+<a class="hide" href="license.html">Pricing</a>
+<a class="hide" href="https://docs.honua.io/">Docs</a>
+<a class="hide" href="https://github.com/honua-io">GitHub</a>
+<a href="about.html">About</a>
+<a class="btn p" href="index.html#partner">Talk to us</a>
+</nav>
+</div></header>
+<main id="main-content" class="pg" tabindex="-1"><div class="wrap">
+<a class="back" href="index.html">← What Honua is</a>
+<h1>Honua is fast.</h1>
+<p class="lede">Fast comes in two parts: a server that answers quickly, and a protocol that sends less over the wire.</p>
+<h2>Measured in the open</h2>
+<p>GeoBench is our open benchmark. It runs the same workloads against Honua and GeoServer, from point searches to maps and imagery, and keeps results apart by protocol and by cache, so a cached tile never gets compared with a fresh query. The harness and its rules for publishing a number are on GitHub. Our first results are under review, and they'll go up here when they're done.</p>
+<h2><a href="https://github.com/honua-io/geospatial-grpc">A protocol that's less chatty</a></h2>
+<p>We publish <a href="https://github.com/honua-io/geospatial-grpc">geospatial-grpc</a>, an open gRPC protocol for geospatial data. Requests are typed, and results stream back as compact binary messages, so a client makes fewer round trips and sends fewer bytes. That matters most when an agent makes hundreds of calls, or when the network is slow or crowded. It works in browsers through gRPC-Web and in mobile apps, and version 1.0 is stable.</p>
+<h2>Less work for the server</h2>
+<p>A CDN in front answers repeat requests for maps and tiles from cache. Cloud-native files like PMTiles and cloud-optimized GeoTIFF can be read straight from storage, so the server only handles the live work. More on the <a href="cloud-native-geospatial.html">cloud-native geospatial page</a>.</p>
+<div class="deeper"><h2>Go deeper</h2><ul><li><a href="https://github.com/honua-io/geobench">GeoBench on GitHub</a></li><li><a href="https://github.com/honua-io/geospatial-grpc">geospatial-grpc on GitHub</a></li></ul></div>
+<div class="cta-end"><p>Want to see this on your own data? We're looking for design partners.</p><a class="btn p" href="index.html#partner">Become a design partner</a></div>
+</div></main>
+<footer><div class="wrap">
+<span>Honua Geo Inc. · Honua Server: Fair Core License (FCL-1.0-ALv2). SDKs and other components: Apache 2.0.</span>
+<nav><a href="about.html">About</a><a href="trust.html">Security</a><a href="license.html">License and pricing</a><a href="https://docs.honua.io">Docs</a><a href="https://github.com/honua-io">GitHub</a></nav>
+<div class="member"><img src="assets/badges/nvidia-inception-member.svg" alt="NVIDIA Inception Program member badge" height="32" loading="lazy"><p>Honua Geo Inc. is a member of NVIDIA Inception. © 2025 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries. Membership does not mean NVIDIA endorses Honua.</p></div>
+</div></footer>
+</body></html>

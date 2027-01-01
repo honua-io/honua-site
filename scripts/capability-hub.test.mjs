@@ -90,7 +90,7 @@ test('Capability metadata normalization remains idempotent', () => {
 });
 
 test('Design partner entry points preserve consent-aware CTA attribution', () => {
-  for(const name of ['index.html','capabilities.html','architecture.html']) {
+  for(const name of ['capabilities.html','architecture.html']) {
     const tags=[...read(name).matchAll(/<a\b[^>]*href="design-partners.html"[^>]*>/g)];
     assert.ok(tags.length>0);
     for(const [tag] of tags) {
