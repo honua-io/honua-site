@@ -6,8 +6,13 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pausedPages } from './paused-pages.mjs';
 
+// The simplified site: one short home page plus a page for each thing Honua is. They share assets/simple.css.
+export const simplePages = [
+  'index.html', 'about.html', 'platform.html', 'fast.html', 'ai-native.html', 'cloud-native.html', 'operations.html',
+  'cloud-native-geospatial.html', 'interoperability.html', 'sdks.html', 'console.html', 'gpu.html', 'trust.html', 'license.html',
+];
 export const marketingPages = [
-  'index.html', 'architecture.html', 'editions.html', 'compare-editions.html', 'blog.html',
+  ...simplePages, 'architecture.html', 'editions.html', 'compare-editions.html', 'blog.html',
   'blog-platform-vision.html', 'blog-ai-mapmaking.html',
   'blog-geoprocessing.html', 'blog-safe-operations.html', 'blog-2026-1-release-candidate.html',
 ];
@@ -41,7 +46,20 @@ export const homeJsonLd = `
 export const homeCspHash = `sha256-${createHash('sha256').update(homeJsonLd).digest('base64')}`;
 const imageAlt = 'Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud.';
 const descriptions = {
-  'index.html': 'Automate migration, create spatial applications with AI, scale compute with demand, and make operations routine and reversible.',
+  'index.html': 'Honua is a modern, AI-native geospatial platform. It is fast, secure, compatible and cloud native, and it runs in your own cloud.',
+  'about.html': 'Honua Geo is a small company on Maui building the GIS server we wish small GIS teams had.',
+  'platform.html': 'One Honua server for editing, field work, raster, geoprocessing, tiles, catalogs and 3D, with SDKs, a console and AI agents around it.',
+  'fast.html': 'How Honua stays fast: an open benchmark, a lighter gRPC protocol for agents and slow networks, and less work for the server.',
+  'ai-native.html': 'Ask your map a question in plain words. Agents query, analyze and operate Honua through open protocols, with guardrails and human approval.',
+  'cloud-native.html': 'Honua keeps your cloud bill small: it scales to zero, scales with demand and is built from managed services in your own account.',
+  'operations.html': 'Honua is easy to operate: agents install and run it, every rollout has a way back, patches ship fast and a person approves every change.',
+  'cloud-native-geospatial.html': 'Honua serves GeoParquet, PMTiles, cloud-optimized GeoTIFF, Zarr and STAC right next to your PostGIS tables.',
+  'interoperability.html': 'GeoServices REST, OGC API, classic OGC services, OData, STAC, tiles, 3D and gRPC, served from PostGIS and other databases.',
+  'sdks.html': 'Build on Honua with JavaScript, Python and .NET SDKs, and skills for coding agents that are checked in CI.',
+  'console.html': 'Look after your Honua server from one web console, and use it to publish open data pages for the public.',
+  'gpu.html': 'Honua runs NVIDIA GeoNeMo and other models as GPU packs on AWS Batch, scaling to zero, with science guardrails.',
+  'trust.html': 'How Honua protects your server and data: signed releases, AI guardrails, NIST AI RMF, post-quantum cryptography and release status.',
+  'license.html': 'Honua Server is fair source and becomes Apache 2.0 after two years. Everything else is Apache 2.0. Pricing is not set yet.',
   'architecture.html': 'See how Honua’s server, SDKs, Console, and AI tools connect data, maps, processing, and safe operations to independently scalable compute.',
   'editions.html': 'Compare Community, Pro, and Enterprise feature highlights and source licenses. Pricing is not set yet.',
   'compare-editions.html': 'Search Honua capabilities by edition and category, with links to documentation, release details, and evidence.',
@@ -82,13 +100,13 @@ export function normalizePage(name, html) {
     '  <link rel="icon" href="assets/favicon-32.png" type="image/png" />',
     '  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />',
     '  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />',
-    '  <link rel="stylesheet" href="assets/remodel.css" />',
+    `  <link rel="stylesheet" href="assets/${simplePages.includes(name) ? 'simple' : 'remodel'}.css" />`,
     ...(name === 'editions.html' ? ['  <link rel="stylesheet" href="assets/editions.css" />'] : []),
     ...(name === 'architecture.html' ? ['  <link rel="stylesheet" href="assets/architecture-explorer.css" />', '  <link rel="stylesheet" href="assets/platform-guide.css" />', '  <script defer src="assets/architecture.js"></script>'] : []),
     ...(name === 'index.html' ? [`  <script type="application/ld+json">${homeJsonLd}</script>`] : []),
     '  <script defer src="assets/analytics.js"></script>',
     '  <script defer src="assets/nav.js"></script>',
-    '  <script defer src="assets/remodel.js"></script>', '</head>',
+    ...(simplePages.includes(name) ? [] : ['  <script defer src="assets/remodel.js"></script>']), '</head>',
   ].join('\n');
   // The general Docs destination is external; local quickstarts and contextual links stay intact.
   return html.replace(/<head>[\s\S]*?<\/head>/i, head)
@@ -101,16 +119,16 @@ export function pricingRedirect() {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,follow" />
-  <title>Editions and commercial model | Honua</title>
-  <meta name="description" content="Honua editions, licensing, and scale-based commercial direction." />
-  <link rel="canonical" href="https://honua.io/editions.html" />
-  <meta http-equiv="refresh" content="0;url=editions.html" />
+  <title>Licensing and pricing | Honua</title>
+  <meta name="description" content="Honua licensing, editions and pricing." />
+  <link rel="canonical" href="https://honua.io/license.html" />
+  <meta http-equiv="refresh" content="0;url=license.html" />
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/remodel.css" />
 </head><body class="h-site"><a class="skip-link" href="#main-content">Skip to content</a>
-<main id="main-content" class="h-wrap h-page-hero" tabindex="-1"><h1>Editions and commercial model</h1>
-<p id="pricing-table">Pricing and licensing information has moved to <a href="editions.html">Editions</a>. Pricing is not set yet.</p></main></body></html>
+<main id="main-content" class="h-wrap h-page-hero" tabindex="-1"><h1>Licensing and pricing</h1>
+<p id="pricing-table">Pricing and licensing information has moved to <a href="license.html">Licensing and pricing</a>. Pricing is not set yet.</p></main></body></html>
 `;
 }
 export function prepare(root, check = false) {

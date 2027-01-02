@@ -1,88 +1,125 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cloud-native GIS infrastructure | Honua</title>
-    <meta name="description" content="Deploy Honua with the certified AWS CloudFormation Launch Stack on ECS Fargate (x86_64), RDS PostGIS, S3/CloudFront Console, and optional AWS Batch." />
-    <meta property="og:title" content="Cloud-native GIS infrastructure | Honua" />
-    <meta property="og:description" content="Deploy Honua in your AWS account with the certified CloudFormation Launch Stack on ECS Fargate (x86_64), PostGIS, S3, and OpenTelemetry." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://honua.io/cloud-native.html" />
-    <meta property="og:image" content="https://honua.io/assets/og-image.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:site_name" content="Honua" />
-    <meta property="og:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:title" content="Cloud-native GIS infrastructure | Honua" />
-    <meta name="twitter:description" content="Run a modern GIS serving tier in your cloud with containers, PostGIS, object storage, telemetry, and platform-native scaling." />
-    <meta name="twitter:image" content="https://honua.io/assets/og-image.png" />
-    <meta name="twitter:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
-    <script defer src="assets/analytics.js"></script>
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
-    <link rel="canonical" href="https://honua.io/cloud-native.html" />
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Honua is cloud native</title>
+  <meta name="description" content="Honua keeps your cloud bill small: it scales to zero, scales with demand and is built from managed services in your own account." />
+  <link rel="canonical" href="https://honua.io/cloud-native.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Honua is cloud native" />
+  <meta property="og:description" content="Honua keeps your cloud bill small: it scales to zero, scales with demand and is built from managed services in your own account." />
+  <meta property="og:url" content="https://honua.io/cloud-native.html" />
+  <meta property="og:site_name" content="Honua" />
+  <meta property="og:image" content="https://honua.io/assets/og-image.png" />
+  <meta property="og:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Honua is cloud native" />
+  <meta name="twitter:description" content="Honua keeps your cloud bill small: it scales to zero, scales with demand and is built from managed services in your own account." />
+  <meta name="twitter:image" content="https://honua.io/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" />
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/remodel.css" />
-    <link rel="stylesheet" href="assets/world-pillars.css" />
-    <style>
-      .sizing-snippet { max-width: 720px; margin: 28px auto 0; }
-      .sizing-snippet pre { background: var(--bed-surface); border: 1px solid var(--bed-rule); border-radius: 8px; padding: 16px 18px; overflow-x: auto; font-family: "Geist Mono", monospace; font-size: 12.5px; line-height: 1.6; color: var(--bed-text); margin: 0; }
-      .sizing-snippet pre code { background: transparent; border: 0; padding: 0; font-size: inherit; color: inherit; }
-    </style>
-    <script defer src="assets/remodel.js"></script>
-</head>
-  <body class="h-site">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="bed-nav h-nav"><a aria-label="Honua home" class="brand h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><button aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation" class="nav-toggle" type="button"><span></span><span></span><span></span></button><nav aria-label="Primary" class="nav-groups" id="primary-navigation"><a href="architecture.html">How it works</a><a href="demos.html">Demos</a><a href="editions.html">Editions</a><a href="blog.html">Blog</a><a href="security.html">Security</a><a href="https://docs.honua.io/">Docs</a><a href="https://github.com/honua-io">GitHub</a><a class="h-button" data-analytics-destination="index.html#contact" data-analytics-event="cta_click" data-analytics-label="nav_contact" href="index.html#contact">Talk to us<span aria-hidden="true">↗</span></a></nav></header>
-
-    <main id="main-content" tabindex="-1">
-<section class="h-wrap h-page-hero" aria-labelledby="cloud-native-title"><div class="h-hero-grid"><div><h1 id="cloud-native-title">Run GIS in<br><span>your cloud.</span></h1><p class="h-lede">Honua's certified 2026.1 GA deployment architecture is the <strong>AWS CloudFormation Launch Stack</strong> on <strong>ECS Fargate (<code>x86_64</code>)</strong>, backed by encrypted RDS PostGIS, S3/CloudFront Console, and OpenTelemetry — zero Redis, single stack, fully customer-operated in your AWS account.</p><div class="h-actions"><a class="h-button" href="docs/guides/deploy/aws-launch-stack/" data-analytics-event="cta_click" data-analytics-label="cloud_native_hero_launch_stack" data-analytics-destination="docs/guides/deploy/aws-launch-stack/">AWS Launch Stack guide<svg class="h-ico" aria-hidden="true" viewBox="0 0 12 12"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a><a class="h-button h-button-secondary" href="index.html#contact" data-analytics-event="cta_click" data-analytics-label="cloud_native_hero_contact" data-analytics-destination="index.html#contact">Discuss your deployment<svg class="h-ico" aria-hidden="true" viewBox="0 0 12 12"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a></div></div>
-<div class="h-term" role="group" aria-label="Honua cloud-native deployment layers"><div class="h-term-head"><span>honua · certified GA architecture (AWS)</span></div><pre class="h-term-body" tabindex="0"><span class="c"># certified GA deployment</span>
-<span class="p">→</span> AWS CloudFormation Launch Stack
-<span class="p">→</span> ECS Fargate (x86_64) · CloudFront + WAF · internal ALB
-
-<span class="c"># data &amp; console tier (zero Redis)</span>
-<span class="p">→</span> RDS PostgreSQL 16 / PostGIS · S3 static Console
-<span class="p">→</span> Secrets Manager · KMS · AWS Backup · watchdog
-
-<span class="c"># batch compute &amp; preview targets</span>
-<span class="p">→</span> AWS Batch (optional GP) · honua-iac Terraform
-<span class="p">→</span> Docker Compose (local) · EKS Helm / Lambda (Preview)
-
-<span class="c"># platform signals</span>
-<span class="p">→</span> /healthz/ready · /healthz/deep · OpenTelemetry</pre></div></div></section>
-
-<section class="h-wrap h-section" aria-labelledby="foundations-title"><div class="h-section-heading"><div><h2 id="foundations-title">A certified AWS stack on the infrastructure you already trust.</h2><p>Honua fits into a normal cloud platform architecture, so GIS does not need its own isolated operating model.</p></div></div>
-<div class="h-cells"><div><span class="h-desig">01 · Certified GA: AWS Launch Stack</span><h3>One CloudFormation stack on ECS Fargate (x86_64).</h3><p>Launch Honua directly into your AWS account with CloudFront, AWS WAF, a private VPC origin to an internal ALB, digest-pinned ECS Fargate (<code>x86_64</code>) tasks, S3/CloudFront Console, and an independent watchdog — with no Terraform or separate build pipeline required. Public <a href="https://github.com/honua-io/honua-iac" target="_blank" rel="noopener noreferrer">honua-iac</a> Terraform modules remain available for teams standardizing on Terraform.</p></div><div><span class="h-desig">02 · Data stays yours</span><h3>Keep PostGIS as the operational system of record.</h3><p>Connect the database you already secure, back up, and monitor. Store bounded artifacts in S3 or MinIO, keep durable job queues and workflow state in PostgreSQL with zero Redis, and serve supported COG, PMTiles, and GeoParquet workflows without first moving every object into a proprietary store.</p></div><div><span class="h-desig">03 · Signals travel</span><h3>Bring GIS into your existing observability practice.</h3><p>Health and readiness endpoints work with platform probes and the Launch Stack watchdog. OpenTelemetry exports traces, metrics, and structured logs to the backend you configure, giving GIS requests the same operational context as other services.</p></div></div></section>
-
-<section class="h-wrap h-section" aria-labelledby="scale-title"><div class="h-section-heading"><div><h2 id="scale-title">Add capacity where the workload needs it.</h2><p>Start with one Fargate task, then autoscale serving replicas as traffic grows. Multi-node deployments share PostGIS and object storage; durable jobs, imports and workflow state live in PostgreSQL, so there is no separate coordination service to run. Put finite tile and artifact keys behind your CDN, and size PostGIS independently for the data and query load.</p></div></div>
-<div class="h-cells"><div><span class="h-desig">Compute</span><h3>Scale the serving tier without relocating the system of record.</h3></div><div><span class="h-desig">Storage</span><h3>Use object storage for durable artifacts and cloud-native datasets.</h3></div><div><span class="h-desig">Operations</span><h3>Use the probes, telemetry, rollout controls, and cost tools your platform already provides.</h3></div></div></section>
-
-<section class="h-wrap h-section" aria-labelledby="runtimes-title"><div class="h-section-heading"><div><h2 id="runtimes-title">Certified on ECS Fargate, with preview paths for clusters and serverless.</h2><p>2026.1 certifies AWS CloudFormation Launch Stack on ECS Fargate (<code>x86_64</code>) for customer-operated GA deployments. Long-running geoprocessing can offload to AWS Batch, while EKS Helm and AWS Lambda remain available as Preview paths via the public <code>honua-iac</code> and <code>honua-helm</code> repositories.</p></div></div>
-<div class="h-cells"><div><span class="h-desig">Certified GA · AWS ECS Fargate</span><h3>Launch Stack or Terraform on x86_64.</h3><p>The native <a href="docs/guides/deploy/aws-launch-stack/">AWS CloudFormation Launch Stack</a> provisions CloudFront + WAF, private VPC origin, internal ALB, ECS Fargate (<code>x86_64</code>), RDS PostGIS, S3/CloudFront Console, and automated backups. Teams running Terraform can deploy the same ECS Fargate architecture with weighted ALB target groups through <code>honua-iac</code> <code>aws-ecs</code>.</p><ul class="h-chips"><li>CloudFormation Launch Stack</li><li>AWS ECS/Fargate (x86_64)</li><li>RDS PostGIS</li></ul></div><div><span class="h-desig">Preview · Kubernetes &amp; Lambda</span><h3>Fits existing cluster or serverless estates.</h3><p>The public <a href="https://github.com/honua-io/honua-helm" target="_blank" rel="noopener noreferrer">Helm chart</a> deploys the same OCI web image to Amazon EKS or conformant Kubernetes clusters, and <code>honua-iac</code> <code>aws-serverless</code> targets AWS Lambda with the <code>*-lambda-aot</code> image. Both remain Preview in 2026.1.</p><ul class="h-chips"><li>Amazon EKS (Preview)</li><li>Public Helm chart</li><li>AWS Lambda (Preview)</li></ul></div><div><span class="h-desig">Batch compute</span><h3>Geoprocessing runs off the request path.</h3><p>Long-running geoprocessing and import jobs dispatch to a remote batch backend instead of the serving container. The Launch Stack includes optional AWS Batch on Fargate with zero idle charge, and Kubernetes deployments can use Kubernetes Jobs.</p><ul class="h-chips"><li>AWS Batch</li><li>Kubernetes Jobs</li></ul></div></div></section>
-
-<section id="sizing" class="h-wrap h-section" aria-labelledby="sizing-title"><div class="h-section-heading"><div><h2 id="sizing-title">Runtime requirements and a measured datapoint.</h2><p>Honua does not publish a requests-per-pod sizing rule. Two public numbers exist: one measured datapoint with a disclosed profile, which is a dated snapshot that cannot be reproduced exactly (the benchmark page states its own limits), and the prospective 2026.2 billing ceiling for a serving unit. 2026.1 licensing is disabled; serving-unit bands are neither measured nor enforced. Use them as rough anchors, then validate against your own workload.</p></div></div>
-<div class="h-cells"><div><span class="h-desig">Measured datapoint · GeoBench, April 28, 2026</span><h3>A 4-CPU-core / 4 GB container sustained the published per-scenario figures.</h3><p>In the <a href="proof-benchmarks.html">historical GeoBench snapshot</a>, the Honua server container was limited to 4 CPU cores and 4 GB memory (PostGIS and the k6 load generator each ran in their own 4-core / 4&nbsp;GB container), with no spatial response cache and disclosed bounded active-query/pool settings <code>6/6/3</code>, against a 100K-point dataset. Within that profile it sustained 1632.8 req/s at p95 5.2&nbsp;ms on the attribute-filter LIKE scenario, 937.2 req/s at p95 13.8&nbsp;ms on GeoServices <code>FeatureServer/query</code> (medium bbox), and 1190.2 req/s at p99 201.4&nbsp;ms under the 100-VU concurrent mixed workload.</p></div><div><span class="h-desig">A datapoint, not a guarantee</span><h3>Validate sizing against your workload during a pilot.</h3><p>The figures above come from one disclosed profile and are not a sizing guarantee. Your data model, query mix, cache policy, and latency targets will move them. The <a href="https://github.com/honua-io/geobench" target="_blank" rel="noopener noreferrer">GeoBench harness ↗</a> is Apache-2.0: point it at your own dataset and query mix as a sizing tool, then confirm the result during a pilot.</p></div></div>
-<div class="h-term"><div class="h-term-head"><span>illustrative container resources · not a recommendation</span></div><pre class="h-term-body" tabindex="0"><code># Illustrative only — mirrors the disclosed GeoBench container profile
-# (4 CPU cores, 4 GB memory). Not a recommendation or a guarantee;
-# validate against your own workload during a pilot.
-# Helm values / Kubernetes container resources:
-resources:
-  requests:
-    cpu: "4"
-    memory: "4G"
-  limits:
-    cpu: "4"
-    memory: "4G"</code></pre></div>
-<div class="h-callout"><strong>Not yet</strong><p><strong>Honua Cloud and AWS or Azure Marketplace listings are not available.</strong> Today, deploy the self-managed server in infrastructure you control.</p></div></section>
-
-<section class="h-wrap h-section h-endcap" aria-labelledby="next-title"><h2 id="next-title">Modern GIS infrastructure,<br>with no separate platform to learn.</h2><div class="h-actions"><a class="h-button" href="index.html#contact" data-analytics-event="cta_click" data-analytics-label="cloud_native_cta_band_contact" data-analytics-destination="index.html#contact">Discuss your deployment<svg class="h-ico" aria-hidden="true" viewBox="0 0 12 12"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a><a class="h-button h-button-secondary" href="operations.html" data-analytics-event="cta_click" data-analytics-label="cloud_native_cta_band_operations" data-analytics-destination="operations.html">See day-two operations<svg class="h-ico" aria-hidden="true" viewBox="0 0 12 12"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a></div></section>
-</main>
-
-    <footer class="h-footer"><div class="h-footer-top"><a class="h-brand" href="index.html"><img alt="" height="34" src="assets/honua-logo.svg" width="34"/><span>honua</span></a><p>Spatial systems, reimagined.</p><a href="mailto:info@honua.io">info@honua.io ↗</a></div><div class="h-footer-links"><a href="capabilities.html">Capabilities &amp; evidence</a><a href="security.html">Security</a><a href="trust.html">Trust</a><a href="https://github.com/honua-io/honua-server/releases">Releases</a><a href="https://github.com/honua-io/honua-server/discussions">Community</a><a href="privacy.html">Privacy &amp; cookies</a><a href="terms.html">Terms</a><button data-cookie-reset="" type="button">Cookie settings</button></div><div class="h-footer-bottom"><p>Server: Fair Core License (FCL-1.0-ALv2). Other platform components: Apache 2.0.<br/>Mobile SDK and Collect are experimental.</p></div></footer>
-    <script defer src="assets/nav.js"></script>
-  </body>
-</html>
+  <link rel="stylesheet" href="assets/simple.css" />
+  <script defer src="assets/analytics.js"></script>
+  <script defer src="assets/nav.js"></script>
+</head><body class="simple">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/honua-logo.svg" alt="" width="26" height="26"><span>honua</span></a>
+<nav aria-label="Site" id="primary-navigation">
+<a href="platform.html">Platform</a>
+<a href="trust.html">Security</a>
+<a class="hide" href="license.html">Pricing</a>
+<a class="hide" href="https://docs.honua.io/">Docs</a>
+<a class="hide" href="https://github.com/honua-io">GitHub</a>
+<a href="about.html">About</a>
+<a class="btn p" href="index.html#partner">Talk to us</a>
+</nav>
+</div></header>
+<main id="main-content" class="pg" tabindex="-1"><div class="wrap">
+<a class="back" href="index.html">← What Honua is</a>
+<h1>Honua is cloud native.</h1>
+<p class="lede">Honua is built to keep your cloud bill small. It runs in your own account, scales up when people use it, scales back down when they don't, and hands the hard parts to managed services your cloud already runs.</p>
+<h2>You pay for what you use</h2>
+<p>Most of the time a Honua install is one small web container and a PostGIS database. The large machines exist only while a job is running. Everything runs in your account, so each cost shows up on your own cloud bill.</p>
+<h2>Scales to zero when there's nothing to do</h2>
+<p>Big geoprocessing jobs, imports and GPU work don't run on the web container. They go to batch compute, which starts a machine sized for the job and shuts it down when the job ends. Those machines cost nothing while they sit idle. Batch is optional and off until you turn it on. On Kubernetes, the same jobs run as Kubernetes Jobs.</p>
+<p>If you want the web tier to scale to zero too, our serverless option runs Honua on AWS Lambda, so it only runs when a request comes in. Your database stays on either way.<span class="tag">Preview</span></p>
+<h2>Scales with demand</h2>
+<p>The web container adds copies of itself when traffic climbs and drops back when it's quiet. On AWS you set a floor and a ceiling, and it scales on CPU load or request count. A CDN in front answers repeat requests for maps and tiles from cache, so many of them never reach your server.</p>
+<h2>Built from managed services</h2>
+<p>Our AWS installer is one CloudFormation stack in your account. It sets up CloudFront and AWS WAF at the edge, a load balancer, containers on Fargate, PostGIS on Amazon RDS, and S3 for files and backups. Turn on AWS Batch and heavy jobs run there too. Your cloud provider runs the machines underneath all of it.</p>
+<figure class="diagram">
+<svg viewBox="0 0 760 540" role="img" aria-label="Honua on AWS: people and apps reach CloudFront and AWS WAF at the edge, then an internal load balancer, then the Honua web container on ECS Fargate. The web container uses PostGIS on Amazon RDS and S3, and sends heavy jobs to AWS Batch. A watchdog checks the server every minute." font-family="Geist, system-ui, sans-serif" font-size="12">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="270" y="16" width="220" height="44" rx="8" fill="var(--s1)" stroke="var(--line)" stroke-width="1.5"/>
+<rect x="150" y="92" width="460" height="84" rx="10" fill="var(--s1)" stroke="var(--line)" stroke-width="1.5"/>
+<g fill="var(--s2)" stroke="var(--line)" stroke-width="1"><rect x="170" y="118" width="200" height="44" rx="6"/><rect x="390" y="118" width="200" height="44" rx="6"/></g>
+<rect x="20" y="206" width="720" height="318" rx="10" fill="var(--s1)" stroke="var(--teal)" stroke-width="2"/>
+<g fill="var(--s2)" stroke="var(--line)" stroke-width="1">
+<rect x="280" y="240" width="200" height="44" rx="6"/>
+<rect x="250" y="320" width="260" height="66" rx="6"/>
+<rect x="40" y="320" width="176" height="66" rx="6"/>
+<rect x="544" y="320" width="176" height="66" rx="6"/>
+<rect x="150" y="436" width="220" height="62" rx="6"/>
+<rect x="390" y="436" width="220" height="62" rx="6"/>
+</g>
+<g fill="currentColor" text-anchor="middle" font-weight="600">
+<text x="380" y="43">People, apps and agents</text>
+<text x="270" y="137">CloudFront</text><text x="490" y="137">AWS WAF</text>
+<text x="380" y="267">Load balancer</text>
+<text x="380" y="345">Honua on ECS Fargate</text>
+<text x="128" y="345">Watchdog</text>
+<text x="632" y="345">AWS Batch</text>
+<text x="260" y="461">PostGIS on Amazon RDS</text>
+<text x="500" y="461">Amazon S3</text>
+</g>
+<text x="166" y="110" fill="var(--mut)" font-size="11.5">At the edge, also in your account</text>
+<text x="36" y="226" fill="var(--teal)" font-weight="600" font-size="13">Your AWS account</text>
+<g fill="var(--mut)" text-anchor="middle" font-size="11.5">
+<text x="270" y="153">CDN, caches maps and tiles</text><text x="490" y="153">blocks bad traffic</text>
+<text x="380" y="365">web container, scales on CPU</text><text x="380" y="379">or request count</text>
+<text x="128" y="365">checks every minute,</text><text x="128" y="379">restarts if needed</text>
+<text x="632" y="365">geoprocessing and GPU,</text><text x="632" y="379">scales to zero, optional</text>
+<text x="260" y="481">your data</text>
+<text x="500" y="481">files, imagery, backups</text>
+</g>
+<g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#ar2)" opacity=".7">
+<path d="M380 60 V90"/>
+<path d="M380 176 V238"/>
+<path d="M380 284 V318"/>
+<path d="M216 353 H248"/>
+<path d="M510 353 H542"/>
+<path d="M320 386 L280 434"/>
+<path d="M440 386 L480 434"/>
+<path d="M632 386 L560 434"/>
+</g>
+</svg>
+<figcaption>What our CloudFormation stack sets up in your AWS account.</figcaption>
+</figure>
+<h2>Install it on AWS</h2>
+<p>There are two ways in. Launch our CloudFormation installer from your AWS console, or have a coding agent use our install skill. The skill works through the honua-devops operator, shows you the exact plan and waits for your signed approval before it creates anything.</p>
+<p class="inst"><a href="install-aws.html">The CloudFormation installer</a> · <a href="https://github.com/honua-io/honua-devops/blob/trunk/skills/honua-deploy-aws/SKILL.md">The AWS install skill on GitHub</a></p>
+<h2>Three containers, each with one job</h2>
+<ul class="pts">
+<li><b>Web container.</b> Serves maps, features and tiles. It's a small image that runs on any container runtime.</li>
+<li><b>Geoprocessing container.</b> A heavier image built around GDAL, with a long list of raster and vector tools. Call it through OGC API Processes, GeoServices REST geoprocessing or our Python SDK.</li>
+<li><b>GPU container.</b> Runs GPU models and some raster work, like hillshade, viewshed and zonal statistics.<span class="tag">In development</span></li>
+</ul>
+<h2>PostGIS is the only real dependency</h2>
+<p>Your data stays in PostGIS, the database you already secure and back up. Job state lives there too, so there's no separate queue or cache to run. Uploaded files and cloud-native datasets sit in object storage.</p>
+<h2>Deploy it your way</h2>
+<p>Our infrastructure-as-code modules are public in the honua-iac repo, so you can change how Honua is deployed to fit your own setup. Kubernetes and AWS Lambda are in preview for 2026.1. We want a county to be able to run Honua itself, without paying a consultant to keep it alive.</p>
+<div class="deeper"><h2>Go deeper</h2><ul><li><a href="https://github.com/honua-io/honua-iac">honua-iac on GitHub</a></li><li><a href="https://docs.honua.io">Deployment docs</a></li></ul></div>
+<div class="cta-end"><p>Want to see this on your own data? We're looking for design partners.</p><a class="btn p" href="index.html#partner">Become a design partner</a></div>
+</div></main>
+<footer><div class="wrap">
+<span>Honua Geo Inc. · Honua Server: Fair Core License (FCL-1.0-ALv2). SDKs and other components: Apache 2.0.</span>
+<nav><a href="about.html">About</a><a href="trust.html">Security</a><a href="license.html">License and pricing</a><a href="https://docs.honua.io">Docs</a><a href="https://github.com/honua-io">GitHub</a></nav>
+<div class="member"><img src="assets/badges/nvidia-inception-member.svg" alt="NVIDIA Inception Program member badge" height="32" loading="lazy"><p>Honua Geo Inc. is a member of NVIDIA Inception. © 2025 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries. Membership does not mean NVIDIA endorses Honua.</p></div>
+</div></footer>
+</body></html>

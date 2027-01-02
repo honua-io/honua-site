@@ -2,13 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { marketingPages, normalizePage } from './prepare-marketing-pages.mjs';
+import { marketingPages, normalizePage, simplePages } from './prepare-marketing-pages.mjs';
 
 const root = new URL('../', import.meta.url);
 const destination = 'https://docs.honua.io/';
+// The simplified pages carry their own short navigation, checked in simple-site.test.mjs.
+const legacyPages = marketingPages.filter(name => !simplePages.includes(name));
 
 test('Every built marketing navigation links directly to docs.honua.io', () => {
-  for (const name of marketingPages) {
+  for (const name of legacyPages) {
     const html = normalizePage(name, readFileSync(new URL(name, root), 'utf8'));
     const primary = html.match(/<nav\b[^>]*\bid="primary-navigation"[^>]*>[\s\S]*?<\/nav>/i)?.[0];
     assert.ok(primary, `${name}: primary navigation exists`);
@@ -67,7 +69,7 @@ test('Legacy navigation uses the same Docs destination without changing the cont
 
 test('Primary navigation offers one Demos link right after How it works, with no separate Samples link', () => {
   const expected = '<a href="architecture.html">How it works</a><a href="demos.html">Demos</a><a href="editions.html"';
-  for (const name of marketingPages) {
+  for (const name of legacyPages) {
     const html = readFileSync(new URL(name, root), 'utf8');
     const primary = html.match(/<nav\b[^>]*\bid="primary-navigation"[^>]*>[\s\S]*?<\/nav>/i)?.[0];
     assert.ok(primary.includes(expected), `${name}: Demos follows How it works`);
@@ -83,7 +85,7 @@ test('Legacy navigation renders one Demos link, with no Samples link, and marks 
 
 test('Primary navigation includes Security before Docs across marketing pages', () => {
   const expected = '<a href="security.html">Security</a><a href="https://docs.honua.io/">Docs</a>';
-  for (const name of marketingPages) {
+  for (const name of legacyPages) {
     const html = readFileSync(new URL(name, root), 'utf8');
     const primary = html.match(/<nav\b[^>]*\bid="primary-navigation"[^>]*>[\s\S]*?<\/nav>/i)?.[0];
     assert.ok(primary?.includes(expected), `${name}: Security precedes Docs in primary navigation`);

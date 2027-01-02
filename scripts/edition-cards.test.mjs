@@ -47,8 +47,7 @@ test('the full comparison retains controls and legacy overview anchors still res
   assert.match(normalized, /rel="canonical" href="https:\/\/honua.io\/compare-editions.html"/);
 });
 test('homepage positioning and security contract remain intact', () => {
-  assert.match(read('index.html'), /<h1 id="hero-title">The AI-native<br><em>geospatial platform\.<\/em><\/h1>/);
+  assert.match(read('index.html'), /<h1>Honua is a modern, <a href="ai-native\.html">AI-native<\/a> <a href="platform\.html">geospatial platform<\/a>\.<\/h1>/);
   assert.equal(homeCspHash, 'sha256-/kCiB6T7nGhDqQWa4JxjIEm6YhpFufWdxiQYQ4sZQHc=');
-  assert.match(read('index.html'), /Automate migration\. Create with AI\./);
-  assert.match(read('index.html'), /Scale with demand\. Operate with confidence\./);
+  assert.match(read('index.html'), /<a href="fast\.html">fast<\/a>, <a href="trust\.html">secure<\/a>, <a href="interoperability\.html">compatible<\/a> and <a href="cloud-native\.html">cloud native<\/a>/);
 });

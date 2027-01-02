@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Honua is AI native</title>
+  <meta name="description" content="Ask your map a question in plain words. Agents query, analyze and operate Honua through open protocols, with guardrails and human approval." />
+  <link rel="canonical" href="https://honua.io/ai-native.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Honua is AI native" />
+  <meta property="og:description" content="Ask your map a question in plain words. Agents query, analyze and operate Honua through open protocols, with guardrails and human approval." />
+  <meta property="og:url" content="https://honua.io/ai-native.html" />
+  <meta property="og:site_name" content="Honua" />
+  <meta property="og:image" content="https://honua.io/assets/og-image.png" />
+  <meta property="og:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Honua is AI native" />
+  <meta name="twitter:description" content="Ask your map a question in plain words. Agents query, analyze and operate Honua through open protocols, with guardrails and human approval." />
+  <meta name="twitter:image" content="https://honua.io/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Honua social preview: Open geospatial infrastructure. One server. Open standards. Your cloud." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://honua.io; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" />
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/simple.css" />
+  <script defer src="assets/analytics.js"></script>
+  <script defer src="assets/nav.js"></script>
+</head><body class="simple">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/honua-logo.svg" alt="" width="26" height="26"><span>honua</span></a>
+<nav aria-label="Site" id="primary-navigation">
+<a href="platform.html">Platform</a>
+<a href="trust.html">Security</a>
+<a class="hide" href="license.html">Pricing</a>
+<a class="hide" href="https://docs.honua.io/">Docs</a>
+<a class="hide" href="https://github.com/honua-io">GitHub</a>
+<a href="about.html">About</a>
+<a class="btn p" href="index.html#partner">Talk to us</a>
+</nav>
+</div></header>
+<main id="main-content" class="pg" tabindex="-1"><div class="wrap">
+<a class="back" href="index.html">← What Honua is</a>
+<h1>Honua is AI native.</h1>
+<p class="lede">Ask a question about your data in plain words, and get a real answer from your own layers. AI agents can also run analysis, publish maps and look after the server, with guardrails built in and a person in charge of what changes.</p>
+<h2>Ask your map a question</h2>
+<p>Ask "which parcels are inside the flood zone and over an acre?" or "how many hydrants are within 500 feet of this school?" An agent finds the right layers, reads their fields and turns the question into a geospatial query: a filter, a spatial bound and only the fields it needs. Honua checks that query before it runs, pushes the work down to the database and returns the result from your own data, not from what a model remembers.</p>
+<p>Bigger questions become an analysis plan, a short list of steps from the server's own process catalog. Honua validates the plan, a person approves it, and then it runs.</p>
+<p>You bring the model. Honua doesn't call one on its own, so your data only goes to a model you've chosen. The same works in your own apps: our JavaScript SDK applies filters translated from plain language by whichever model or service you use.</p>
+<h2>Two open protocols for agents</h2>
+<p><a href="https://github.com/honua-io/geospatial-mcp">geospatial-mcp</a> is an open MCP standard for geospatial work that doesn't belong to any one vendor. It sets out which tools a GIS server should offer an agent and what each one means, with a schema for every input and a way to check that a server follows it. An agent written against it can find data, plan and run analysis, make maps and publish results the same way on any server that follows the standard. It's still a draft, and Honua is its reference implementation.</p>
+<p><a href="https://github.com/honua-io/geospatial-grpc">geospatial-grpc</a> sits underneath. MCP covers what an agent decides to do, and gRPC moves the data with typed requests and compact binary results. Version 1.0 is stable.</p>
+<h2>Guardrails come with the standard</h2>
+<ul class="pts">
+<li>Agents never edit your feature records. The standard leaves that out on purpose, and we took that tool out of the server.</li>
+<li>Publishing, styling, imports and cancelling wait for approval from a separate person, and an agent can't approve its own work.</li>
+<li>Any action the server doesn't recognize is blocked.</li>
+<li>The built-in AI connection is off until you turn it on, and data only goes to a model you've approved.</li>
+</ul>
+<h2>Agents can run the server too</h2>
+<p>The server's MCP tools cover health, failed jobs, imports, publishing, access and upgrades, and skills for coding agents can install Honua and handle day-to-day work. More on the <a href="operations.html">easy to operate page</a>.</p>
+<h2>Coding agents build apps with the SDK</h2>
+<p>The JavaScript SDK ships five skills for coding agents. Our CI checks that every code sample in them compiles, and an eval suite scores the apps agents build with and without the skills. More on the <a href="sdks.html">SDKs and skills page</a>.</p>
+<h2>Science with guardrails</h2>
+<p>Our honua-fire tool decides what an AI agent is allowed to claim about a fire model, and it won't make a claim the evidence doesn't back. It runs on the GPU worker, which is still in development. More on the <a href="gpu.html">GPU page</a>.</p>
+<div class="deeper"><h2>Go deeper</h2><ul><li><a href="https://github.com/honua-io/geospatial-mcp">geospatial-mcp on GitHub</a></li><li><a href="https://github.com/honua-io/geospatial-grpc">geospatial-grpc on GitHub</a></li></ul></div>
+<div class="cta-end"><p>Want to see this on your own data? We're looking for design partners.</p><a class="btn p" href="index.html#partner">Become a design partner</a></div>
+</div></main>
+<footer><div class="wrap">
+<span>Honua Geo Inc. · Honua Server: Fair Core License (FCL-1.0-ALv2). SDKs and other components: Apache 2.0.</span>
+<nav><a href="about.html">About</a><a href="trust.html">Security</a><a href="license.html">License and pricing</a><a href="https://docs.honua.io">Docs</a><a href="https://github.com/honua-io">GitHub</a></nav>
+<div class="member"><img src="assets/badges/nvidia-inception-member.svg" alt="NVIDIA Inception Program member badge" height="32" loading="lazy"><p>Honua Geo Inc. is a member of NVIDIA Inception. © 2025 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries. Membership does not mean NVIDIA endorses Honua.</p></div>
+</div></footer>
+</body></html>
