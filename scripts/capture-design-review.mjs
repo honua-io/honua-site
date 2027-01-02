@@ -152,8 +152,9 @@ try {
   await load('architecture.html#ops',1440,1300);
   await sectionCapture('ops','architecture-operations-detail');
   await load('index.html',1440,1100);
-  await sectionCapture('operate','homepage-operations-detail');
-  assert.ok((await evaluate('document.querySelector("#operate").textContent')).includes('Make changes with confidence.'));
+  await sectionCapture('partner','homepage-partner-detail');
+  assert.ok((await evaluate('document.querySelector("#partner").textContent')).includes('design partners'));
+  assert.notEqual(await evaluate('document.querySelector("#partner form[data-contact-form]")'),null);
   // Old cloud deep links open the Deployment tab.
   for (const hash of ['aws', 'azure']) {
     await load('architecture.html#' + hash, 1440, 1400);
